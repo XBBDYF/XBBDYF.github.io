@@ -1,0 +1,20 @@
+/* Studio colours for the existing reader. Keep the Markdown and diagram selectors intact. */
+@font-face{font-family:Sora;src:url(sora.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{--paper:#f6f7fc;--card:#fff;--ink:#17182b;--muted:#62667c;--green:#3f43b8;--green-soft:#e6e9ff;--orange:#b82b62;--sand:#ebeafa;--line:#dde0ed;--code:#17172e;--code-text:#e6eaff;--radius:14px}
+:root[data-theme=dark]{--paper:#10111e;--card:#1c1e2e;--ink:#f9f8ff;--muted:#acadc3;--green:#b0acff;--green-soft:#292c51;--orange:#ff82ac;--line:#33384b;--code:#0d0c1f;--code-text:#efefff;--sand:#252738}
+@media screen{
+ body{font-family:Sora,"Microsoft YaHei UI","PingFang SC",sans-serif;background:linear-gradient(159deg,#60dfff1f,transparent 32%),linear-gradient(205deg,#f18bff22,transparent 34%),var(--paper)}
+ .site-header{background:transparent}
+ .wordmark,.footer-brand{font:800 23px/1 Sora,sans-serif;letter-spacing:-1px}
+ .brand-symbol{background:transparent url(mark.svg) center/contain no-repeat;border-radius:0;width:41px;height:36px;margin-right:8px}
+ .header-inner nav a,.github-link{font-family:inherit;font-weight:600;color:var(--ink)}
+ .article-header h1{font-family:inherit;font-weight:800;letter-spacing:-.035em;line-height:1.32;text-wrap:balance}
+ .article-header .eyebrow,.reading-aside a,.prose h2,.prose h3{font-family:inherit}
+ .prose img,.prose video{border-radius:13px}
+ .prose pre{border-radius:11px}
+ .article-byline,.breadcrumb{font-size:13px}
+ .article-byline .mini-author{background:var(--green-soft);color:var(--green)}
+ .related-grid>a{border-radius:14px}
+ .site-footer{margin-top:70px}
+}
+@media(max-width:520px){.header-inner nav a{padding-inline:4px;font-size:12px}.article-byline{font-size:11px;flex-wrap:wrap}.wordmark{font-size:19px}.brand-symbol{width:34px}}
