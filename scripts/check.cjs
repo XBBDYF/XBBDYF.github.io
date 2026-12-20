@@ -77,5 +77,10 @@ if (fs.existsSync(path.join(root,'scripts/markdown.cjs'))) {
   const { renderMarkdown }=require('./markdown.cjs');
   const fixture=renderMarkdown('![a](a.webp "A") ![b](b.webp "B")\n\n~~~mermaid\nflowchart LR\n A --> B\n~~~');
   assert.ok(fixture.includes('md-pair') && fixture.includes('<figcaption>') && fixture.includes('mermaid-diagram'),'Article captions and flowcharts');
+  const formulas=renderMarkdown('$x^2$\n\n$$\n\\frac{1}{2}\n$$\n\n~~~c\nint i = 1; // $x$\n~~~');
+  assert.equal((formulas.match(/<math\b/g)||[]).length,2);
+  assert.ok(formulas.includes('<mfrac>') && formulas.includes('hljs-type') && formulas.includes('// $x$'));
+  assert.ok(renderMarkdown('~~~mermaid\nsequenceDiagram\nA->>B: test\n~~~').includes('md-lifeline'));
+  assert.throws(()=>renderMarkdown('~~~mermaid\ngraph TD\nA --> B --> A\n~~~'),/cycles/);
 }
 console.log(`PASS: ${files.length} generated pages, ${references} local references, image dimensions, opt-in media, static content, RSS, cache versions.`);

@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const {marked} = require('../js/marked.min.js');
+const {renderMarkdown,readingTools,pngSize} = require('./markdown.cjs');
 const psp = require('./project-psp.cjs');
 psp.buildPage();
 const ROOT = path.resolve(__dirname, '..');
@@ -86,20 +86,23 @@ const archiveMain=`<div class="breadcrumb"><a href="index.html">博客首页</a>
 write('retro/archives.html',shell('全部日志',archiveMain,{active:'全部日志'}));
 for(const a of articles){
  const toc=[];
- let html=marked.parse(a.source,{gfm:true});
+  let html=renderMarkdown(a.source);
  html=html.replace(/<h1>([\s\S]*?)<\/h1>/,(_,text)=>text.replace(/<[^>]+>/g,'')===a.title?'':`<p class="original-title">${text}</p>`);
  let i=0;
  html=html.replace(/<h([2-4])>([\s\S]*?)<\/h\1>/g,(_,level,text)=>{const id=`section-${++i}`;toc.push({id,level,text:text.replace(/<[^>]+>/g,'')});return `<h${level} id="${id}">${text}</h${level}>`;});
  html=html.replace(/<img\s+([^>]*?)src="([^"]+)"([^>]*?)>/g,(_,before,url,after)=>{
   let key=url.replace(/^\//,'');try{key=decodeURIComponent(key);}catch(_){}
-  const info=manifest.images[key],local=fs.existsSync(path.join(ROOT,key));
+  const local=fs.existsSync(path.join(ROOT,key));
+  const info=manifest.images[key] || (local && pngSize(path.join(ROOT,key)));
   return `<img ${before}src="${esc(local?'../../'+(info?.optimized||key):url)}"${after} loading="lazy" decoding="async"${info?` width="${info.width}" height="${info.height}"`:''}>`;
  });
  html=html.replace(/<video\b([^>]*)>/g,(_,attrs)=>`<video${attrs.replace(/\s+poster="封面图链接"/g,'')} preload="none">`).replace(/src="\/articles\//g,'src="../../articles/');
  html=html.replace(/<a href="(https?:[^" ]+)"/g,'<a href="$1" target="_blank" rel="noopener noreferrer"');
  const at=articles.indexOf(a),newer=articles[at-1],older=articles[at+1];
- const main=`<div class="breadcrumb"><a href="../index.html">博客首页</a> &gt; <a href="../${categoryFile(a.category)}">${esc(a.category)}</a> &gt; 正文</div><article class="panel reading-panel"><div class="panel-heading"><h2><span aria-hidden="true">▰</span> 日志正文</h2><a class="panel-more" href="../archives.html">返回日志列表 &gt;&gt;</a></div><header class="article-header"><p class="article-category">[ ${esc(a.category)} ]</p><h2 class="article-title">${esc(a.title)}</h2><p class="article-meta">${dateLabel(a.date)} <span>|</span> 作者：XBBDYF <span>|</span> <a href="mailto:lspby@foxmail.com?subject=${encodeURIComponent('关于日志：'+a.title)}">交流 / 留言</a></p></header><div class="article-content">${html}</div><div class="article-actions"><button class="classic-button copy-page" type="button" hidden>复制本文链接</button><span class="copy-status" role="status"></span><a href="#top">返回顶部 ↑</a></div><div class="post-pagination"><div>较新一篇：${newer?`<a href="${newer.id}.html">${esc(newer.title)}</a>`:'已经是最新的日志了'}</div><div>较早一篇：${older?`<a href="${older.id}.html">${esc(older.title)}</a>`:'已经是最早的日志了'}</div></div><section class="article-letter"><h3>给博主留言</h3><p>读完有什么想说的？欢迎写信聊聊。</p><a href="mailto:lspby@foxmail.com?subject=${encodeURIComponent('关于日志：'+a.title)}">✉ lspby@foxmail.com</a></section></article>`;
- write(`retro/posts/${a.id}.html`,shell(a.title,main,{prefix:'../',active:a.category,toc,article:a}));
+ const [extra,contents]=readingTools(html,toc,'../../',version);
+ html=contents+html.replaceAll('href="/articles/', 'href="../../articles/');
+  const main=`<div class="breadcrumb"><a href="../index.html">博客首页</a> &gt; <a href="../${categoryFile(a.category)}">${esc(a.category)}</a> &gt; 正文</div><article class="panel reading-panel"><div class="panel-heading"><h2><span aria-hidden="true">▰</span> 日志正文</h2><a class="panel-more" href="../archives.html">返回日志列表 &gt;&gt;</a></div><header class="article-header"><p class="article-category">[ ${esc(a.category)} ]</p><h2 class="article-title">${esc(a.title)}</h2><p class="article-meta">${dateLabel(a.date)} <span>|</span> 作者：XBBDYF <span>|</span> <a href="mailto:lspby@foxmail.com?subject=${encodeURIComponent('关于日志：'+a.title)}">交流 / 留言</a></p></header><div class="article-content">${html}</div><div class="article-actions"><button class="classic-button copy-page" type="button" hidden>复制本文链接</button><span class="copy-status" role="status"></span><a href="#top">返回顶部 ↑</a></div><div class="post-pagination"><div>较新一篇：${newer?`<a href="${newer.id}.html">${esc(newer.title)}</a>`:'已经是最新的日志了'}</div><div>较早一篇：${older?`<a href="${older.id}.html">${esc(older.title)}</a>`:'已经是最早的日志了'}</div></div><section class="article-letter"><h3>给博主留言</h3><p>读完有什么想说的？欢迎写信聊聊。</p><a href="mailto:lspby@foxmail.com?subject=${encodeURIComponent('关于日志：'+a.title)}">✉ lspby@foxmail.com</a></section></article>`;
+ write(`retro/posts/${a.id}.html`,shell(a.title,main,{prefix:'../',active:a.category,toc,article:a}).replace('</head>',extra+'</head>'));
 }
 write('retro/feed.xml',`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>XBBDYF 的网络日志 · 复古版</title><link>${esc(new URL('retro/',siteUrl).href)}</link><description>代码、游戏 MOD 与生活里的小事。</description><language>zh-cn</language>${articles.map(a=>`<item><title>${esc(a.title)}</title><link>${esc(new URL(`retro/posts/${a.id}.html`,siteUrl).href)}</link><guid isPermaLink="false">xbbdyf-retro-${a.id}</guid><description>${esc(a.summary)}</description><pubDate>${new Date(a.date+'T00:00:00+08:00').toUTCString()}</pubDate></item>`).join('')}</channel></rss>`);
 originalFiles.forEach((file,i)=>{if(version(file)!==originalHashes[i])throw new Error('Protected modern file changed: '+file);});

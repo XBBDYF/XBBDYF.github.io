@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { marked } = require('../js/marked.min.js');
+const { renderMarkdown, readingTools, pngSize } = require('./markdown.cjs');
 const psp = require('./project-psp.cjs');
 psp.buildPage();
 const root = path.resolve(__dirname, '..');
@@ -18,7 +18,8 @@ const categories = { '1':'技术笔记', '2':'技术笔记', '3':'折腾记录',
 const articles = JSON.parse(read('articles/list.json')).map(a => {
   if (!/^[a-zA-Z0-9_-]+$/.test(a.id)) throw new Error('Invalid article ID');
   const source = read(`articles/${a.id}.md`);
-  return {...a, category: a.category || categories[a.id] || '折腾记录', source, minutes: Math.max(1, Math.ceil(source.replace(/<[^>]*>/g,'').length / 450))};
+  const prose = source.replace(/```mermaid[\s\S]*?```/g,'').replace(/<[^>]*>/g,'');
+  return {...a, category: a.category || categories[a.id] || '折腾记录', source, minutes: Math.max(1, Math.ceil(prose.length / 450))};
 }).sort((a,b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 function picture(a, prefix='', cls='') {
   const key = (a.cover || '').replace(/^\//, '');
@@ -40,7 +41,7 @@ const avatar = manifest.avatar || {src:'tx.png',width:192,height:192};
 require('./studio.cjs').generate({write,hash,esc,siteUrl,articles,avatar});
 for (const a of articles) {
   const toc = [];
-  let html = marked.parse(a.source, {gfm:true});
+  let html = renderMarkdown(a.source);
   html = html.replace(/<h1>([\s\S]*?)<\/h1>/, (_,text) => text.replace(/<[^>]+>/g,'')===a.title ? '' : `<p class="article-subtitle">${text}</p>`);
   let idx=0;
   html=html.replace(/<h([2-4])>([\s\S]*?)<\/h\1>/g,(_,level,text)=>{const id=`section-${++idx}`;toc.push({id,text:text.replace(/<[^>]+>/g,''),level});return `<h${level} id="${id}">${text}<a class="heading-anchor" href="#${id}" aria-label="链接到此小节">#</a></h${level}>`;});
@@ -48,8 +49,8 @@ for (const a of articles) {
     let key=url.replace(/^\//,'');
     // marked URL-encodes Chinese filenames; the filesystem and manifest use Unicode.
     try { key=decodeURIComponent(key); } catch (_) { /* Preserve malformed author URLs as written. */ }
-    const info=manifest.images[key];
     const local=fs.existsSync(path.join(root,key));
+    const info=manifest.images[key] || (local && pngSize(path.join(root,key)));
     const src=info?.optimized || key;
     return `<img ${before}src="${local?'../'+esc(src):esc(url)}"${after} loading="lazy" decoding="async"${info?` width="${info.width}" height="${info.height}"`:''}>`;
   });
@@ -57,8 +58,10 @@ for (const a of articles) {
   html=html.replace(/<a href="(https?:[^" ]+)"/g,'<a href="$1" target="_blank" rel="noopener noreferrer"');
   const position=articles.indexOf(a);
   const related=articles.filter(x=>x.id!==a.id).sort((x,y)=>Number(y.category===a.category)-Number(x.category===a.category)).slice(0,2);
+  const [extra,contents]=readingTools(html,toc,'../',hash);
+  html=contents+html.replaceAll('href="/articles/', 'href="../articles/');
   const body=head(`${a.title} · XBBDYF`,a.summary,'../')+header('../','article')+`<main id="main" class="article-page"><div id="top"></div><div class="breadcrumb"><a href="../index.html">首页</a><span>/</span><a href="../index.html#blog">手记</a><span>/</span><span>${esc(a.category)}</span></div><header class="article-header"><p class="eyebrow">${esc(a.category)} / NOTE ${a.id.padStart(2,'0')}</p><h1>${esc(a.title)}</h1><div class="article-byline"><span class="mini-author">XB</span><strong>XBBDYF</strong><span>·</span><time datetime="${a.date}">${a.date.replaceAll('-','.')}</time><span>·</span><span>约 ${a.minutes} 分钟阅读</span></div></header><div class="reading-layout"><article class="prose">${html}<div class="article-end"><span>— 感谢读到这里 —</span><a href="mailto:lspby@foxmail.com?subject=${encodeURIComponent('关于文章：'+a.title)}">交流想法 ↗</a></div></article><aside class="reading-aside"><a class="back-link" href="../index.html#blog">← 回到全部手记</a>${toc.length?`<nav class="toc" aria-label="文章目录"><p class="eyebrow">这篇文章里</p>${toc.map(t=>`<a href="#${t.id}" class="toc-level-${t.level}">${esc(t.text)}</a>`).join('')}</nav>`:'<p class="aside-note">生活与代码，<br>都值得慢慢记录。</p>'}<p class="reading-tip">慢慢读，随时回来。<br>这篇手记有独立链接，可以收藏。</p></aside></div><section class="related"><div class="section-heading"><h2>再翻一篇 <span>↗</span></h2><a href="../index.html#blog">全部手记</a></div><div class="related-grid">${related.map(r=>`<a href="${r.id}.html"><span class="eyebrow">${r.category} / ${r.date.replaceAll('-','.')}</span><h3>${esc(r.title)} <span>↗</span></h3><p>${esc(r.summary)}</p></a>`).join('')}</div></section></main>`+footer('../');
-  write(`posts/${a.id}.html`,body);
+  write(`posts/${a.id}.html`,body.replace('</head>',extra+'</head>'));
 }
 // RSS readers require absolute links. Set SITE_URL when deploying to a custom domain or subdirectory.
 write('feed.xml',`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>XBBDYF · 代码、模组与生活手记</title><link>${esc(new URL('index.html',siteUrl).href)}</link><description>代码、游戏 MOD 与生活里的小事。</description><language>zh-cn</language>${articles.map(a=>`<item><title>${esc(a.title)}</title><link>${esc(new URL(`posts/${a.id}.html`,siteUrl).href)}</link><guid isPermaLink="false">xbbdyf-note-${a.id}</guid><description>${esc(a.summary)}</description><pubDate>${new Date(a.date+'T00:00:00+08:00').toUTCString()}</pubDate></item>`).join('')}</channel></rss>`);

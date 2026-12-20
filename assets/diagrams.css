@@ -1,0 +1,90 @@
+/* Supplemental styles for illustrated notes, shared by both editions. */
+.prose, .article-content {
+  --draw: var(--green, var(--blue));
+  --surface: var(--card, #f7fbfe);
+  --tint: var(--green-soft, #e5f2fb);
+  overflow-wrap: anywhere;
+}
+.mermaid-diagram, .md-photo { margin: 1.7em 0; min-width: 0; break-inside: avoid; }
+.mermaid-diagram { border: 1px solid var(--line); background: var(--surface); border-radius: 5px; }
+.mermaid-diagram figcaption {
+  padding: .65em 1em; border-bottom: 1px solid var(--line); color: var(--draw);
+  font: 600 14px/1.55 'Segoe UI','Microsoft YaHei',sans-serif;
+}
+.md-scroll { overflow-x: auto; overscroll-behavior-inline: contain; padding: 8px 0; }
+.md-scroll:focus-visible { outline: 2px solid var(--orange); outline-offset: -2px; }
+.md-scroll svg { display: block; margin: 0 auto; height: auto; max-width: 100%; }
+.md-scroll text { font: 500 15px 'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; fill: var(--ink); letter-spacing: 0; }
+.md-scroll .md-branch, .md-scroll .md-msg { font-size: 14px; paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; }
+.md-scroll .md-branch { fill: var(--orange); font-weight: 600; }
+.md-scroll .md-route, .md-scroll .md-node, .md-scroll .md-question { stroke: var(--draw); stroke-width: 1.5; fill: none; }
+.md-scroll .md-node { fill: var(--tint); }
+.md-scroll .md-question { stroke: var(--orange); fill: var(--surface); }
+.md-scroll .md-lifeline { stroke: var(--muted); stroke-dasharray: 4 4; fill: none; }
+.md-scroll marker path { fill: var(--draw); }
+.prose .md-photo img, .article-content .md-photo img { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.md-photo figcaption { margin: .7em auto 0; color: var(--muted); font-size: .87em; line-height: 1.7; text-align: center; max-width: 40em; }
+.md-pair { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,235px),1fr)); gap: 14px; margin: 1.7em 0; }
+.md-pair .md-photo { margin: 0; }
+.prose table, .article-content table { display: block; overflow-x: auto; max-width: 100%; margin: 1.55em 0; font-variant-numeric: tabular-nums; font-size: .91em; line-height: 1.6; border-collapse: collapse; }
+.prose :is(th,td), .article-content :is(th,td) { border-bottom: 1px solid var(--line); padding: .55em .8em; white-space: nowrap; }
+.prose th, .article-content th { background: var(--tint); }
+.prose .md-photo + h2 { margin-top: 1.5em; }
+.reading-aside .toc { max-height: calc(100vh - 190px); overflow-y: auto; }
+.md-expand { cursor:zoom-in; background:none; border:none; padding:0; display:block; width:100%; }
+.md-viewer { padding:14px; margin:auto; background:#111526; color:white; border:0; border-radius:10px; text-align:center; max-width:96vw; }
+.md-viewer::backdrop { background:#06091bd9 }
+.md-viewer img { display:block; margin:auto; width:min(90vw,1200px); height:72vh; object-fit:contain; }
+.md-viewer button { background:transparent; color:inherit; padding:10px; border:1px solid; cursor:pointer; }
+.md-viewer p { margin:8px auto; font-size:14px; }
+.md-math { overflow:auto; font-size:1.12em; padding:1em; background:var(--tint); }
+.md-math math { margin:auto; width:max-content; }
+:is(.prose,.article-content) pre.md-code { background:#181d32; color:#eef2ff; padding:16px; overflow:auto; line-height:1.65; }
+:is(.prose,.article-content) pre.md-code:has(.copy-code) { padding-top:46px; }
+:is(.prose,.article-content) pre.md-code code { display:block; overflow:auto; color:inherit; background:none; white-space:pre; font-size:14px; }
+.md-code :is(.hljs-keyword,.hljs-type,.hljs-literal) { color:#ffaddc }
+.md-code :is(.hljs-number,.hljs-string) { color:#8ff2dd }
+.md-code :is(.hljs-title,.hljs-built_in) { color:#ffd289 }
+.md-code .hljs-comment { color:#aebcda }
+.md-nav { display:none; background:var(--surface); border:1px solid var(--line); padding:.6em 1em; }
+.md-nav summary { color:var(--draw); cursor:pointer; }
+.md-nav { margin-bottom:1.2em; }
+.md-viewer img { cursor:zoom-in; }
+.md-viewer img.enlarged { width:auto; height:auto; max-width:none; cursor:zoom-out; }
+.md-viewer .image-pan { overflow:auto; max-height:72vh; max-width:90vw; }
+.md-viewer .image-pan img.enlarged { min-width:150%; }
+.md-nav a { display:block; padding:.4em 0; }
+:is(.article-toc,.toc) a[aria-current] { font-weight:bold; color:var(--orange); }
+:is(.prose,.article-content) :is(h2,h3,h4) { scroll-margin-top:98px; }
+@media screen and (max-width:1000px) {
+  .md-nav { display:block; }
+  .reading-layout:has(.md-nav) .reading-aside .toc { display:none; }
+  .prose,.article-content { min-width:0; }
+}
+.md-controls,.md-pager { display:flex; align-items:baseline; gap:.6rem; margin:1.4em 0; font:600 14px/1.6 "Microsoft YaHei",sans-serif; }
+.md-controls { scroll-margin-top:125px; }
+.md-controls .md-nav { display:block; flex:1; margin:0; border-radius:6px; padding:.65em .9em; }
+.md-controls .md-nav[open] { max-height:55vh; overflow:auto; }
+.md-controls .md-nav a { font-weight:500; text-decoration:none; border:0; padding:.48em 0; }
+.md-controls .md-nav .md-sub { padding-left:1em; color:var(--muted); font-size:13px; }
+.md-controls .md-nav .md-selected { font-weight:700; color:var(--orange); }
+.md-controls button,.md-pager button,.md-pager a { background:var(--tint); color:var(--draw); border:0; border-radius:6px; cursor:pointer; font:inherit; padding:.7em .8em; text-decoration:none; }
+.md-pager { justify-content:space-between; border-top:1px solid var(--line); padding-top:1.25em; }
+.md-pager button { margin:auto; background:none; padding-inline:0; }
+#intro { scroll-margin-top:125px; }
+@media screen {
+  :is(.prose,.article-content):has(.md-controls) [hidden] { display:none!important; }
+}
+@media(max-width:480px) {
+  .md-controls:has(details[open]) { flex-direction:column; align-items:stretch; }
+  .md-controls .md-nav[open] { flex:auto; }
+  .md-pager { font-size:13px; gap:4px; }
+  .md-pager a { padding-inline:.45em; }
+}
+@media print {
+  .md-controls,.md-pager { display:none; }
+  :is(.prose,.article-content):has(.md-controls) > [hidden]:not(.md-pager) { display:revert!important; }
+  .md-scroll svg { min-width: 0 !important; max-height: 200mm; }
+  .md-scroll { overflow: visible; }
+  .prose :is(td,th), .article-content :is(td,th) { white-space: normal; }
+}
