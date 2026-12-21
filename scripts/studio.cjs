@@ -108,7 +108,7 @@ ${home?themeInit:''}${css(p)}${game?`<link rel="stylesheet" href="${p}assets/sho
  <button data-play="${t.play}" data-pause="${t.pause}">${t.play}</button><audio controls preload="none" hidden></audio><span hidden>${t.failed}</span></details></aside></div></section>`;
  const gamePage=`<section class="marquee"><div class="visual"></div>
  <div class="shell"><div class="bill">${badge}${logo}
- <p>${t.tag}</p><div class="actions"><a class="btn primary" href="#download">${icon('download')} ${t.get}</a>${trailer()}</div></div>
+ <p>${t.tag}</p><div class="actions"><a class="btn primary" href="#download">${icon('download')} ${download?t.download:t.get}</a>${trailer()}</div></div>
  <a class="scroll" aria-label="${t.rules}" href="#rules">SCROLL ${icon('down')}</a></div></section>
  <section id="rules" class="shell chapters">
  <div class="croupier"><div class="arc"></div><img width="820" height="814" src="${a}femme.webp" alt="" loading="lazy"></div>
@@ -118,7 +118,7 @@ ${home?themeInit:''}${css(p)}${game?`<link rel="stylesheet" href="${p}assets/sho
  <section id="gallery" class="shell"><small>02 &nbsp;/&nbsp; PSP GALLERY</small><h2>${t.gallery}</h2>
  <div class="screens">${t.galleryText.map((name,i)=>`<a href="${a}screen${i}.webp"><img src="${a}screen${i}.webp" alt="${name}" width="480" height="272" loading="lazy"><span>${name} ${icon('expand')}</span></a>`).join('')}</div></section>
  <dialog id="zoom" aria-label="${t.gallery}"><div class="dialog-top"><strong></strong><button class="tool dismiss" aria-label="${t.close}" autofocus>${icon('close')}</button></div><img alt="" width="480" height="272" loading="lazy"><div class="arrows">${arrows}</div></dialog>
- <section id="download"><div class="shell"><div class="pack"><small>03 &nbsp;/&nbsp; β0.1.9 · ZIP 287.87 MiB</small><h2>${t.get}</h2>
+ <section id="download"><div class="shell"><div class="pack"><small>03 &nbsp;/&nbsp; β0.1.9 · ZIP 287.87 MiB</small><h2>${download?t.download:t.get}</h2>
  ${download?`<a class="release-zip" href="${download}">${icon('github')} ${t.download} · GitHub ↗</a>`:`<p>${t.join}</p><div class="ticket"><div><span>${t.group}</span><strong>${qq}</strong></div><button data-copy="${t.copy}" data-done="${t.copied}" data-manual="${t.select}">${icon('copy')}<span>${t.copy}</span></button></div><output class="copy-result"></output>`}
  <details><summary>${t.install} ${icon('down')}</summary><p>${t.setup}</p><p>${t.path}<code>PSP/GAME/SHOTTRIK/EBOOT.PBP</code></p></details>
  <details><summary>${t.languages} ${icon('down')}</summary><p>${Object.values(alphabet).join(' · ')}</p><p>${t.voice}</p></details></div>
