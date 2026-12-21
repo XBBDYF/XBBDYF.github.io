@@ -21,6 +21,15 @@
 #discussion[data-topic=shottrick] .chat-send,.release-zip{background:#fb95bf;color:#321029}
 .release-zip{display:inline-flex;align-items:center;gap:12px;margin:18px 0;font-weight:bold}
 .release-zip svg{width:20px;height:20px}
+#discussion:not(.chat-signed) .message-tools{display:none}
+#discussion .community-tools{margin:8px 0;overflow-wrap:anywhere}
+#discussion .community-tools strong{font-size:18px}
+#discussion .community-tools form{margin:8px 0}
+#discussion .community-tools input{margin-bottom:8px}
+#discussion .recovery-key{background:var(--soft);padding:16px;border:1px solid var(--accent);border-radius:10px}
+#discussion .recovery-key code{display:block;white-space:normal;user-select:all;color:var(--text);background:none;font-size:15px}
+#discussion .community-tools .chat-row{white-space:pre-wrap}
+#discussion .message-tools button{font-size:13px;padding:4px 12px 0 0}
 #discussion .chat-auth{display:flex;align-items:end;flex-wrap:wrap;gap:14px}
 #discussion .chat-auth label{flex:1 1 160px;min-width:0;font-size:14px}
 #discussion .chat-auth input{background:var(--panel);border-radius:6px;margin-top:6px;font-size:16px}

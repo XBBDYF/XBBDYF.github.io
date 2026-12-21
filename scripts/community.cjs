@@ -5,7 +5,8 @@ if (api && !/^https:\/\/[\w.-]+(?::\d+)?$/.test(api)) throw Error('Expected HTTP
 function mount(html, prefix, topic, hash, anchor='</main>'){
   const css=prefix+'assets/community.css?v='+hash('assets/community.css');
   const js=prefix+'assets/community.js?v='+hash('assets/community.js');
-  return html.replace('</head>',`<link rel="stylesheet" href="${css}"><script defer src="${js}"></script></head>`)
+  const tools=prefix+'assets/community-tools.js?v='+hash('assets/community-tools.js');
+  return html.replace('</head>',`<link rel="stylesheet" href="${css}"><script defer src="${tools}"></script><script defer src="${js}"></script></head>`)
     .replace(anchor,`<div id="discussion" data-topic="${topic}" data-api="${api}" hidden></div>`+anchor);
 }
 module.exports={mount,release};

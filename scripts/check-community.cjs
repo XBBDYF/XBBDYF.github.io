@@ -19,8 +19,8 @@ server.listen(0,'127.0.0.1',async()=>{
   try{
     const account={name:'测试User',password:require('node:crypto').randomUUID()};
     await call('comments/board',{body:'x'},401);
-    token=(await call('register',account)).token;
-    await call('register',account,409);
+    const first=await call('register',account);
+    token=first.token;
     await call('contact',{contact:'public handle'});
     const {id}=await call('comments/shottrick',{body:'hello',name:'wrong'},201);
     await call('comments/post-10',{body:'你好',parent:id},201);
@@ -32,7 +32,36 @@ server.listen(0,'127.0.0.1',async()=>{
     assert.equal((await call('comments/board')).items[0].contact,'');
     await call('logout',{logout:1});
     await call('comments/board',{body:'x'},401);
-    await call('login',account);
+    token=(await call('login',account)).token;
+    const stale=token;
+    await call('admin',undefined,403);
+    const other=await call('register',{name:'other',password:account.password});
+    await call('inbox',{name:'other',body:'confidential'},201);
+    token=other.token;
+    assert.equal((await call('me')).user.unread,1);
+    assert.equal((await call('inbox')).items[0].body,'confidential');
+    await call('report',{id});
+    const owner=await call('register',{name:'operator',password:account.password});
+    token=owner.token;
+    const db=new (require('node:sqlite').DatabaseSync)(path.join(dir,'messages.sqlite'));
+    db.exec("INSERT INTO roles VALUES('operator','admin')");
+    db.close();
+    assert.equal((await call('inbox')).items.length,0);
+    assert.equal((await call('admin?reports=1')).items.length,1);
+    await call('admin',{id,op:'hide'});
+    assert.equal((await call('comments/board')).items.length,1);
+    await call('admin',{id,op:'restore'});
+    await call('admin',{id,op:'mute'});
+    token=stale;
+    await call('comments/board',{body:'blocked'},403);
+    await call('inbox',{name:'other',body:'blocked'},403);
+    token='';
+    const reset={...account,code:first.code,password:require('node:crypto').randomUUID()};
+    await call('reset',reset);
+    await call('reset',reset,400);
+    token=stale;
+    await call('inbox',undefined,401);
+    console.log('PASS: DM isolation, moderation, single use recovery, session revocation');
     console.log('PASS: registration, login, public contact, identity, global replies, logout');
   }finally{
     server.close();

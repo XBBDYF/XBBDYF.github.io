@@ -67,7 +67,10 @@
   let token='';
   try{token=sessionStorage.getItem('communitySession')||'';}catch{}
   const headers=()=>token?{Authorization:'Bearer '+token}:{};
-  function identify(user,next=''){
+  let revision;
+  function refresh(){list.replaceChildren();oldest=latest=0;load();}
+  const tools=window.communityTools(root,base,headers,refresh);
+  function identify(user,next='',code){
     token=next;
     try{sessionStorage.setItem('communitySession',token);}catch{}
     auth.hidden=!!user;
@@ -75,6 +78,8 @@
     member.querySelector('b').textContent=user?'@'+user.name:'';
     member.querySelector('input').value=user?.contact||'';
     auth.reset();
+    tools.identify(user,code);
+    if(!user){form.reset();target.hidden=true;parent=0;pick.textContent=label;}
   }
   async function account(action,data){
     note.textContent='…';
@@ -86,7 +91,7 @@
         return;
       }
       const result=await response.json();
-      identify(result.user,result.user?(result.token||token):'');
+      identify(result.user,result.user?(result.token||token):'',result.code);
       note.textContent='';
       if(action==='contact'){
         member.querySelector('details').open=false;
@@ -128,6 +133,7 @@
       el.src=base+'/api/media/'+encodeURIComponent(m.media);
       row.append(el);
     }
+    tools.decorate(row,m);
     return row;
   }
   async function load(older=false){
@@ -136,7 +142,8 @@
     try{
       const res=await fetch(endpoint+(older?'?before='+oldest:''));
       if(!res.ok)throw Error();
-      const {items,more}=await res.json();
+      const {items,more,revision:stamp}=await res.json();
+      if(!older&&revision!==stamp){list.replaceChildren();oldest=latest=0;revision=stamp;}
       if(!latest || older){
         list.append(...items.map(message));
         oldest=items.at(-1)?.id||oldest;
@@ -176,6 +183,6 @@
   load();
   setInterval(()=>{
     const box=root.getBoundingClientRect();
-    if(!document.hidden && box.top<innerHeight && box.bottom>0)load();
+    if(!document.hidden && box.top<innerHeight && box.bottom>0){load();tools.poll();}
   },15000);
 })();

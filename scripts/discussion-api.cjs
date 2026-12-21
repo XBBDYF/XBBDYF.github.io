@@ -15,9 +15,12 @@ module.exports=function createDiscussion(dir,port){
     CREATE INDEX IF NOT EXISTS by_topic ON messages(topic,id);`);
   db.exec(`CREATE TABLE IF NOT EXISTS members(name TEXT PRIMARY KEY,salt TEXT,hash TEXT,contact TEXT DEFAULT '');
     CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,name TEXT,expires INTEGER);`);
+  const features=require('./community-features.cjs')(db);
+  const store=require('./community-storage.cjs')(dir);
   const list=db.prepare(`SELECT m.*, p.name AS replying,u.contact FROM messages m
     LEFT JOIN messages p ON p.id=m.parent LEFT JOIN members u ON u.name=m.name
-    WHERE m.id<? ORDER BY m.id DESC LIMIT 41`);
+    LEFT JOIN moderation h ON h.id=m.id
+    WHERE m.id<? AND coalesce(h.hidden,0)=0 ORDER BY m.id DESC LIMIT 41`);
   const limits=new Map();
   let pending=0;
   setInterval(()=>limits.clear(),60000).unref();
@@ -45,7 +48,11 @@ module.exports=function createDiscussion(dir,port){
       const url=new URL(req.url,base);
       const media=url.pathname.match(/^\/api\/media\/([a-f0-9-]{36}\.(png|jpg|webp|mp4|webm))$/);
       if(media && req.method==='GET'){
+        const item=db.prepare('SELECT m.id,h.hidden FROM messages m LEFT JOIN moderation h ON h.id=m.id WHERE m.media=?').get(media[1]);
+        if(!item||item.hidden)return send(404);
+        res.setHeader('Cache-Control','no-store');
         const file=path.join(dir,media[1]);
+        if(!fs.existsSync(file)&&store)return await store.read(media[1],req,res,types[media[2]]);
         if(!fs.existsSync(file))return send(404);
         const size=fs.statSync(file).size;
         const range=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
@@ -59,14 +66,15 @@ module.exports=function createDiscussion(dir,port){
         return;
       }
       const topic=url.pathname.match(/^\/api\/comments\/(board|shottrick|post-[\w-]{1,50})$/)?.[1];
-      const action=url.pathname.match(/^\/api\/(register|login|logout|contact|me)$/)?.[1];
+      const action=url.pathname.match(/^\/api\/(register|login|logout|contact|me|inbox|seen|recovery|reset|admin|report)$/)?.[1];
       if(!topic&&!action)return send(404);
       const session=digest(req.headers.authorization||'');
       const user=db.prepare('SELECT m.name,m.contact FROM sessions s JOIN members m ON m.name=s.name WHERE s.id=? AND s.expires>?').get(session,Date.now());
       if(req.method==='GET'){
-        if(action)return action==='me'?send(200,{user}):send(405);
+        if(action)return action==='me'?send(200,{user:user&&features.profile(user.name)}):features.get(action,url,user,send);
         const rows=list.all(Number(url.searchParams.get('before'))||Number.MAX_SAFE_INTEGER);
-        return send(200,{items:rows.slice(0,40),more:rows.length>40});
+        const revision=db.prepare('SELECT max(changed) stamp FROM moderation').get().stamp;
+        return send(200,{items:rows.slice(0,40),more:rows.length>40,revision});
       }
       if(req.method!=='POST'||req.headers.origin!==origin)return send(403);
       const ip=req.socket.remoteAddress;
@@ -74,10 +82,13 @@ module.exports=function createDiscussion(dir,port){
       if(limits.get(ip)>20||pending>=3)return send(429);
       const length=Number(req.headers['content-length']);
       if(!length || length>(action?8192:max+65536))return send(413);
-      if(!user&&!['login','register'].includes(action))return send(401);
+      if(!user&&!['login','register','reset'].includes(action))return send(401);
       pending++;
       try{
       const form=await new Request(base,{method:'POST',headers:req.headers,body:req,duplex:'half'}).formData();
+      if(user&&!db.prepare('SELECT 1 FROM sessions WHERE id=? AND expires>?').get(session,Date.now()))return send(401);
+      if(['inbox','seen','recovery','reset','admin','report'].includes(action))return await features.post(action,form,user,send);
+      if(user&&features.muted(user.name)&&(!action||action==='contact'))return send(403);
       if(action==='logout'){
         db.prepare('DELETE FROM sessions WHERE id=?').run(session);
         return send(200);
@@ -86,7 +97,7 @@ module.exports=function createDiscussion(dir,port){
         const contact=String(form.get('contact')||'').trim();
         if(contact.length>100)return send(400);
         db.prepare('UPDATE members SET contact=? WHERE name=?').run(contact,user.name);
-        return send(200,{user:{name:user.name,contact}});
+        return send(200,{user:features.profile(user.name)});
       }
       if(action){
         if(!['login','register'].includes(action))return send(405);
@@ -99,10 +110,12 @@ module.exports=function createDiscussion(dir,port){
         if(action==='register'){
           if(/^(admin|root|xbbdyf|管理员|站长|洗不白的衣服)$/.test(name)||!db.prepare('INSERT OR IGNORE INTO members(name,salt,hash) VALUES(?,?,?)').run(name,salt,hash.toString('hex')).changes)return send(409);
         }else if(!old||!crypto.timingSafeEqual(hash,Buffer.from(old.hash,'hex')))return send(401);
+        if(action==='login'&&!db.prepare('SELECT 1 FROM members WHERE name=? AND hash=?').get(name,old.hash))return send(401);
         const token=crypto.randomBytes(32).toString('hex');
         db.prepare('DELETE FROM sessions WHERE expires<=?').run(Date.now());
         db.prepare('INSERT INTO sessions VALUES(?,?,?)').run(digest('Bearer '+token),name,Date.now()+86400000);
-        return send(200,{token,user:{name,contact:old?.contact||''}});
+        const code=action==='register'?features.issue(name):undefined;
+        return send(200,{token,user:features.profile(name),code});
       }
       const name=user.name,body=String(form.get('body')||'').trim();
       const parent=Number(form.get('parent'))||null;
@@ -118,12 +131,13 @@ module.exports=function createDiscussion(dir,port){
         if(!ext || file.type!==types[ext])return send(415);
         if(bytes.length>(file.type.startsWith('video/')?max:max/4))return send(413);
         key=randomUUID()+'.'+ext;
-        fs.writeFileSync(path.join(dir,key),bytes,{flag:'wx'});
+        if(store)await store.put(key,bytes,file.type);
+        else fs.writeFileSync(path.join(dir,key),bytes,{flag:'wx'});
       }
       const result=db.prepare('INSERT INTO messages(topic,name,body,parent,media,created) VALUES(?,?,?,?,?,?)')
         .run(topic,name,body,parent,key,Date.now());
       send(201,{id:result.lastInsertRowid});
       }finally{pending--;}
-    }catch(error){console.error(error.message);send(400);}
+    }catch(error){console.error('community request failed',error.code||error.name);if(!res.headersSent)send(400);else res.destroy();}
   };
 };
