@@ -16,6 +16,10 @@ module.exports=function createDiscussion(dir,port){
   db.exec(`CREATE TABLE IF NOT EXISTS members(name TEXT PRIMARY KEY,salt TEXT,hash TEXT,contact TEXT DEFAULT '');
     CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,name TEXT,expires INTEGER);`);
   const features=require('./community-features.cjs')(db);
+  // Private login IDs never appear in messages or public profiles.
+  db.exec('CREATE TABLE IF NOT EXISTS login_ids(login TEXT PRIMARY KEY,name TEXT UNIQUE NOT NULL REFERENCES members(name))');
+  const lookup=db.prepare('SELECT name FROM login_ids WHERE login=?');
+  const privateName=db.prepare('SELECT 1 FROM login_ids WHERE name=?');
   const store=require('./community-storage.cjs')(dir);
   const list=db.prepare(`SELECT m.*, p.name AS replying,u.contact FROM messages m
     LEFT JOIN messages p ON p.id=m.parent LEFT JOIN members u ON u.name=m.name
@@ -87,6 +91,14 @@ module.exports=function createDiscussion(dir,port){
       try{
       const form=await new Request(base,{method:'POST',headers:req.headers,body:req,duplex:'half'}).formData();
       if(user&&!db.prepare('SELECT 1 FROM sessions WHERE id=? AND expires>?').get(session,Date.now()))return send(401);
+      if(action==='login'||action==='reset'||action==='register'){
+        const id=String(form.get('name')||'').trim().normalize('NFKC').toLowerCase();
+        const alias=lookup.get(id);
+        if(action==='register'){
+          if(alias)return send(409);
+        }else if(alias)form.set('name',alias.name);
+        else if(privateName.get(id))return send(action==='login'?401:400);
+      }
       if(['inbox','seen','recovery','reset','admin','report'].includes(action))return await features.post(action,form,user,send);
       if(user&&features.muted(user.name)&&(!action||action==='contact'))return send(403);
       if(action==='logout'){

@@ -32,7 +32,12 @@ server.listen(0,'127.0.0.1',async()=>{
     assert.equal((await call('comments/board')).items[0].contact,'');
     await call('logout',{logout:1});
     await call('comments/board',{body:'x'},401);
-    token=(await call('login',account)).token;
+    const db=new (require('node:sqlite').DatabaseSync)(path.join(dir,'messages.sqlite'));
+    db.exec("INSERT INTO login_ids VALUES('private-id','测试user')");
+    account.name='private-id';
+    const signedIn=await call('login',account);
+    assert.equal(signedIn.user.name,'测试user');
+    token=signedIn.token;
     const stale=token;
     await call('admin',undefined,403);
     const other=await call('register',{name:'other',password:account.password});
@@ -43,7 +48,6 @@ server.listen(0,'127.0.0.1',async()=>{
     await call('report',{id});
     const owner=await call('register',{name:'operator',password:account.password});
     token=owner.token;
-    const db=new (require('node:sqlite').DatabaseSync)(path.join(dir,'messages.sqlite'));
     db.exec("INSERT INTO roles VALUES('operator','admin')");
     db.close();
     assert.equal((await call('inbox')).items.length,0);
