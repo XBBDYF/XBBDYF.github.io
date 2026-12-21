@@ -61,7 +61,10 @@ for(const l of locales){
    cache('assets/shottrick.css',html);
    const release=require('./community.cjs').release;
    const direct=!!release&&!l.startsWith('zh');
-   assert.ok(html.includes('data-unlock')&&!html.includes('1138564593')&&!html.includes(release));
+   assert.equal(html.includes('data-unlock'),direct);
+   assert.equal(html.includes('data-reward'),direct);
+   assert.equal(html.includes('<strong>1138564593</strong>'),!direct);
+   if(release)assert.ok(!html.includes(release));
    if(direct)assert.ok(html.includes('data-release')&&!html.includes('QQ'),l+' GitHub download text');
    assert.ok(!html.includes('1103558445'));
    assert.ok(html.includes('PSP/GAME/SHOTTRIK/EBOOT.PBP'));

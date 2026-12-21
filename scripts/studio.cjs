@@ -134,8 +134,8 @@ ${home?themeInit:''}${css(p)}${game?`<link rel="stylesheet" href="${p}assets/sho
  <div class="screens">${t.galleryText.map((name,i)=>`<a href="${a}screen${i}.webp"><img src="${a}screen${i}.webp" alt="${name}" width="480" height="272" loading="lazy"><span>${name} ${icon('expand')}</span></a>`).join('')}</div></section>
  <dialog id="zoom" aria-label="${t.gallery}"><div class="dialog-top"><strong></strong><button class="tool dismiss" aria-label="${t.close}" autofocus>${icon('close')}</button></div><img alt="" width="480" height="272" loading="lazy"><div class="arrows">${arrows}</div></dialog>
  <section id="download"><div class="shell"><div class="pack"><small>03 &nbsp;/&nbsp; β0.1.9 · ZIP 287.87 MiB</small><h2>${download?t.download:t.get}</h2>
- <a class="release-zip" href="#discussion" data-unlock>${unlock[lang]||unlock[lang.split("-")[0]]} ↓</a>
- <div hidden data-reward>${download?`<a class="release-zip" data-release>${icon('github')} ${t.download} · GitHub ↗</a>`:`<p>${t.join}</p><div class="ticket"><div><span>${t.group}</span><strong></strong></div><button data-copy="${t.copy}" data-done="${t.copied}" data-manual="${t.select}">${icon('copy')}<span>${t.copy}</span></button></div><output class="copy-result"></output>`}</div>
+ ${download?`<a class="release-zip" href="#discussion" data-unlock>${unlock[lang]||unlock[lang.split("-")[0]]} ↓</a>
+ <div hidden data-reward><a class="release-zip" data-release>${icon('github')} ${t.download} · GitHub ↗</a></div>`:`<p>${t.join}</p><div class="ticket"><div><span>${t.group}</span><strong>1138564593</strong></div><button data-copy="${t.copy}" data-done="${t.copied}" data-manual="${t.select}">${icon('copy')}<span>${t.copy}</span></button></div><output class="copy-result"></output>`}
  <details><summary>${t.install} ${icon('down')}</summary><p>${t.setup}</p><p>${t.path}<code>PSP/GAME/SHOTTRIK/EBOOT.PBP</code></p></details>
  <details><summary>${t.languages} ${icon('down')}</summary><p>${Object.values(alphabet).join(' · ')}</p><p>${t.voice}</p></details></div>
  <div class="edition"><img width="1350" height="641" src="${a}duel.webp" alt="PSP" loading="lazy">
