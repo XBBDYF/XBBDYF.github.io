@@ -180,6 +180,8 @@
   target.onclick=()=>{parent=0;target.hidden=true;};
   pick.onclick=()=>{if(file.value){file.value='';pick.textContent=label;}else file.click();};
   file.onchange=()=>{pick.textContent=file.value?file.files[0].name+' ×':label;};
+  // Only show the published announcement while it is public and owned by the site admin.
+  const pinnedId=topic==='shottrick'?39:null;
   function message(m){
     const row=document.createElement('div');
     row.className='chat-row';
@@ -187,6 +189,12 @@
     const author=row.querySelector('b');
     author.textContent=m.name;
     if(m.owner)author.append(tools.badge());
+    if(m.owner&&m.id===pinnedId){
+      row.classList.add('chat-pinned');
+      const pin=document.createElement('span');
+      pin.textContent='📌 '+({zh:'置顶','zh-Hant':'置頂',ja:'固定',ko:'고정',fr:'Épinglé',de:'Angeheftet',es:'Fijado',pt:'Fixado',it:'In evidenza',pl:'Przypięto',ru:'Закреплено',tr:'Sabitlendi',th:'ปักหมุด'}[lang==='zh-Hant'?lang:lang.split('-')[0]]||'Pinned');
+      row.prepend(pin);
+    }
     if(m.replying)author.append(' → @'+m.replying);
     if(m.replyingOwner)author.append(tools.badge());
     row.querySelector('time').textContent=new Date(m.created).toLocaleString(lang,{dateStyle:'short',timeStyle:'short'});
@@ -244,7 +252,15 @@
       if(poll&&page>1)return load(page);
       page=data.page;anchor=data.anchor;revision=data.revision;
       notice.hidden=true;
-      list.replaceChildren(...data.items.map(message));
+      let pinned=data.items.find(m=>m.id===pinnedId&&m.owner);
+      if(pinnedId&&!pinned){
+        try{
+          const result=await fetch(endpoint+'?before='+(pinnedId+1));
+          if(result.ok)pinned=(await result.json()).items.find(m=>m.id===pinnedId&&m.owner);
+        }catch{/* Keep regular comments available if the announcement cannot load. */}
+        if(seq!==requestId)return;
+      }
+      list.replaceChildren(...(pinned?[pinned,...data.items.filter(m=>m.id!==pinnedId)]:data.items).map(message));
       navigate(data.pages,data.total);
       if(!data.total)status.textContent=empty;
       else if([empty,error].includes(status.textContent))status.textContent='';

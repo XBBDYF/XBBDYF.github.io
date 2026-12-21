@@ -57,6 +57,8 @@
 #discussion .chat-new{width:100%}
 #discussion .chat-row{scroll-margin-top:96px}
 #discussion .chat-fold{padding-left:0}
+#discussion .chat-list .chat-pinned{padding:14px;margin:12px 0;border:1px solid #dab16d;border-radius:14px;background:var(--soft)}
+#discussion .chat-pinned>span{display:block;margin-bottom:6px;color:#ffdc96;font:700 13px/1.5 system-ui}
 #discussion .chat-by b{min-width:0;overflow-wrap:anywhere}
 @media(max-width:600px){
  #discussion{width:96%;padding:12px;margin:26px auto;border-radius:14px}
