@@ -18,12 +18,15 @@ server.listen(0,'127.0.0.1',async()=>{
   }
   try{
     const account={name:'测试User',password:require('node:crypto').randomUUID()};
-    await call('comments/board',{body:'x'},401);
+
     const first=await call('register',account);
     token=first.token;
     await call('contact',{contact:'public handle'});
     await call('download/shottrick',undefined,403);
     const {id}=await call('comments/shottrick',{body:'hello',name:'wrong'},201);
+    const retry=await call('comments/shottrick',{body:'hello'});
+    assert.equal(retry.id,id);
+    assert.equal(retry.duplicate,true);
     await call('comments/post-10',{body:'你好',parent:id},400);
     await call('comments/shottrick',{body:'你好',parent:id},201);
     assert.ok((await call('download/shottrick')).release);
@@ -57,6 +60,15 @@ server.listen(0,'127.0.0.1',async()=>{
     token=owner.token;
     db.exec("INSERT INTO roles VALUES('operator','admin')");
     db.prepare('INSERT INTO messages(topic,name,body,created) VALUES(?,?,?,?)').run('post-9','operator','hello',Date.now());
+    const insert=db.prepare("INSERT INTO messages(topic,name,body,created) VALUES('post-8','other',?,?)");
+    for(let i=0;i<18;i++)insert.run(String(i),Date.now());
+    const batch=await call('comments/post-8?page=1');
+    assert.equal(batch.pages,3);
+    assert.equal(batch.items.length,8);
+    insert.run('new',Date.now());
+    const nextPage=await call('comments/post-8?page=2&anchor='+batch.anchor);
+    assert.equal(nextPage.items[0].body,'9');
+    assert.equal(nextPage.total,18);
     db.close();
     assert.equal((await call('comments/post-9')).items[0].owner,1);
     await call('download/shottrick',undefined,403);

@@ -57,12 +57,49 @@
     <div class="chat-tools"><input hidden name="file" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm">
     <button type="button" class="chat-attach">＋ ${attach}</button><small>JPG / PNG / WebP ≤ 8 MiB · MP4 / WebM ≤ 32 MiB</small>
     <button class="chat-send">${post} ↗</button></div></form>
-    <div role="status"></div><div class="chat-list"></div><button class="chat-more" hidden>${more}</button>`;
+    <div role="status"></div><button class="chat-new" hidden></button><div class="chat-pages" tabindex="-1"></div><div class="chat-list"></div><div class="chat-pages"></div>`;
   root.hidden=false;
   const $=s=>root.querySelector(s), form=$('.chat-write'), fields=form.elements;
   const file=fields.file, target=$('.chat-target'), status=$('[role=status]'), list=$('.chat-list');
   const pick=$('.chat-attach'), label=pick.textContent;
-  let parent=0,oldest=0,latest=0,busy=false;
+  let parent=0,page=1,anchor=0,requestId=0,sending=false;
+  const [expand,collapse,previous,next,newText]=({
+    zh:'展开|收起|上一页|下一页|新评论','zh-Hant':'展開|收起|上一頁|下一頁|新留言',
+    ja:'続きを読む|閉じる|前へ|次へ|新着',ko:'더 보기|접기|이전|다음|새 댓글',
+    fr:'Lire la suite|Réduire|Précédent|Suivant|Nouveaux commentaires',
+    de:'Mehr lesen|Weniger|Zurück|Weiter|Neue Kommentare',
+    es:'Leer más|Ver menos|Anterior|Siguiente|Nuevos comentarios',
+    pt:'Ler mais|Recolher|Anterior|Próxima|Novos comentários',
+    it:'Leggi tutto|Riduci|Indietro|Avanti|Nuovi commenti',
+    pl:'Rozwiń|Zwiń|Wstecz|Dalej|Nowe komentarze',
+    ru:'Читать далее|Свернуть|Назад|Далее|Новые комментарии',
+    tr:'Devamı|Daralt|Önceki|Sonraki|Yeni yorumlar',
+    th:'อ่านต่อ|ย่อ|ก่อนหน้า|ถัดไป|ความคิดเห็นใหม่'
+  }[lang==='zh-Hant'?lang:lang.split('-')[0]]||'Read more|Show less|Previous|Next|New comments').split('|');
+  const bars=[...root.querySelectorAll('.chat-pages')],notice=$('.chat-new');
+  function navigate(pages,total){
+    bars.forEach((bar,i)=>{
+      bar.hidden=!total;
+      bar.replaceChildren();
+      function control(label,go,help,disabled=false){
+        const b=document.createElement('button');
+        b.type='button';b.textContent=label;b.disabled=disabled;b.setAttribute('aria-label',help);
+        b.onclick=go;bar.append(b);
+      }
+      control('‹',()=>load(page-1,true),previous,page===1);
+      const select=document.createElement('select');
+      select.setAttribute('aria-label',title+' · '+total);
+      for(let n=1;n<=pages;n++)select.add(new Option(n+' / '+pages,n,false,n===page));
+      select.onchange=()=>load(Number(select.value),true);
+      bar.append(select);
+      control('›',()=>load(page+1,true),next,page===pages);
+      if(i)control('↑ '+post,()=>{root.scrollIntoView();(token?fields.body:auth.elements.namedItem('name')).focus({preventScroll:true});},post);
+      else{
+        const count=document.createElement('small');count.textContent=title+' · '+total;bar.prepend(count);
+      }
+    });
+  }
+  notice.onclick=()=>load(1,true);
   const auth=$('.chat-auth'),member=$('.chat-member'),note=$('.chat-note');
   let token='';
   try{token=sessionStorage.getItem('communitySession')||'';}catch{}
@@ -101,7 +138,7 @@
   }
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDownload();});
   let revision;
-  function refresh(){list.replaceChildren();oldest=latest=0;load();}
+  function refresh(){revision=undefined;load(page);}
   const tools=window.communityTools(root,base,headers,refresh);
   function identify(user,next='',code){
     token=next;
@@ -153,7 +190,20 @@
     if(m.replying)author.append(' → @'+m.replying);
     if(m.replyingOwner)author.append(tools.badge());
     row.querySelector('time').textContent=new Date(m.created).toLocaleString(lang,{dateStyle:'short',timeStyle:'short'});
-    row.lastChild.textContent=m.body;
+    const content=row.lastChild;
+    content.textContent=m.body;
+    content.className='chat-text clipped';
+    const fold=document.createElement('button');
+    fold.className='chat-fold';fold.hidden=true;fold.textContent=expand;
+    fold.setAttribute('aria-expanded','false');
+    fold.onclick=()=>{
+      const short=content.classList.toggle('clipped');
+      fold.textContent=short?expand:collapse;
+      fold.setAttribute('aria-expanded',String(!short));
+      if(short&&row.getBoundingClientRect().top<0)row.scrollIntoView();
+    };
+    row.append(fold);
+    requestAnimationFrame(()=>{fold.hidden=content.scrollHeight<=content.clientHeight+1;});
     const address=document.createElement('small');
     address.dataset.member=m.name;
     address.textContent=m.contact||'';
@@ -175,40 +225,43 @@
     tools.decorate(row,m);
     return row;
   }
-  async function load(older=false){
-    if(busy)return;
-    busy=true;
+  let loading=false;
+  async function load(want=1,jump=false,poll=false){
+    if(poll&&loading)return;
+    const seq=++requestId;
+    loading=true;
     try{
-      const res=await fetch(endpoint+(older?'?before='+oldest:''));
+      const url=endpoint+'?page='+want+(want>1&&anchor?'&anchor='+anchor:'');
+      const res=await fetch(url);
       if(!res.ok)throw Error();
-      const {items,more,revision:stamp}=await res.json();
-      if(!older&&revision!==stamp){list.replaceChildren();oldest=latest=0;revision=stamp;}
-      if(!latest || older){
-        list.append(...items.map(message));
-        oldest=items.at(-1)?.id||oldest;
-        $('.chat-more').hidden=!more;
-      }else{
-        const fresh=items.filter(m=>m.id>latest);
-        if(fresh.length===items.length && more){
-          list.replaceChildren();oldest=items.at(-1).id;$('.chat-more').hidden=false;
-        }
-        list.prepend(...fresh.map(message));
+      const data=await res.json();
+      if(seq!==requestId)return;
+      if(poll&&revision===data.revision&&anchor){
+        notice.hidden=!(data.anchor>anchor);
+        notice.textContent=newText+' ↑';
+        return;
       }
-      latest=Math.max(latest,items[0]?.id||0);
-      if(!latest)status.textContent=empty;
-      else if(status.textContent===empty)status.textContent='';
-    }catch{status.textContent=error;}
-    finally{busy=false;}
+      if(poll&&page>1)return load(page);
+      page=data.page;anchor=data.anchor;revision=data.revision;
+      notice.hidden=true;
+      list.replaceChildren(...data.items.map(message));
+      navigate(data.pages,data.total);
+      if(!data.total)status.textContent=empty;
+      else if([empty,error].includes(status.textContent))status.textContent='';
+      if(jump){bars[0].scrollIntoView();bars[0].focus({preventScroll:true});}
+    }catch{if(seq===requestId&&!poll)status.textContent=error;}
+    finally{if(seq===requestId)loading=false;}
   }
-  $('.chat-more').onclick=()=>load(true);
   form.onsubmit=async e=>{
     e.preventDefault();
+    if(sending)return;
     const data=new FormData(form);
     const f=file.files[0];
     if(!fields.body.value.trim()&&!f){fields.body.focus();return;}
     if(f && f.size>(f.type.startsWith('video/')?32:8)*1048576){status.textContent=$('.chat-tools small').textContent;return;}
     if(parent)data.set('parent',parent);
-    const send=$('.chat-send');
+    const send=form.querySelector('.chat-send');
+    sending=true;fields.body.readOnly=true;pick.disabled=true;
     send.disabled=true;status.textContent='…';
     try{
       const res=await fetch(endpoint,{method:'POST',headers:headers(),body:data});
@@ -217,11 +270,11 @@
       fields.body.value='';file.value='';pick.textContent=label;target.click();
       status.textContent='';await load();checkDownload(true);
     }catch{status.textContent=error;}
-    finally{send.disabled=false;}
+    finally{sending=false;send.disabled=false;fields.body.readOnly=false;pick.disabled=false;}
   };
   load();
   setInterval(()=>{
     const box=root.getBoundingClientRect();
-    if(!document.hidden && box.top<innerHeight && box.bottom>0){load();tools.poll();}
+    if(!document.hidden && box.top<innerHeight && box.bottom>0){load(1,false,true);tools.poll();}
   },15000);
 })();

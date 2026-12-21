@@ -29,6 +29,11 @@ module.exports=function createDiscussion(dir,port){
     WHERE m.topic=? AND m.id<? AND coalesce(h.hidden,0)=0 ORDER BY m.id DESC LIMIT 41`);
   const limits=new Map();
   let pending=0;
+  const uploading=new Set();
+  db.exec('CREATE TABLE IF NOT EXISTS recent_posts(fingerprint TEXT PRIMARY KEY,id INTEGER,created INTEGER)');
+  const visible=' FROM messages m LEFT JOIN moderation h ON h.id=m.id WHERE m.topic=? AND coalesce(h.hidden,0)=0';
+  const count=db.prepare('SELECT count(*) n,max(m.id) newest'+visible+' AND m.id<=?');
+  const pageRows=db.prepare(list.sourceSQL.replace('LIMIT 41','LIMIT 8 OFFSET ?'));
   setInterval(()=>limits.clear(),60000).unref();
   const types={png:'image/png',jpg:'image/jpeg',webp:'image/webp',mp4:'video/mp4',webm:'video/webm'};
   function format(b){
@@ -87,8 +92,16 @@ module.exports=function createDiscussion(dir,port){
       }
       if(req.method==='GET'){
         if(action)return action==='me'?send(200,{user:user&&features.profile(user.name)}):features.get(action,url,user,send);
-        const rows=list.all(topic,Number(url.searchParams.get('before'))||Number.MAX_SAFE_INTEGER);
         const revision=db.prepare('SELECT max(h.changed) stamp FROM moderation h JOIN messages m ON m.id=h.id WHERE m.topic=?').get(topic).stamp;
+        if(url.searchParams.has('page')){
+          const anchor=Number(url.searchParams.get('anchor'))||Number.MAX_SAFE_INTEGER;
+          const {n:total,newest}=count.get(topic,anchor);
+          const pages=Math.max(1,Math.ceil(total/8));
+          const page=Math.min(pages,Math.max(1,Math.floor(Number(url.searchParams.get('page'))||1)));
+          const items=pageRows.all(topic,(newest||0)+1,(page-1)*8);
+          return send(200,{items,page,pages,total,anchor:newest,revision});
+        }
+        const rows=list.all(topic,Number(url.searchParams.get('before'))||Number.MAX_SAFE_INTEGER);
         return send(200,{items:rows.slice(0,40),more:rows.length>40,revision});
       }
       if(req.method!=='POST'||req.headers.origin!==origin)return send(403);
@@ -145,21 +158,38 @@ module.exports=function createDiscussion(dir,port){
       const file=form.get('file');
       if(!name||name.length>32||body.length>2000||(!body&&!file?.size))return send(400);
       if(parent&&!db.prepare('SELECT m.id FROM messages m LEFT JOIN moderation h ON h.id=m.id WHERE m.id=? AND m.topic=? AND coalesce(h.hidden,0)=0').get(parent,topic))return send(400);
-      let key=null;
+      let key=null,bytes;
       if(file?.size){
         const disk=fs.statfsSync(dir);
         if(disk.bavail*disk.bsize<5*1024**3)return send(507);
         if(db.prepare('SELECT count(*) n FROM messages WHERE name=? AND media IS NOT NULL AND created>?').get(name,Date.now()-86400000).n>=5)return send(429);
-        const bytes=Buffer.from(await file.arrayBuffer()),ext=format(bytes);
+        bytes=Buffer.from(await file.arrayBuffer());
+        const ext=format(bytes);
         if(!ext || file.type!==types[ext])return send(415);
         if(bytes.length>(file.type.startsWith('video/')?max:max/4))return send(413);
         key=randomUUID()+'.'+ext;
+      }
+      const fingerprint=digest(JSON.stringify([topic,name,parent,body,bytes?digest(bytes):null]));
+      db.prepare('DELETE FROM recent_posts WHERE created<?').run(Date.now()-120000);
+      const previous=db.prepare('SELECT id FROM recent_posts WHERE fingerprint=?').get(fingerprint);
+      if(previous)return send(200,{id:previous.id,duplicate:true});
+      if(uploading.has(fingerprint))return send(409);
+      uploading.add(fingerprint);
+      try{
+      if(key){
         if(store)await store.put(key,bytes,file.type);
         else fs.writeFileSync(path.join(dir,key),bytes,{flag:'wx'});
       }
-      const result=db.prepare('INSERT INTO messages(topic,name,body,parent,media,created) VALUES(?,?,?,?,?,?)')
-        .run(topic,name,body,parent,key,Date.now());
-      send(201,{id:result.lastInsertRowid});
+      db.exec('BEGIN IMMEDIATE');
+      let id;
+      try{
+        id=db.prepare('INSERT INTO messages(topic,name,body,parent,media,created) VALUES(?,?,?,?,?,?)')
+          .run(topic,name,body,parent,key,Date.now()).lastInsertRowid;
+        db.prepare('INSERT INTO recent_posts VALUES(?,?,?)').run(fingerprint,id,Date.now());
+        db.exec('COMMIT');
+      }catch(e){db.exec('ROLLBACK');throw e;}
+      send(201,{id});
+      }finally{uploading.delete(fingerprint);}
       }finally{pending--;}
     }catch(error){console.error('community request failed',error.code||error.name);if(!res.headersSent)send(400);else res.destroy();}
   };
