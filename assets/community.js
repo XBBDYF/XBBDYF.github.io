@@ -1,0 +1,181 @@
+(() => {
+  const root=document.querySelector('#discussion');
+  if(!root)return;
+  const {api,topic}=root.dataset;
+  const local=location.hostname==='127.0.0.1';
+  if(!api&&!local)return;
+  const lang=document.documentElement.lang;
+  const labels={
+    zh:'留言板|评论区|昵称|说点什么吧…|图片或视频|发送|回复|更多|暂时没有留言，来打个招呼吧。|操作失败，请重试',
+    'zh-Hant':'留言板|留言區|暱稱|想說點什麼？|圖片或影片|傳送|回覆|更多|還沒有留言，來打聲招呼吧。|操作失敗，請重試',
+    en:'Guestbook|Discussion|Nickname|Write a message…|Photo or video|Post|Reply|More|Be the first to say hello.|Try again',
+    ja:'掲示板|コメント|ニックネーム|メッセージを書く…|画像・動画|投稿|返信|もっと見る|最初のコメントを書きませんか？|再試行してください',
+    ko:'방명록|댓글|닉네임|메시지 작성…|사진 또는 동영상|등록|답글|더 보기|첫 댓글을 남겨 보세요.|다시 시도하세요',
+    de:'Gästebuch|Kommentare|Spitzname|Nachricht schreiben…|Bild oder Video|Senden|Antworten|Mehr|Schreib den ersten Beitrag.|Erneut versuchen',
+    fr:'Livre d’or|Discussion|Pseudo|Votre message…|Photo ou vidéo|Publier|Répondre|Plus|Laissez le premier message.|Réessayez',
+    es:'Libro de visitas|Comentarios|Apodo|Escribe un mensaje…|Foto o vídeo|Enviar|Responder|Más|Deja el primer comentario.|Reintentar',
+    it:'Libro degli ospiti|Commenti|Nome|Scrivi un messaggio…|Foto o video|Invia|Rispondi|Altro|Scrivi il primo messaggio.|Riprova',
+    pt:'Mural|Comentários|Apelido|Escreva uma mensagem…|Foto ou vídeo|Enviar|Responder|Mais|Deixe a primeira mensagem.|Tente novamente',
+    ru:'Гостевая книга|Комментарии|Имя|Ваше сообщение…|Фото или видео|Отправить|Ответить|Ещё|Оставьте первое сообщение.|Повторите попытку',
+    pl:'Księga gości|Komentarze|Pseudonim|Wpisz wiadomość…|Zdjęcie lub film|Wyślij|Odpowiedz|Więcej|Dodaj pierwszy wpis.|Spróbuj ponownie',
+    th:'สมุดเยี่ยม|ความคิดเห็น|ชื่อเล่น|เขียนข้อความ…|รูปภาพหรือวิดีโอ|ส่ง|ตอบกลับ|เพิ่มเติม|ทักทายเป็นคนแรก|ลองอีกครั้ง',
+    tr:'Ziyaretçi defteri|Yorumlar|Takma ad|Mesaj yaz…|Fotoğraf veya video|Gönder|Yanıtla|Daha fazla|İlk mesajı yaz.|Tekrar dene'
+  };
+  const [board,title,name,body,attach,post,reply,more,empty,error]=(labels[lang]||labels[lang.split('-')[0]]||labels.en).split('|');
+  const base=local?'':api;
+  const endpoint=base+'/api/comments/board';
+  const accounts={
+    zh:'全站公开 · 所有语言共享|登录|注册|密码|退出|公开联系方式（选填）|保存|账号已被占用|账号或密码有误',
+    'zh-Hant':'全站公開 · 所有語言共享|登入|註冊|密碼|登出|公開聯絡方式（選填）|儲存|帳號已被使用|帳號或密碼有誤',
+    en:'Public · All languages|Sign in|Register|Password|Sign out|Public contact (optional)|Save|Name unavailable|Invalid name or password',
+    ja:'全言語共通・公開|ログイン|登録|パスワード|ログアウト|公開連絡先（任意）|保存|使用できない名前です|名前またはパスワードが無効です',
+    ko:'모든 언어 공개|로그인|가입|비밀번호|로그아웃|공개 연락처 (선택)|저장|사용할 수 없는 이름|이름 또는 비밀번호 오류',
+    de:'Öffentlich · Alle Sprachen|Anmelden|Registrieren|Passwort|Abmelden|Öffentlicher Kontakt (optional)|Speichern|Name vergeben|Name oder Passwort ungültig',
+    es:'Público · Todos los idiomas|Entrar|Registrarse|Contraseña|Salir|Contacto público (opcional)|Guardar|Nombre no disponible|Nombre o contraseña no válidos',
+    fr:'Public · Toutes les langues|Connexion|Inscription|Mot de passe|Déconnexion|Contact public (facultatif)|Enregistrer|Nom indisponible|Identifiants invalides',
+    it:'Pubblico · Tutte le lingue|Accedi|Registrati|Password|Esci|Contatto pubblico (opzionale)|Salva|Nome non disponibile|Credenziali non valide',
+    pt:'Público · Todos os idiomas|Entrar|Cadastrar|Senha|Sair|Contato público (opcional)|Salvar|Nome indisponível|Dados inválidos',
+    ru:'Публично · Все языки|Войти|Регистрация|Пароль|Выйти|Открытый контакт (необязательно)|Сохранить|Имя занято|Неверное имя или пароль',
+    tr:'Herkese açık · Tüm diller|Giriş|Kayıt ol|Parola|Çıkış|Açık iletişim (isteğe bağlı)|Kaydet|İsim kullanılamıyor|Geçersiz ad veya parola',
+    th:'สาธารณะ · ทุกภาษา|เข้าสู่ระบบ|ลงทะเบียน|รหัสผ่าน|ออกจากระบบ|ช่องทางติดต่อสาธารณะ (ไม่บังคับ)|บันทึก|ชื่อนี้ไม่ว่าง|ชื่อหรือรหัสผ่านไม่ถูกต้อง',
+    pl:'Publiczne · Wszystkie języki|Zaloguj|Rejestracja|Hasło|Wyloguj|Kontakt publiczny (opcjonalny)|Zapisz|Nazwa zajęta|Błędna nazwa lub hasło'
+  };
+  const [scope,login,register,password,logout,contact,save,taken,invalid]=(accounts[lang]||accounts[lang.split('-')[0]]||accounts.en).split('|');
+  root.innerHTML=`<div class="chat-top"><strong>${board}</strong><small>${local?'LOCAL · ':''}${scope}</small></div>
+    <form class="chat-auth" method="post">
+      <label>${name} · 2–24 <input name="name" autocomplete="username" minlength="2" maxlength="24" required></label>
+      <label>${password} · 12–128 <input name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required></label>
+      <div><button value="login">${login}</button><button class="chat-send" value="register">${register}</button></div>
+    </form>
+    <div class="chat-member" hidden><b></b> <button type="button">${logout}</button>
+      <details><summary>${contact}</summary><form><input name="contact" aria-label="${contact}" maxlength="100"><button>${save}</button></form></details>
+    </div>
+    <div class="chat-note" role="alert"></div>
+    <form class="chat-write" hidden>
+    <button hidden type="button" class="chat-target"></button>
+    <textarea name="body" maxlength="2000" rows="3" aria-label="${body}" placeholder="${body}"></textarea>
+    <div class="chat-tools"><input hidden name="file" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm">
+    <button type="button" class="chat-attach">＋ ${attach}</button><small>JPG / PNG / WebP ≤ 8 MiB · MP4 / WebM ≤ 32 MiB</small>
+    <button class="chat-send">${post} ↗</button></div></form>
+    <div role="status"></div><div class="chat-list"></div><button class="chat-more" hidden>${more}</button>`;
+  root.hidden=false;
+  const $=s=>root.querySelector(s), form=$('.chat-write'), fields=form.elements;
+  const file=fields.file, target=$('.chat-target'), status=$('[role=status]'), list=$('.chat-list');
+  const pick=$('.chat-attach'), label=pick.textContent;
+  let parent=0,oldest=0,latest=0,busy=false;
+  const auth=$('.chat-auth'),member=$('.chat-member'),note=$('.chat-note');
+  let token='';
+  try{token=sessionStorage.getItem('communitySession')||'';}catch{}
+  const headers=()=>token?{Authorization:'Bearer '+token}:{};
+  function identify(user,next=''){
+    token=next;
+    try{sessionStorage.setItem('communitySession',token);}catch{}
+    auth.hidden=!!user;
+    member.hidden=form.hidden=!user;
+    member.querySelector('b').textContent=user?'@'+user.name:'';
+    member.querySelector('input').value=user?.contact||'';
+    auth.reset();
+  }
+  async function account(action,data){
+    note.textContent='…';
+    try{
+      const response=await fetch(base+'/api/'+action,{headers:headers(),method:data?'POST':'GET',body:data});
+      if(!response.ok){
+        note.textContent=response.status===409?taken:[401,400].includes(response.status)?invalid:error;
+        if(response.status===401)identify();
+        return;
+      }
+      const result=await response.json();
+      identify(result.user,result.user?(result.token||token):'');
+      note.textContent='';
+      if(action==='contact'){
+        member.querySelector('details').open=false;
+        for(const el of list.querySelectorAll('[data-member]')){
+          if(el.dataset.member===result.user.name)el.textContent=result.user.contact;
+        }
+      }
+    }catch{note.textContent=error;}
+  }
+  auth.onsubmit=e=>{e.preventDefault();account(e.submitter?.value||'login',new FormData(auth));};
+  member.querySelector('button').onclick=()=>account('logout',new URLSearchParams({logout:'1'}));
+  member.querySelector('form').onsubmit=e=>{e.preventDefault();account('contact',new FormData(e.target));};
+  if(token)account('me');
+  target.onclick=()=>{parent=0;target.hidden=true;};
+  pick.onclick=()=>{if(file.value){file.value='';pick.textContent=label;}else file.click();};
+  file.onchange=()=>{pick.textContent=file.value?file.files[0].name+' ×':label;};
+  function message(m){
+    const row=document.createElement('div');
+    row.className='chat-row';
+    row.innerHTML='<div class="chat-by"><b></b><time></time><button></button></div><div dir="auto"></div>';
+    row.querySelector('b').textContent=m.name+(m.replying?' → @'+m.replying:'');
+    row.querySelector('time').textContent=new Date(m.created).toLocaleString(lang,{dateStyle:'short',timeStyle:'short'});
+    row.lastChild.textContent=m.body;
+    const address=document.createElement('small');
+    address.dataset.member=m.name;
+    address.textContent=m.contact||'';
+    row.append(address);
+    const respond=row.querySelector('button');
+    respond.textContent=reply;
+    respond.onclick=()=>{
+      parent=m.id;target.hidden=false;target.textContent=reply+' @'+m.name+' ×';
+      (token?fields.body:auth.elements.namedItem('name')).focus();
+    };
+    if(m.media){
+      const video=/\.(mp4|webm)$/.test(m.media);
+      const el=document.createElement(video?'video':'img');
+      if(video){el.controls=true;el.preload='none';el.playsInline=true;}
+      else {el.loading='lazy';el.alt=m.name;}
+      el.src=base+'/api/media/'+encodeURIComponent(m.media);
+      row.append(el);
+    }
+    return row;
+  }
+  async function load(older=false){
+    if(busy)return;
+    busy=true;
+    try{
+      const res=await fetch(endpoint+(older?'?before='+oldest:''));
+      if(!res.ok)throw Error();
+      const {items,more}=await res.json();
+      if(!latest || older){
+        list.append(...items.map(message));
+        oldest=items.at(-1)?.id||oldest;
+        $('.chat-more').hidden=!more;
+      }else{
+        const fresh=items.filter(m=>m.id>latest);
+        if(fresh.length===items.length && more){
+          list.replaceChildren();oldest=items.at(-1).id;$('.chat-more').hidden=false;
+        }
+        list.prepend(...fresh.map(message));
+      }
+      latest=Math.max(latest,items[0]?.id||0);
+      if(!latest)status.textContent=empty;
+      else if(status.textContent===empty)status.textContent='';
+    }catch{status.textContent=error;}
+    finally{busy=false;}
+  }
+  $('.chat-more').onclick=()=>load(true);
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    const data=new FormData(form);
+    const f=file.files[0];
+    if(!fields.body.value.trim()&&!f){fields.body.focus();return;}
+    if(f && f.size>(f.type.startsWith('video/')?32:8)*1048576){status.textContent=$('.chat-tools small').textContent;return;}
+    if(parent)data.set('parent',parent);
+    const send=$('.chat-send');
+    send.disabled=true;status.textContent='…';
+    try{
+      const res=await fetch(endpoint,{method:'POST',headers:headers(),body:data});
+      if(res.status===401)identify();
+      if(!res.ok)throw Error();
+      fields.body.value='';file.value='';pick.textContent=label;target.click();
+      status.textContent='';await load();
+    }catch{status.textContent=error;}
+    finally{send.disabled=false;}
+  };
+  load();
+  setInterval(()=>{
+    const box=root.getBoundingClientRect();
+    if(!document.hidden && box.top<innerHeight && box.bottom>0)load();
+  },15000);
+})();

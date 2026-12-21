@@ -59,7 +59,11 @@ for(const l of locales){
   for(const f of ['studio.js','studio.css'])cache('assets/'+f,html);
   if(isGame){
    cache('assets/shottrick.css',html);
-   assert.ok(html.includes('1138564593')&&!html.includes('1103558445'));
+   const release=require('./community.cjs').release;
+   const direct=!!release&&!l.startsWith('zh');
+   assert.equal(html.includes('1138564593'),!direct);
+   if(direct)assert.ok(html.includes(release));
+   assert.ok(!html.includes('1103558445'));
    assert.ok(html.includes('PSP/GAME/SHOTTRIK/EBOOT.PBP'));
   }else{
    assert.equal((html.match(/class="post-card /g)||[]).length,posts.length);

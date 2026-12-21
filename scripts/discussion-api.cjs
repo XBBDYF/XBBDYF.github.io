@@ -1,0 +1,129 @@
+// Shared by the loopback preview and the HTTPS service.
+const crypto=require('node:crypto');
+const derive=require('node:util').promisify(crypto.scrypt);
+const digest=value=>crypto.createHash('sha256').update(value).digest('hex');
+const {DatabaseSync}=require('node:sqlite');
+const {randomUUID}=require('node:crypto');
+const fs=require('node:fs');
+const path=require('node:path');
+const max=32*1024*1024;
+module.exports=function createDiscussion(dir,port){
+  fs.mkdirSync(dir,{recursive:true});
+  const db=new DatabaseSync(path.join(dir,'messages.sqlite'));
+  db.exec(`CREATE TABLE IF NOT EXISTS messages(
+    id INTEGER PRIMARY KEY, topic TEXT, name TEXT, body TEXT, parent INTEGER, media TEXT, created INTEGER);
+    CREATE INDEX IF NOT EXISTS by_topic ON messages(topic,id);`);
+  db.exec(`CREATE TABLE IF NOT EXISTS members(name TEXT PRIMARY KEY,salt TEXT,hash TEXT,contact TEXT DEFAULT '');
+    CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,name TEXT,expires INTEGER);`);
+  const list=db.prepare(`SELECT m.*, p.name AS replying,u.contact FROM messages m
+    LEFT JOIN messages p ON p.id=m.parent LEFT JOIN members u ON u.name=m.name
+    WHERE m.id<? ORDER BY m.id DESC LIMIT 41`);
+  const limits=new Map();
+  let pending=0;
+  setInterval(()=>limits.clear(),60000).unref();
+  const types={png:'image/png',jpg:'image/jpeg',webp:'image/webp',mp4:'video/mp4',webm:'video/webm'};
+  function format(b){
+    if(b.subarray(0,8).toString('hex')==='89504e470d0a1a0a')return 'png';
+    if(b.subarray(0,3).toString('hex')==='ffd8ff')return 'jpg';
+    if(b.toString('ascii',0,4)==='RIFF' && b.toString('ascii',8,12)==='WEBP')return 'webp';
+    if(b.toString('ascii',4,8)==='ftyp' && /^(isom|iso[2-9]|mp4[12]|avc1|M4V )$/.test(b.toString('ascii',8,12)))return 'mp4';
+    if(b.subarray(0,4).toString('hex')==='1a45dfa3' && b.subarray(0,128).includes('webm'))return 'webm';
+  }
+  return async (req,res)=>{
+    const send=(status,data={})=>{
+      res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});
+      res.end(JSON.stringify(data));
+    };
+    try{
+      const base='http://127.0.0.1:'+(port||443);
+      const origin=port?base:'https://xbbdyf.github.io';
+      if(port && req.headers.host!=='127.0.0.1:'+port)return send(403);
+      res.setHeader('Access-Control-Allow-Origin',origin);
+      res.setHeader('Access-Control-Allow-Headers','Authorization,Content-Type');
+      res.setHeader('Access-Control-Allow-Methods','GET,POST,OPTIONS');
+      if(req.method==='OPTIONS')return send(204);
+      const url=new URL(req.url,base);
+      const media=url.pathname.match(/^\/api\/media\/([a-f0-9-]{36}\.(png|jpg|webp|mp4|webm))$/);
+      if(media && req.method==='GET'){
+        const file=path.join(dir,media[1]);
+        if(!fs.existsSync(file))return send(404);
+        const size=fs.statSync(file).size;
+        const range=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/);
+        const start=Number(range?.[1]||0),end=Math.min(size-1,Number(range?.[2]||size-1));
+        if(start>end)return send(416);
+        const headers={'Content-Type':types[media[2]],'Content-Length':end-start+1,
+          'Accept-Ranges':'bytes','X-Content-Type-Options':'nosniff'};
+        if(range)headers['Content-Range']=`bytes ${start}-${end}/${size}`;
+        res.writeHead(range?206:200,headers);
+        fs.createReadStream(file,{start,end}).on('error',()=>res.destroy()).pipe(res);
+        return;
+      }
+      const topic=url.pathname.match(/^\/api\/comments\/(board|shottrick|post-[\w-]{1,50})$/)?.[1];
+      const action=url.pathname.match(/^\/api\/(register|login|logout|contact|me)$/)?.[1];
+      if(!topic&&!action)return send(404);
+      const session=digest(req.headers.authorization||'');
+      const user=db.prepare('SELECT m.name,m.contact FROM sessions s JOIN members m ON m.name=s.name WHERE s.id=? AND s.expires>?').get(session,Date.now());
+      if(req.method==='GET'){
+        if(action)return action==='me'?send(200,{user}):send(405);
+        const rows=list.all(Number(url.searchParams.get('before'))||Number.MAX_SAFE_INTEGER);
+        return send(200,{items:rows.slice(0,40),more:rows.length>40});
+      }
+      if(req.method!=='POST'||req.headers.origin!==origin)return send(403);
+      const ip=req.socket.remoteAddress;
+      limits.set(ip,(limits.get(ip)||0)+1);
+      if(limits.get(ip)>20||pending>=3)return send(429);
+      const length=Number(req.headers['content-length']);
+      if(!length || length>(action?8192:max+65536))return send(413);
+      if(!user&&!['login','register'].includes(action))return send(401);
+      pending++;
+      try{
+      const form=await new Request(base,{method:'POST',headers:req.headers,body:req,duplex:'half'}).formData();
+      if(action==='logout'){
+        db.prepare('DELETE FROM sessions WHERE id=?').run(session);
+        return send(200);
+      }
+      if(action==='contact'){
+        const contact=String(form.get('contact')||'').trim();
+        if(contact.length>100)return send(400);
+        db.prepare('UPDATE members SET contact=? WHERE name=?').run(contact,user.name);
+        return send(200,{user:{name:user.name,contact}});
+      }
+      if(action){
+        if(!['login','register'].includes(action))return send(405);
+        const name=String(form.get('name')||'').trim().normalize('NFKC').toLowerCase();
+        const pass=String(form.get('password')||'');
+        if(!/^[\p{L}\p{N}_-]{2,24}$/u.test(name)||pass.length<12||pass.length>128)return send(400);
+        const old=db.prepare('SELECT * FROM members WHERE name=?').get(name);
+        const salt=old?.salt||crypto.randomBytes(16).toString('hex');
+        const hash=await derive(pass,salt,32,{N:32768,r:8,p:3,maxmem:67108864});
+        if(action==='register'){
+          if(/^(admin|root|xbbdyf|管理员|站长|洗不白的衣服)$/.test(name)||!db.prepare('INSERT OR IGNORE INTO members(name,salt,hash) VALUES(?,?,?)').run(name,salt,hash.toString('hex')).changes)return send(409);
+        }else if(!old||!crypto.timingSafeEqual(hash,Buffer.from(old.hash,'hex')))return send(401);
+        const token=crypto.randomBytes(32).toString('hex');
+        db.prepare('DELETE FROM sessions WHERE expires<=?').run(Date.now());
+        db.prepare('INSERT INTO sessions VALUES(?,?,?)').run(digest('Bearer '+token),name,Date.now()+86400000);
+        return send(200,{token,user:{name,contact:old?.contact||''}});
+      }
+      const name=user.name,body=String(form.get('body')||'').trim();
+      const parent=Number(form.get('parent'))||null;
+      const file=form.get('file');
+      if(!name||name.length>32||body.length>2000||(!body&&!file?.size))return send(400);
+      if(parent&&!db.prepare('SELECT id FROM messages WHERE id=?').get(parent))return send(400);
+      let key=null;
+      if(file?.size){
+        const disk=fs.statfsSync(dir);
+        if(disk.bavail*disk.bsize<5*1024**3)return send(507);
+        if(db.prepare('SELECT count(*) n FROM messages WHERE name=? AND media IS NOT NULL AND created>?').get(name,Date.now()-86400000).n>=5)return send(429);
+        const bytes=Buffer.from(await file.arrayBuffer()),ext=format(bytes);
+        if(!ext || file.type!==types[ext])return send(415);
+        if(bytes.length>(file.type.startsWith('video/')?max:max/4))return send(413);
+        key=randomUUID()+'.'+ext;
+        fs.writeFileSync(path.join(dir,key),bytes,{flag:'wx'});
+      }
+      const result=db.prepare('INSERT INTO messages(topic,name,body,parent,media,created) VALUES(?,?,?,?,?,?)')
+        .run(topic,name,body,parent,key,Date.now());
+      send(201,{id:result.lastInsertRowid});
+      }finally{pending--;}
+    }catch(error){console.error(error.message);send(400);}
+  };
+};

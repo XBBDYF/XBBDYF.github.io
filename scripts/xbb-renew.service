@@ -1,0 +1,5 @@
+[Unit]
+Description=Renew XBBDYF IP certificate
+[Service]
+Type=oneshot
+ExecStart=/opt/xbb-community/tls/bin/python /opt/xbb-community/tls/bin/certbot renew --cert-name 101.34.205.78 --quiet --deploy-hook "systemctl restart xbb-community"

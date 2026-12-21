@@ -4,8 +4,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const port = Number(process.argv[2] || 4173);
+const discussion=require('./discussion-api.cjs')(process.env.DISCUSSION_DIR ||
+  path.join(require('node:os').homedir(),'.xbbdyf-preview'),port);
 const types = {'.woff2':'font/woff2','.vtt':'text/vtt; charset=utf-8','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.gif':'image/gif','.jpg':'image/jpeg','.jpeg':'image/jpeg','.mp3':'audio/mpeg','.mp4':'video/mp4','.md':'text/plain; charset=utf-8','.xml':'application/rss+xml; charset=utf-8'};
 http.createServer((req,res)=>{
+  if(req.url.startsWith('/api/'))return discussion(req,res);
   let filename;
   try {
     const pathname = decodeURIComponent(new URL(req.url,'http://localhost').pathname);

@@ -11,6 +11,7 @@ const strings=Object.fromEntries(locales.map(k=>[k,JSON.parse(fs.readFileSync(pa
 const folder=k=>k==='zh-Hans'?'':k.toLowerCase()+'/';
 const page=(k,game)=>folder(k)+(game?'shottrick/':'')+'index.html';
 const qq='1138564593';
+const community=require('./community.cjs');
 const steam='https://store.steampowered.com/app/4150720/';
 const github='https://github.com/XBBDYF';
 const media='assets/shottrick/';
@@ -36,6 +37,7 @@ function generate({write,hash,esc,siteUrl,articles,avatar}){
  const js=p=>`<script src="${p}assets/studio.js?v=${hash('assets/studio.js')}" defer></script>`;
  const url=(l,g)=>new URL(page(l,g).replace(/index\.html$/,''),siteUrl).href;
  function render(lang,game){
+ const download=lang.startsWith('zh')?'':community.release;
  const t=strings[lang], home=!game, zh=lang==='zh-Hans', art=lang.startsWith('zh')?'zh':t.title.startsWith('PUKEY')?'ja':'en';
  const p='../'.repeat((game?1:0)+(zh?0:1)), a=p+media, root=game?'../index.html':'#top';
  const title=game?`${t.title} | PSP · ${t.beta} — XBBDYF`:`XBBDYF — PSP ${t.game} / ${t.app} / ${t.journal}`;
@@ -116,14 +118,15 @@ ${home?themeInit:''}${css(p)}${game?`<link rel="stylesheet" href="${p}assets/sho
  <section id="gallery" class="shell"><small>02 &nbsp;/&nbsp; PSP GALLERY</small><h2>${t.gallery}</h2>
  <div class="screens">${t.galleryText.map((name,i)=>`<a href="${a}screen${i}.webp"><img src="${a}screen${i}.webp" alt="${name}" width="480" height="272" loading="lazy"><span>${name} ${icon('expand')}</span></a>`).join('')}</div></section>
  <dialog id="zoom" aria-label="${t.gallery}"><div class="dialog-top"><strong></strong><button class="tool dismiss" aria-label="${t.close}" autofocus>${icon('close')}</button></div><img alt="" width="480" height="272" loading="lazy"><div class="arrows">${arrows}</div></dialog>
- <section id="download"><div class="shell"><div class="pack"><small>03 &nbsp;/&nbsp; OPEN BETA</small><h2>${t.get}</h2>
- <p>${t.join}</p><div class="ticket"><div><span>${t.group}</span><strong>${qq}</strong></div><button data-copy="${t.copy}" data-done="${t.copied}" data-manual="${t.select}">${icon('copy')}<span>${t.copy}</span></button></div><output class="copy-result"></output>
+ <section id="download"><div class="shell"><div class="pack"><small>03 &nbsp;/&nbsp; β0.1.9 · ZIP 287.87 MiB</small><h2>${t.get}</h2>
+ ${download?`<a class="release-zip" href="${download}">${icon('github')} ${t.download} · GitHub ↗</a>`:`<p>${t.join}</p><div class="ticket"><div><span>${t.group}</span><strong>${qq}</strong></div><button data-copy="${t.copy}" data-done="${t.copied}" data-manual="${t.select}">${icon('copy')}<span>${t.copy}</span></button></div><output class="copy-result"></output>`}
  <details><summary>${t.install} ${icon('down')}</summary><p>${t.setup}</p><p>${t.path}<code>PSP/GAME/SHOTTRIK/EBOOT.PBP</code></p></details>
  <details><summary>${t.languages} ${icon('down')}</summary><p>${Object.values(alphabet).join(' · ')}</p><p>${t.voice}</p></details></div>
  <div class="edition"><img width="1350" height="641" src="${a}duel.webp" alt="PSP" loading="lazy">
  <dl>${[[t.platform,'PSP-1000'],[t.size,'≈ 399 MiB'],[t.original,'Alliance Arts / WHO YOU'],[t.port,'XBBDYF · 洗不白的衣服']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></div></section>
  <div class="fine shell"><p>${t.warning}</p><p>© Alliance Arts Inc.</p></div>`;
- return head+header+'<main id="main">'+(game?gamePage:'<div class="shell">'+cover+spotlight+journal+'</div>')+'</main>'+footer+player+'</body></html>\n';
+ const html=head+header+'<main id="main">'+(game?gamePage:'<div class="shell">'+cover+spotlight+journal+'</div>')+'</main>'+footer+player+'</body></html>\n';
+ return community.mount(html,p,game?'shottrick':'board',hash);
  }
  const validate=(value,ref,key)=>{
   if(Array.isArray(ref)){if(value?.length!==ref.length)throw new Error(key);ref.forEach((v,i)=>validate(value[i],v,key+i));}
