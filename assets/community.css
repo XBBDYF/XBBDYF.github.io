@@ -1,8 +1,13 @@
+#download [hidden]{display:none!important}
+#download [data-unlock]{max-width:100%;box-sizing:border-box;white-space:normal;line-height:1.5}
+#discussion [role=status] a{color:var(--accent);font-weight:bold}
 #discussion{--accent:#5144bd;--panel:#fff;--text:#20223b;--rule:#dcdff1;--hint:#636581;--soft:#f3f4fe;box-sizing:border-box;width:min(850px,92%);margin:56px auto;padding:clamp(16px,3vw,32px);border:1px solid var(--rule);border-radius:22px;background:var(--panel);color:var(--text);font:16px/1.6 system-ui,sans-serif;scroll-margin:100px;overflow-wrap:anywhere}
 #discussion[data-topic^=post]{width:100%;margin:28px 0}
 [data-theme=dark] #discussion,#discussion[data-topic=shottrick]{--panel:#1e1b34;--text:#f8f5ff;--hint:#bcb8d7;--rule:#403d59;--soft:#292640;--accent:#bdadff}
 #discussion[data-topic=shottrick]{--panel:#211126;--soft:#341835;--rule:#663757;--accent:#ffa2cc}
 .reading-panel #discussion{--accent:#24699e;--soft:#eff7fc;border-radius:0;padding:14px;font-size:14px}
+#discussion .owner-badge{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;margin-inline-start:6px;vertical-align:middle;border:1px solid #dbac4b;border-radius:99px;padding:1px 7px;color:#623709;background:linear-gradient(120deg,#fff5c5,#ffda85);font:700 12px/1.55 system-ui;letter-spacing:0}
+#discussion .owner-badge::before{content:"";width:13px;height:11px;background:currentColor;clip-path:polygon(0 10%,27% 39%,50% 0,73% 39%,100% 10%,86% 80%,14% 80%,14% 89%,86% 89%,86% 100%,14% 100%)}
 #discussion *{box-sizing:border-box}
 #discussion [hidden]{display:none!important}
 #discussion :is(.chat-top,.chat-by,.chat-tools){display:flex;align-items:center;gap:12px;flex-wrap:wrap}

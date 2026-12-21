@@ -21,10 +21,12 @@ module.exports=function createDiscussion(dir,port){
   const lookup=db.prepare('SELECT name FROM login_ids WHERE login=?');
   const privateName=db.prepare('SELECT 1 FROM login_ids WHERE name=?');
   const store=require('./community-storage.cjs')(dir);
-  const list=db.prepare(`SELECT m.*, p.name AS replying,u.contact FROM messages m
-    LEFT JOIN messages p ON p.id=m.parent LEFT JOIN members u ON u.name=m.name
+  const list=db.prepare(`SELECT m.*, p.name AS replying,u.contact,
+    EXISTS(SELECT 1 FROM roles WHERE name=m.name AND role='admin') AS owner,
+    EXISTS(SELECT 1 FROM roles WHERE name=p.name AND role='admin') AS replyingOwner FROM messages m
+    LEFT JOIN messages p ON p.id=m.parent AND p.topic=m.topic LEFT JOIN members u ON u.name=m.name
     LEFT JOIN moderation h ON h.id=m.id
-    WHERE m.id<? AND coalesce(h.hidden,0)=0 ORDER BY m.id DESC LIMIT 41`);
+    WHERE m.topic=? AND m.id<? AND coalesce(h.hidden,0)=0 ORDER BY m.id DESC LIMIT 41`);
   const limits=new Map();
   let pending=0;
   setInterval(()=>limits.clear(),60000).unref();
@@ -69,15 +71,24 @@ module.exports=function createDiscussion(dir,port){
         fs.createReadStream(file,{start,end}).on('error',()=>res.destroy()).pipe(res);
         return;
       }
-      const topic=url.pathname.match(/^\/api\/comments\/(board|shottrick|post-[\w-]{1,50})$/)?.[1];
+      const topic=url.pathname.match(/^\/api\/comments\/(board|melody|shottrick|post-[\w-]{1,50})$/)?.[1];
+      const download=url.pathname==='/api/download/shottrick';
       const action=url.pathname.match(/^\/api\/(register|login|logout|contact|me|inbox|seen|recovery|reset|admin|report)$/)?.[1];
-      if(!topic&&!action)return send(404);
+      if(!topic&&!action&&!download)return send(404);
       const session=digest(req.headers.authorization||'');
       const user=db.prepare('SELECT m.name,m.contact FROM sessions s JOIN members m ON m.name=s.name WHERE s.id=? AND s.expires>?').get(session,Date.now());
+      if(download){
+        if(req.method!=='GET')return send(405);
+        if(!user)return send(401);
+        const eligible=db.prepare(`SELECT 1 FROM messages m LEFT JOIN moderation h ON h.id=m.id
+          WHERE m.topic='shottrick' AND m.name=? AND coalesce(h.hidden,0)=0 LIMIT 1`).get(user.name);
+        if(!eligible)return send(403);
+        return send(200,{release:require('./community.cjs').release,group:'1138564593'});
+      }
       if(req.method==='GET'){
         if(action)return action==='me'?send(200,{user:user&&features.profile(user.name)}):features.get(action,url,user,send);
-        const rows=list.all(Number(url.searchParams.get('before'))||Number.MAX_SAFE_INTEGER);
-        const revision=db.prepare('SELECT max(changed) stamp FROM moderation').get().stamp;
+        const rows=list.all(topic,Number(url.searchParams.get('before'))||Number.MAX_SAFE_INTEGER);
+        const revision=db.prepare('SELECT max(h.changed) stamp FROM moderation h JOIN messages m ON m.id=h.id WHERE m.topic=?').get(topic).stamp;
         return send(200,{items:rows.slice(0,40),more:rows.length>40,revision});
       }
       if(req.method!=='POST'||req.headers.origin!==origin)return send(403);
@@ -133,7 +144,7 @@ module.exports=function createDiscussion(dir,port){
       const parent=Number(form.get('parent'))||null;
       const file=form.get('file');
       if(!name||name.length>32||body.length>2000||(!body&&!file?.size))return send(400);
-      if(parent&&!db.prepare('SELECT id FROM messages WHERE id=?').get(parent))return send(400);
+      if(parent&&!db.prepare('SELECT m.id FROM messages m LEFT JOIN moderation h ON h.id=m.id WHERE m.id=? AND m.topic=? AND coalesce(h.hidden,0)=0').get(parent,topic))return send(400);
       let key=null;
       if(file?.size){
         const disk=fs.statfsSync(dir);

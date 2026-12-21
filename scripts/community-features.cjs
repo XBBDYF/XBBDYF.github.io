@@ -31,7 +31,8 @@ module.exports=function features(db){
     if(action==='inbox'){
       const items=db.prepare('SELECT * FROM direct WHERE (recipient=? OR sender=?) AND id<? ORDER BY id DESC LIMIT 41')
         .all(user.name,user.name,before);
-      return send(200,{items:items.slice(0,40),more:items.length>40});
+      const owner=db.prepare("SELECT name FROM roles WHERE role='admin'").get()?.name;
+      return send(200,{items:items.slice(0,40).map(m=>({...m,senderOwner:m.sender===owner,recipientOwner:m.recipient===owner})),more:items.length>40});
     }
     if(action!=='admin'||!admin(user.name))return send(403);
     const items=db.prepare(`SELECT m.*,coalesce(h.hidden,0) hidden,r.role,

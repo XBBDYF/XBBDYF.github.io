@@ -23,6 +23,12 @@ window.communityTools=function(root,base,headers,refresh){
   const area=el('div');
   area.className='community-tools';
   root.querySelector('.chat-note').before(area);
+  const ownerLabel=({zh:'站长','zh-Hans':'站长','zh-Hant':'站長',ja:'管理人',ko:'운영자',fr:'Webmestre',de:'Betreiber',es:'Administrador','es-419':'Administrador','pt-BR':'Administrador',it:'Gestore',pl:'Administrator',ru:'Администратор',tr:'Yönetici',th:'ผู้ดูแลเว็บ'})[lang]||'Site owner';
+  function badge(){
+    const tag=el('span',ownerLabel);
+    tag.className='owner-badge';
+    return tag;
+  }
   const note=el('div');note.setAttribute('role','status');
   const tabs=el('div'),panel=el('div'),secret=el('div');
   area.append(secret,tabs,panel,note);
@@ -86,14 +92,19 @@ window.communityTools=function(root,base,headers,refresh){
         const date=new Date(item.created).toLocaleString(lang);
         if(kind==='inbox'){
           const other=item.sender===me.name?item.recipient:item.sender;
-          row.append(el('b',item.sender+' → '+item.recipient),button('↩ @'+other,()=>compose(other)));
+          const names=el('b',item.sender);
+          if(item.senderOwner)names.append(badge());
+          names.append(' → '+item.recipient);
+          if(item.recipientOwner)names.append(badge());
+          row.append(names,button('↩ @'+other,()=>compose(other)));
         }else{
-          row.append(el('b','#'+item.id+' · '+item.name+' · '+reports+' '+item.reports));
+          row.append(el('b',item.topic+' · #'+item.id+' · '+item.name+' · '+reports+' '+item.reports));
           const manage=(op,label)=>button(label,async()=>{
             try{await request('admin',{id:item.id,op});if(v===version){moderate(filter);refresh();}}
             catch{note.textContent=error;}
           });
           row.append(item.hidden?manage('restore',restore):manage('hide',hide));
+          if(item.role==='admin')row.querySelector('b').append(badge());
           if(item.role!=='admin')row.append(item.role==='muted'?manage('unmute',unmute):manage('mute',mute));
           if(item.reports)row.append(manage('dismiss',dismiss));
           if(item.media&&!item.hidden){
@@ -138,7 +149,7 @@ window.communityTools=function(root,base,headers,refresh){
     root.classList.toggle('chat-signed',!!user);
   }
   identify();
-  return {identify,decorate(row,m){
+  return {identify,badge,decorate(row,m){
     const actions=el('div');actions.className='message-tools';
     actions.append(button(dm,()=>compose(m.name)),button(report,async e=>{
       try{await request('report',{id:m.id});e.target.textContent=reported;e.target.disabled=true;}

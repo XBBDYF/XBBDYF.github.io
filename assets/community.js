@@ -23,10 +23,10 @@
   };
   const [board,title,name,body,attach,post,reply,more,empty,error]=(labels[lang]||labels[lang.split('-')[0]]||labels.en).split('|');
   const base=local?'':api;
-  const endpoint=base+'/api/comments/board';
+  const endpoint=base+'/api/comments/'+encodeURIComponent(topic);
   const accounts={
-    zh:'全站公开 · 所有语言共享|登录|注册|密码|退出|公开联系方式（选填）|保存|账号已被占用|账号或密码有误',
-    'zh-Hant':'全站公開 · 所有語言共享|登入|註冊|密碼|登出|公開聯絡方式（選填）|儲存|帳號已被使用|帳號或密碼有誤',
+    zh:'本页公开 · 所有语言共享|登录|注册|密码|退出|公开联系方式（选填）|保存|账号已被占用|账号或密码有误',
+    'zh-Hant':'本頁公開 · 所有語言共享|登入|註冊|密碼|登出|公開聯絡方式（選填）|儲存|帳號已被使用|帳號或密碼有誤',
     en:'Public · All languages|Sign in|Register|Password|Sign out|Public contact (optional)|Save|Name unavailable|Invalid name or password',
     ja:'全言語共通・公開|ログイン|登録|パスワード|ログアウト|公開連絡先（任意）|保存|使用できない名前です|名前またはパスワードが無効です',
     ko:'모든 언어 공개|로그인|가입|비밀번호|로그아웃|공개 연락처 (선택)|저장|사용할 수 없는 이름|이름 또는 비밀번호 오류',
@@ -41,7 +41,7 @@
     pl:'Publiczne · Wszystkie języki|Zaloguj|Rejestracja|Hasło|Wyloguj|Kontakt publiczny (opcjonalny)|Zapisz|Nazwa zajęta|Błędna nazwa lub hasło'
   };
   const [scope,login,register,password,logout,contact,save,taken,invalid]=(accounts[lang]||accounts[lang.split('-')[0]]||accounts.en).split('|');
-  root.innerHTML=`<div class="chat-top"><strong>${board}</strong><small>${local?'LOCAL · ':''}${scope}</small></div>
+  root.innerHTML=`<div class="chat-top"><strong>${topic==='board'?board:title}</strong><small>${local?'LOCAL · ':''}${scope}</small></div>
     <form class="chat-auth" method="post">
       <label>${name} · 2–24 <input name="name" autocomplete="username" minlength="2" maxlength="24" required></label>
       <label>${password} · 12–128 <input name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required></label>
@@ -67,15 +67,50 @@
   let token='';
   try{token=sessionStorage.getItem('communitySession')||'';}catch{}
   const headers=()=>token?{Authorization:'Bearer '+token}:{};
+  const gate=document.querySelector('[data-unlock]');
+  const reward=document.querySelector('[data-reward]');
+  let attempt=0;
+  async function checkDownload(jump=false){
+    if(!gate||!reward||topic!=='shottrick')return;
+    const seq=++attempt,link=reward.querySelector('[data-release]');
+    const group=reward.querySelector('.ticket strong');
+    function lock(){
+      reward.hidden=true;gate.hidden=false;
+      link?.removeAttribute('href');
+      if(group)group.textContent='';
+    }
+    if(!token)return lock();
+    try{
+      const response=await fetch(base+'/api/download/'+topic,{headers:headers(),cache:'no-store'});
+      if(seq!==attempt)return;
+      if(response.status===401)return identify();
+      if(!response.ok)return lock();
+      const data=await response.json();
+      if(seq!==attempt)return;
+      if(link){
+        if(!data.release)return lock();
+        link.href=data.release;
+      }else group.textContent=data.group;
+      reward.hidden=false;gate.hidden=true;
+      if(jump){
+        const back=document.createElement('a');
+        back.href='#download';back.textContent=document.querySelector('#download h2').textContent+' ↑';
+        status.replaceChildren(back);
+      }
+    }catch{if(seq===attempt)lock();}
+  }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDownload();});
   let revision;
   function refresh(){list.replaceChildren();oldest=latest=0;load();}
   const tools=window.communityTools(root,base,headers,refresh);
   function identify(user,next='',code){
     token=next;
+    checkDownload();
     try{sessionStorage.setItem('communitySession',token);}catch{}
     auth.hidden=!!user;
     member.hidden=form.hidden=!user;
     member.querySelector('b').textContent=user?'@'+user.name:'';
+    if(user?.admin)member.querySelector('b').append(tools.badge());
     member.querySelector('input').value=user?.contact||'';
     auth.reset();
     tools.identify(user,code);
@@ -112,7 +147,11 @@
     const row=document.createElement('div');
     row.className='chat-row';
     row.innerHTML='<div class="chat-by"><b></b><time></time><button></button></div><div dir="auto"></div>';
-    row.querySelector('b').textContent=m.name+(m.replying?' → @'+m.replying:'');
+    const author=row.querySelector('b');
+    author.textContent=m.name;
+    if(m.owner)author.append(tools.badge());
+    if(m.replying)author.append(' → @'+m.replying);
+    if(m.replyingOwner)author.append(tools.badge());
     row.querySelector('time').textContent=new Date(m.created).toLocaleString(lang,{dateStyle:'short',timeStyle:'short'});
     row.lastChild.textContent=m.body;
     const address=document.createElement('small');
@@ -176,7 +215,7 @@
       if(res.status===401)identify();
       if(!res.ok)throw Error();
       fields.body.value='';file.value='';pick.textContent=label;target.click();
-      status.textContent='';await load();
+      status.textContent='';await load();checkDownload(true);
     }catch{status.textContent=error;}
     finally{send.disabled=false;}
   };

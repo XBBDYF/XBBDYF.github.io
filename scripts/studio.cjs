@@ -10,7 +10,22 @@ const locales=Object.keys(alphabet);
 const strings=Object.fromEntries(locales.map(k=>[k,JSON.parse(fs.readFileSync(path.join(__dirname,'lang',k+'.json'),'utf8'))]));
 const folder=k=>k==='zh-Hans'?'':k.toLowerCase()+'/';
 const page=(k,game)=>folder(k)+(game?'shottrick/':'')+'index.html';
-const qq='1138564593';
+const unlock={
+ 'zh-Hans':'登录并在本页发表评论后即可获取下载方式',
+ 'zh-Hant':'登入並在本頁發表評論後即可取得下載方式',
+ en:'Sign in and comment on this page to download',
+ ja:'ログインしてこのページにコメントするとダウンロードできます',
+ ko:'로그인하고 이 페이지에 댓글을 남기면 다운로드할 수 있습니다',
+ fr:'Connectez-vous et commentez cette page pour télécharger',
+ de:'Zum Herunterladen anmelden und auf dieser Seite kommentieren',
+ es:'Inicia sesión y comenta en esta página para descargar',
+ 'pt-BR':'Entre e comente nesta página para baixar',
+ it:'Accedi e commenta questa pagina per scaricare',
+ pl:'Zaloguj się i skomentuj tę stronę, aby pobrać plik',
+ ru:'Чтобы скачать, войдите и оставьте комментарий на этой странице',
+ tr:'İndirmek için giriş yapın ve bu sayfaya yorum yazın',
+ th:'เข้าสู่ระบบและแสดงความคิดเห็นในหน้านี้เพื่อดาวน์โหลด'
+};
 const community=require('./community.cjs');
 const steam='https://store.steampowered.com/app/4150720/';
 const github='https://github.com/XBBDYF';
@@ -119,7 +134,8 @@ ${home?themeInit:''}${css(p)}${game?`<link rel="stylesheet" href="${p}assets/sho
  <div class="screens">${t.galleryText.map((name,i)=>`<a href="${a}screen${i}.webp"><img src="${a}screen${i}.webp" alt="${name}" width="480" height="272" loading="lazy"><span>${name} ${icon('expand')}</span></a>`).join('')}</div></section>
  <dialog id="zoom" aria-label="${t.gallery}"><div class="dialog-top"><strong></strong><button class="tool dismiss" aria-label="${t.close}" autofocus>${icon('close')}</button></div><img alt="" width="480" height="272" loading="lazy"><div class="arrows">${arrows}</div></dialog>
  <section id="download"><div class="shell"><div class="pack"><small>03 &nbsp;/&nbsp; β0.1.9 · ZIP 287.87 MiB</small><h2>${download?t.download:t.get}</h2>
- ${download?`<a class="release-zip" href="${download}">${icon('github')} ${t.download} · GitHub ↗</a>`:`<p>${t.join}</p><div class="ticket"><div><span>${t.group}</span><strong>${qq}</strong></div><button data-copy="${t.copy}" data-done="${t.copied}" data-manual="${t.select}">${icon('copy')}<span>${t.copy}</span></button></div><output class="copy-result"></output>`}
+ <a class="release-zip" href="#discussion" data-unlock>${unlock[lang]||unlock[lang.split("-")[0]]} ↓</a>
+ <div hidden data-reward>${download?`<a class="release-zip" data-release>${icon('github')} ${t.download} · GitHub ↗</a>`:`<p>${t.join}</p><div class="ticket"><div><span>${t.group}</span><strong></strong></div><button data-copy="${t.copy}" data-done="${t.copied}" data-manual="${t.select}">${icon('copy')}<span>${t.copy}</span></button></div><output class="copy-result"></output>`}</div>
  <details><summary>${t.install} ${icon('down')}</summary><p>${t.setup}</p><p>${t.path}<code>PSP/GAME/SHOTTRIK/EBOOT.PBP</code></p></details>
  <details><summary>${t.languages} ${icon('down')}</summary><p>${Object.values(alphabet).join(' · ')}</p><p>${t.voice}</p></details></div>
  <div class="edition"><img width="1350" height="641" src="${a}duel.webp" alt="PSP" loading="lazy">
