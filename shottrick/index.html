@@ -23,7 +23,33 @@
 <link rel="icon" href="../assets/shottrick/skull.webp">
 <link rel="preload" href="../assets/shottrick/toast.webp" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/sora.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/studio.css?v=8684c4b2c1"><link rel="stylesheet" href="../assets/shottrick.css?v=10735ef2d0"><script src="../assets/studio.js?v=be84dc0a5a" defer></script>
+<script>(function chooseLanguage(paths,home){
+ if(!/^https?:$/.test(location.protocol))return;
+ const current=new URL(location.href);
+ if(current.searchParams.get('lang')==='zh-Hans')return;
+ let pref;
+ try{pref=localStorage.getItem('xb-language');}catch{}
+ if(!Object.prototype.hasOwnProperty.call(paths,pref)){
+   pref=null;
+   for(const tag of navigator.languages?.length?navigator.languages:[navigator.language]){
+     const [base,...parts]=String(tag).toLowerCase().split('-');
+     if(base==='zh'){
+       pref=parts.includes('hant')||(!parts.includes('hans')&&parts.some(x=>['tw','hk','mo'].includes(x)))?'zh-Hant':'zh-Hans';
+     }else if(base==='es'){
+       pref=parts.some(x=>/^(419|ar|bo|br|bz|cl|co|cr|cu|do|ec|gt|hn|mx|ni|pa|pe|pr|py|sv|us|uy|ve)$/.test(x))?'es-419':'es';
+     }else pref=Object.keys(paths).find(key=>key.split('-')[0]===base);
+     if(pref)break;
+   }
+ }
+ if(pref==='zh-Hans')return;
+ const target=new URL(paths[pref||'en'],current);
+ target.search=current.search;
+ target.hash=current.hash;
+ const internal=document.referrer&&new URL(document.referrer).origin===location.origin;
+ const nav=performance.getEntriesByType('navigation')[0]?.type;
+ if(home&&!target.hash&&(nav==='reload'||(!internal&&nav!=='back_forward')))target.hash='icey';
+ location.replace(target.href);
+})({"zh-Hans":"../shottrick/","zh-Hant":"../zh-hant/shottrick/","en":"../en/shottrick/","ja":"../ja/shottrick/","ko":"../ko/shottrick/","fr":"../fr/shottrick/","de":"../de/shottrick/","es":"../es/shottrick/","es-419":"../es-419/shottrick/","pt-BR":"../pt-br/shottrick/","it":"../it/shottrick/","pl":"../pl/shottrick/","ru":"../ru/shottrick/","tr":"../tr/shottrick/","th":"../th/shottrick/"},false)</script><link rel="stylesheet" href="../assets/studio.css?v=8684c4b2c1"><link rel="stylesheet" href="../assets/shottrick.css?v=10735ef2d0"><script src="../assets/studio.js?v=08076e3fb0" defer></script>
 <link rel="stylesheet" href="../assets/community.css?v=55247d3858"><script defer src="../assets/community-tools.js?v=7df6e8f313"></script><script defer src="../assets/community.js?v=d550753fda"></script></head><body class="bar" id="top"><a class="skip" href="#main">跳至正文</a><header class="xb-head"><div class="shell">
  <a href="../index.html" class="xb-brand"><i aria-hidden="true"></i>XBBDYF</a>
  <nav id="navigation" aria-label="菜单"><a href="../index.html" >首页</a><a href="#rules" >游戏玩法</a><a href="#gallery" >游戏画面</a><a href="#download" >下载游戏</a></nav>

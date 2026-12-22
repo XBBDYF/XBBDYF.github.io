@@ -10,6 +10,34 @@ const locales=Object.keys(alphabet);
 const strings=Object.fromEntries(locales.map(k=>[k,JSON.parse(fs.readFileSync(path.join(__dirname,'lang',k+'.json'),'utf8'))]));
 const folder=k=>k==='zh-Hans'?'':k.toLowerCase()+'/';
 const page=(k,game)=>folder(k)+(game?'shottrick/':'')+'index.html';
+// Only the two unprefixed entry pages negotiate language. Run before first paint.
+function chooseLanguage(paths,home){
+ if(!/^https?:$/.test(location.protocol))return;
+ const current=new URL(location.href);
+ if(current.searchParams.get('lang')==='zh-Hans')return;
+ let pref;
+ try{pref=localStorage.getItem('xb-language');}catch{}
+ if(!Object.prototype.hasOwnProperty.call(paths,pref)){
+   pref=null;
+   for(const tag of navigator.languages?.length?navigator.languages:[navigator.language]){
+     const [base,...parts]=String(tag).toLowerCase().split('-');
+     if(base==='zh'){
+       pref=parts.includes('hant')||(!parts.includes('hans')&&parts.some(x=>['tw','hk','mo'].includes(x)))?'zh-Hant':'zh-Hans';
+     }else if(base==='es'){
+       pref=parts.some(x=>/^(419|ar|bo|br|bz|cl|co|cr|cu|do|ec|gt|hn|mx|ni|pa|pe|pr|py|sv|us|uy|ve)$/.test(x))?'es-419':'es';
+     }else pref=Object.keys(paths).find(key=>key.split('-')[0]===base);
+     if(pref)break;
+   }
+ }
+ if(pref==='zh-Hans')return;
+ const target=new URL(paths[pref||'en'],current);
+ target.search=current.search;
+ target.hash=current.hash;
+ const internal=document.referrer&&new URL(document.referrer).origin===location.origin;
+ const nav=performance.getEntriesByType('navigation')[0]?.type;
+ if(home&&!target.hash&&(nav==='reload'||(!internal&&nav!=='back_forward')))target.hash='icey';
+ location.replace(target.href);
+}
 const unlock={
  'zh-Hans':'登录并在本页发表评论后即可获取下载方式',
  'zh-Hant':'登入並在本頁發表評論後即可取得下載方式',
@@ -58,6 +86,8 @@ function generate({write,hash,esc,siteUrl,articles,avatar}){
  const title=game?`${t.title} | PSP · ${t.beta} — XBBDYF`:`XBBDYF — PSP ${t.game} / ${t.app} / ${t.journal}`;
  const desc=esc(game?t.intro:t.author);
  const alt=locales.map(l=>`<link rel="alternate" hreflang="${l}" href="${url(l,game)}">`).join('\n');
+ const routes=Object.fromEntries(locales.map(l=>[l,p+page(l,game).replace(/index\.html$/,'')]));
+ const detect=zh?`<script>(${chooseLanguage})(${JSON.stringify(routes)},${home})</script>`:'';
  const head=`<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -69,7 +99,7 @@ function generate({write,hash,esc,siteUrl,articles,avatar}){
 <link rel="icon" href="${game?a+'skull.webp':p+'assets/mark.svg'}">
 <link rel="preload" href="${a}${game?'toast':'night'}.webp" as="image" fetchpriority="high">
 <link rel="preload" href="${p}assets/sora.woff2" as="font" type="font/woff2" crossorigin>
-${home?themeInit:''}${css(p)}${game?`<link rel="stylesheet" href="${p}assets/shottrick.css?v=${hash('assets/shottrick.css')}">`:''}${js(p)}
+${detect}${home?themeInit:''}${css(p)}${game?`<link rel="stylesheet" href="${p}assets/shottrick.css?v=${hash('assets/shottrick.css')}">`:''}${js(p)}
 </head><body class="${game?'bar':'studio'}" id="top"><a class="skip" href="#main">${t.skip}</a>`;
  const links=game?[[root,t.home],['#rules',t.rules],['#gallery',t.gallery],['#download',t.download]]:[['#top',t.home],['#projects',t.projects],['#blog',t.journal],['#about',t.about]];
  const header=`<header class="xb-head"><div class="shell">

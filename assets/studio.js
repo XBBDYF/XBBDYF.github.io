@@ -23,8 +23,20 @@
   });
   // Keep the same section when switching language. Each language is a real URL.
   function updateLinks(){
-    all('a[hreflang]',languages).forEach(a => a.hash = location.hash);
+    all('a[hreflang]',languages).forEach(a => {
+      const params=new URLSearchParams(location.search);
+      params.delete('lang');
+      if(a.hreflang==='zh-Hans')params.set('lang','zh-Hans');
+      a.search=params.toString();
+      a.hash=location.hash;
+    });
   }
+  languages.addEventListener('click',event=>{
+    const link=event.target.closest('a[hreflang]');
+    if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    try{localStorage.setItem('xb-language',link.hreflang);}catch{}
+    updateLinks();
+  });
   updateLinks();
   window.addEventListener('hashchange', updateLinks);
   one('.switch')?.addEventListener('click', () => {
