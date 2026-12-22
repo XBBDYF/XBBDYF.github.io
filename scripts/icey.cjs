@@ -16,19 +16,37 @@ const labels={
  tr:'Sıradaki uyarlamam|ICEY|İlerleme|Ekran görüntüleri|Kapat|Resmî olmayan uyarlama geliştiriliyor|Hikâye ortalaması emülatörde ölçüldü, konsolda değil',
  th:'โปรเจกต์พอร์ตถัดไปของผม|ICEY|ความคืบหน้า|ดูภาพเกม|ปิด|พอร์ตไม่เป็นทางการ อยู่ระหว่างพัฒนา|ค่าเฉลี่ยโหมดเนื้อเรื่องในอีมูเลเตอร์ ไม่ใช่เครื่องจริง'
 };
+// PSP-1000 scene estimates reported by the developer, separate from emulator timings.
+const hardware={
+ 'zh-Hans':'我在 PSP-1000 真机上测试，约 90% 的场景能跑到 60 FPS，偶尔会降到 40 FPS。',
+ 'zh-Hant':'我在 PSP-1000 實機上測試，約 90% 的場景能跑到 60 FPS，偶爾會降到 40 FPS。',
+ en:'On my PSP-1000, about 90% of scenes ran at 60 FPS, with occasional dips to 40 FPS.',
+ ja:'PSP-1000 実機では約90%のシーンで60 FPS、時折40 FPSまで低下しました。',
+ ko:'PSP-1000 실기에서 약 90%의 장면이 60 FPS로 실행됐고 가끔 40 FPS까지 떨어졌습니다.',
+ fr:'Sur ma PSP-1000, environ 90 % des scènes tournent à 60 FPS, avec quelques baisses à 40 FPS.',
+ de:'Auf meiner PSP-1000 liefen rund 90 % der Szenen mit 60 FPS, gelegentlich sank die Bildrate auf 40 FPS.',
+ es:'En mi PSP-1000, cerca del 90 % de las escenas alcanzaron 60 FPS, con bajadas ocasionales a 40 FPS.',
+ pt:'No meu PSP-1000, cerca de 90% das cenas rodaram a 60 FPS, com quedas ocasionais para 40 FPS.',
+ it:'Sulla mia PSP-1000 circa il 90% delle scene gira a 60 FPS, con cali occasionali a 40 FPS.',
+ pl:'Na moim PSP-1000 około 90% scen działało w 60 FPS, czasami z wartościami spadającymi do 40 FPS.',
+ ru:'На моей PSP-1000 около 90 % сцен шли при 60 FPS, иногда частота падала до 40 FPS.',
+ tr:'PSP-1000 cihazımda sahnelerin yaklaşık %90’ı 60 FPS ile çalıştı, ara sıra 40 FPS’ye düştü.',
+ th:'บนเครื่อง PSP-1000 ของผม ประมาณ 90% ของฉากทำได้ 60 FPS และบางครั้งลดลงเหลือ 40 FPS'
+};
 module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const [intro,title,progress,open,close,state,detail]=(labels[lang]||labels[lang.split('-')[0]]||labels.en).split('|');
+ const result=hardware[lang]||hardware[lang.split('-')[0]]||hardware.en;
  const url=file=>prefix+'assets/'+file+'?v='+hash('assets/'+file);
  const art=url('icey/cover.webp');
  const heading=`<span class="ice-tag">PSP / PS Vita</span><span class="ice-name">${title}${title==='ICEY'?'':' <i>ICEY</i>'}</span>`;
  const meter=`<div class="ice-meter"><span>${progress}</span><b>80%</b></div><div class="ice-track"><span></span></div>`;
- const card=`<a class="ice-card" href="#icey" data-ice-open><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${intro}</small>${heading}${meter}<span class="ice-more"><b>PPSSPP · ≈60 FPS</b> ${open} ↗</span></div></a>`;
+ const card=`<a class="ice-card" href="#icey" data-ice-open><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${intro}</small>${heading}${meter}<span class="ice-more"><b>PSP-1000 · 40–60 FPS</b> ${open} ↗</span></div></a>`;
  const shots=[0,1,2].map(i=>`<a href="${url('icey/play-'+i+'.webp')}" target="_blank" rel="noopener" aria-label="${open} · 0${i+1}"><img loading="lazy" src="${url('icey/play-'+i+'.webp')}" width="480" height="272" alt=""></a>`).join('');
  const modal=`<dialog id="icey" aria-labelledby="ice-title">
  <button type="button" class="dismiss" aria-label="${close}" autofocus>×</button>
  <div class="ice-cover"><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div id="ice-title"><small>${intro}</small>${heading}</div></div>
  <div class="ice-info">${meter}<div class="ice-frames">${shots}</div>
- <div class="ice-stats"><b>≈ 60 FPS</b><div>PPSSPP · PSP-1000 · 480 × 272<br><span>${detail} · 59.932 FPS</span></div></div>
+ <div class="ice-stats"><div><strong>${result}</strong><span>PPSSPP · 480 × 272 · ${detail} · 59.932 FPS</span></div></div>
  <div class="ice-foot"><span>${state} · v0.7.3</span><button type="button" data-ice-close>${close} →</button></div></div></dialog>`;
  return {card,wrap:html=>html.replace('</head>',`<link rel="stylesheet" href="${url('icey.css')}"><script defer src="${url('icey.js')}"></script></head>`).replace('</body>',modal+'</body>')};
 };

@@ -52,3 +52,5 @@ html:has(#icey[open]){overflow:hidden}
  .ice-foot{margin-top:12px;padding-top:12px}
  #icey [data-ice-close]{padding:11px 14px}
 }
+
+#icey .ice-stats strong{display:block;color:var(--cyan);font:600 16px/1.55 system-ui;margin-bottom:6px}
