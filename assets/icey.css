@@ -27,7 +27,7 @@ html:has(#icey[open]){overflow:hidden}
 .ice-meter,.ice-foot,.ice-stats{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .ice-meter b,.ice-stats b{color:var(--cyan);font:700 23px/1.4 Sora,system-ui,sans-serif;white-space:nowrap}
 .ice-track{height:6px;background:#203747;margin-top:6px}
-.ice-track span{display:block;height:100%;width:80%;background:linear-gradient(90deg,#139bbf,#72f7fa);box-shadow:0 0 14px #54eaf34d}
+.ice-track span{display:block;height:100%;width:82%;background:linear-gradient(90deg,#139bbf,#72f7fa);box-shadow:0 0 14px #54eaf34d}
 .ice-frames{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 16px}
 #icey .ice-frames img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid #ffffff2b}
 #icey .ice-frames a:hover img{border-color:var(--cyan)}
@@ -35,7 +35,7 @@ html:has(#icey[open]){overflow:hidden}
 .ice-stats span,.ice-foot span{color:#a7c0cc;font-size:13px}
 .ice-foot{margin-top:18px;padding-top:16px;border-top:1px solid #25404b}
 #icey [data-ice-close]{background:var(--cyan);color:#06202a;padding:12px 20px;border-radius:9px;font:700 15px/1.4 system-ui}
-#icey button:hover{background:white;color:#08151e}
+#icey button:not(.ice-node):hover{background:white;color:#08151e}
 @media(max-width:680px){
  #icey .ice-cover{aspect-ratio:auto;min-height:200px;padding:24px 5% 42px}
  .ice-card{min-height:238px;padding:20px 5%}
@@ -54,3 +54,15 @@ html:has(#icey[open]){overflow:hidden}
 }
 
 #icey .ice-stats strong{display:block;color:var(--cyan);font:600 16px/1.55 system-ui;margin-bottom:6px}
+
+.ice-eta{margin-top:10px;color:var(--cyan);font-size:14px}
+#icey .ice-nodes{position:relative;margin:-3px 0 0;height:38px}
+#icey .ice-node{position:absolute;transform:translate(-50%,-12px);height:48px;width:44px;background:none;color:#c6d9e3;font:600 12px system-ui;padding:16px 0 0}
+#icey .ice-node::before{content:"";position:absolute;top:6px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:#64ecfa;border:2px solid #102831;box-sizing:border-box}
+#icey .ice-node:last-child::before{background:#0a1b23;border-color:#86a0ad}
+#icey .ice-node[aria-current]::before{box-shadow:0 0 0 2px #63f6ff,0 0 14px cyan}
+#icey .ice-node[aria-pressed=true],#icey .ice-node:hover{color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
+#icey .ice-status{padding:10px 14px;background:#102832;border-left:3px solid var(--cyan);font-size:14px;line-height:1.55}
+.ice-status b{color:var(--cyan)}
+#icey .ice-cover{max-height:25vh}
+@media(max-width:680px){#icey .ice-cover{min-height:168px}#icey .ice-node{width:36px;font-size:11px}#icey .ice-status{padding:8px 10px}#icey .ice-nodes,#icey .ice-track{margin-inline:6px}}

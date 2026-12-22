@@ -33,19 +33,41 @@ const hardware={
  tr:'PSP-1000 cihazımda sahnelerin yaklaşık %90’ı 60 FPS ile çalıştı, ara sıra 40 FPS’ye düştü.',
  th:'บนเครื่อง PSP-1000 ของผม ประมาณ 90% ของฉากทำได้ 60 FPS และบางครั้งลดลงเหลือ 40 FPS'
 };
+const stages={
+ 'zh-Hans':'移植启动|战斗与关卡搭建|主线贯通|全部剧情已完成。正在修复 Bug、测试性能，并在 PS Vita 上验证兼容性。|预计完成',
+ 'zh-Hant':'移植啟動|戰鬥與關卡建置|主線貫通|全部劇情已完成。正在修復 Bug、測試效能，並在 PS Vita 上驗證相容性。|預計完成',
+ en:'Port started|Combat and levels|Main campaign playable|The full story is in place. I’m fixing bugs and testing performance and PS Vita compatibility.|Estimated completion',
+ ja:'移植開始|戦闘とステージの実装|メインルート開通|全ストーリー実装済み。バグ修正、性能テスト、PS Vita での動作確認を進めています。|完成予定',
+ ko:'이식 시작|전투 및 스테이지 구현|메인 스토리 진행 가능|전체 스토리 구현 완료. 버그 수정과 성능 테스트, PS Vita 호환성 검증을 진행 중입니다.|완성 예정',
+ fr:'Début du portage|Combats et niveaux|Campagne jouable|Toute l’histoire est intégrée. Je corrige les bugs et teste les performances et la compatibilité PS Vita.|Fin prévue',
+ de:'Start der Portierung|Kämpfe und Levels|Kampagne spielbar|Die gesamte Geschichte ist integriert. Ich behebe Fehler und teste Leistung und PS Vita-Kompatibilität.|Voraussichtlicher Abschluss',
+ es:'Inicio del proyecto|Combate y niveles|Campaña jugable|Toda la historia está integrada. Estoy corrigiendo errores y probando el rendimiento y la compatibilidad con PS Vita.|Finalización prevista',
+ pt:'Início do projeto|Combate e fases|Campanha jogável|Toda a história foi implementada. Estou corrigindo bugs e testando o desempenho e a compatibilidade com o PS Vita.|Conclusão prevista',
+ it:'Inizio del porting|Combattimenti e livelli|Campagna giocabile|La storia è completa. Sto correggendo i bug e verificando prestazioni e compatibilità con PS Vita.|Fine prevista',
+ pl:'Początek prac|Walka i poziomy|Grywalna kampania|Cała fabuła jest już w grze. Poprawiam błędy i testuję wydajność oraz zgodność z PS Vita.|Planowane zakończenie',
+ ru:'Начало работ|Бои и уровни|Кампания проходима|Весь сюжет перенесён. Исправляю ошибки, проверяю производительность и совместимость с PS Vita.|Плановое завершение',
+ tr:'Proje başlangıcı|Dövüş ve bölümler|Ana hikâye oynanabilir|Tüm hikâye aktarıldı. Hataları gideriyor, performansı ve PS Vita uyumluluğunu test ediyorum.|Tahmini bitiş',
+ th:'เริ่มพอร์ต|ระบบต่อสู้และด่าน|เล่นเนื้อเรื่องหลักได้|เพิ่มเนื้อเรื่องครบแล้ว กำลังแก้บั๊ก ทดสอบประสิทธิภาพและความเข้ากันได้กับ PS Vita|คาดว่าจะเสร็จ'
+};
 module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const [intro,title,progress,open,close,state,detail]=(labels[lang]||labels[lang.split('-')[0]]||labels.en).split('|');
  const result=hardware[lang]||hardware[lang.split('-')[0]]||hardware.en;
  const url=file=>prefix+'assets/'+file+'?v='+hash('assets/'+file);
  const art=url('icey/cover.webp');
  const heading=`<span class="ice-tag">PSP / PS Vita</span><span class="ice-name">${title}${title==='ICEY'?'':' <i>ICEY</i>'}</span>`;
- const meter=`<div class="ice-meter"><span>${progress}</span><b>80%</b></div><div class="ice-track"><span></span></div>`;
- const card=`<a class="ice-card" href="#icey" data-ice-open><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${intro}</small>${heading}${meter}<span class="ice-more"><b>PSP-1000 · 40–60 FPS</b> ${open} ↗</span></div></a>`;
+ const steps=(stages[lang]||stages[lang.split('-')[0]]||stages.en).split('|');
+ const date=lang.startsWith('zh')||lang==='ja'?'12月26日':new Intl.DateTimeFormat(lang,{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date('2026-12-26'));
+ const eta=steps[4]+' · '+date;
+ steps[4]=eta;
+ const nodes=[0,40,60,82,100].map((n,i)=>`<button type="button" class="ice-node" style="left:${n}%" aria-pressed="${n===82}" ${n===82?'aria-current="step"':''} data-detail="${steps[i]}" aria-label="${n}% · ${steps[i]}">${n}%</button>`).join('');
+ const meter=`<div class="ice-meter"><span>${progress}</span><b>82%</b></div><div class="ice-track"><span></span></div>`;
+ const card=`<a class="ice-card" href="#icey" data-ice-open><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${intro}</small>${heading}${meter}<div class="ice-eta">${eta}</div><span class="ice-more"><b>PSP-1000 · 40–60 FPS</b> ${open} ↗</span></div></a>`;
  const shots=[0,1,2].map(i=>`<a href="${url('icey/play-'+i+'.webp')}" target="_blank" rel="noopener" aria-label="${open} · 0${i+1}"><img loading="lazy" src="${url('icey/play-'+i+'.webp')}" width="480" height="272" alt=""></a>`).join('');
  const modal=`<dialog id="icey" aria-labelledby="ice-title">
  <button type="button" class="dismiss" aria-label="${close}" autofocus>×</button>
  <div class="ice-cover"><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div id="ice-title"><small>${intro}</small>${heading}</div></div>
- <div class="ice-info">${meter}<div class="ice-frames">${shots}</div>
+ <div class="ice-info">${meter}<div class="ice-nodes">${nodes}</div>
+ <div class="ice-status"><b>${eta}</b><div aria-live="polite">${steps[3]}</div></div><div class="ice-frames">${shots}</div>
  <div class="ice-stats"><div><strong>${result}</strong><span>PPSSPP · 480 × 272 · ${detail} · 59.932 FPS</span></div></div>
  <div class="ice-foot"><span>${state} · v0.7.3</span><button type="button" data-ice-close>${close} →</button></div></div></dialog>`;
  return {card,wrap:html=>html.replace('</head>',`<link rel="stylesheet" href="${url('icey.css')}"><script defer src="${url('icey.js')}"></script></head>`).replace('</body>',modal+'</body>')};
