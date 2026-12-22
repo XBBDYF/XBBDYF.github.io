@@ -102,9 +102,10 @@ ${home?themeInit:''}${css(p)}${game?`<link rel="stylesheet" href="${p}assets/sho
  <a class="btn primary" href="${p}${i?'posts/7.html':'project/psp.html'}">${i?t.read:t.details} ${icon('next')}</a></div></section>`).join('')}
  <div class="slide-controls"><div class="switches">${[t.title,t.music,t.note].map((name,i)=>`<button aria-label="${name}" aria-pressed="${i===0}" data-index="${i}"><i></i></button>`).join('')}</div>
  <div class="arrows">${arrows}</div></div></div>`;
+ const ice=home?require('./icey.cjs')(p,hash,lang):null;
  const spotlight=`<section class="block" id="projects">
  <div class="sect"><h2>${t.projects}</h2><small>PROJECTS</small></div>
- <div class="spotlight">
+ ${ice?.card||""}<div class="spotlight">
  ${[[t.game,t.title,'shottrick/index.html','feature'],[t.app,'MELODY · '+t.music,p+'project/psp.html','disc'],[t.story,t.note,p+'posts/7.html','wave']].map(([kind,name,href,style],i)=>`<article class="focus ${style}">
  <a href="${href}"><div class="still"><div class="visual"></div>${i===1?'<strong>MELODY<small>MUSIC PLAYER</small></strong>':''}${i===2?'<span class="xmb" aria-hidden="true">△ ○ × □</span>':''}</div>
  <div class="caption"><small>${kind} <i></i> PSP</small><h3>${name} ${icon('open')}</h3></div></a>
@@ -142,7 +143,7 @@ ${home?themeInit:''}${css(p)}${game?`<link rel="stylesheet" href="${p}assets/sho
  <dl>${[[t.platform,'PSP-1000'],[t.size,'≈ 399 MiB'],[t.original,'Alliance Arts / WHO YOU'],[t.port,'XBBDYF · 洗不白的衣服']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></div></section>
  <div class="fine shell"><p>${t.warning}</p><p>© Alliance Arts Inc.</p></div>`;
  const html=head+header+'<main id="main">'+(game?gamePage:'<div class="shell">'+cover+spotlight+journal+'</div>')+'</main>'+footer+player+'</body></html>\n';
- return community.mount(html,p,game?'shottrick':'board',hash);
+ return community.mount(home?ice.wrap(html):html,p,game?'shottrick':'board',hash);
  }
  const validate=(value,ref,key)=>{
   if(Array.isArray(ref)){if(value?.length!==ref.length)throw new Error(key);ref.forEach((v,i)=>validate(value[i],v,key+i));}

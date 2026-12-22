@@ -1,0 +1,54 @@
+html:has(#icey[open]){overflow:hidden}
+#icey:not([open]){display:none}
+#icey,.ice-card{--cyan:#72f7fa;box-sizing:border-box;background:#08151e;color:#f1fbff;font:500 15px/1.45 Sora,system-ui,sans-serif;text-align:left;letter-spacing:normal;text-decoration:none;isolation:isolate}
+#icey *, .ice-card *{box-sizing:border-box}
+#icey{position:fixed;inset:0;margin:auto;width:min(92vw,740px);height:fit-content;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:0;border:1px solid #85e8f355;border-radius:20px;box-shadow:0 24px 96px #0009;color-scheme:dark}
+#icey::backdrop{background:#020b16bd;backdrop-filter:blur(7px)}
+#icey button{cursor:pointer;margin:0;border:none;font:inherit;letter-spacing:normal}
+#icey .dismiss{position:absolute;right:12px;top:12px;z-index:3;display:grid;place-items:center;width:42px;height:42px;padding:0;border-radius:50%;background:#06121edb;color:#fff;font:26px/1 system-ui}
+.ice-cover,.ice-card{position:relative;overflow:hidden;display:flex;align-items:center}
+.ice-card{margin:0 0 22px;width:100%;min-height:260px;border-radius:18px;padding:26px 5%}
+#icey .ice-cover{aspect-ratio:1440/509;background:#102936;padding:0 6%}
+#icey .ice-cover img,.ice-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 68%;max-width:none;border:0;margin:0;z-index:0}
+.ice-card:before,.ice-cover:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#05121af5, #05121a80 45%,transparent 70%)}
+.ice-card>div,#ice-title{position:relative;z-index:2;max-width:60%;width:430px}
+.ice-card small,#ice-title small{display:block;color:var(--cyan);font-size:14px;letter-spacing:.07em}
+.ice-name{display:block;font:800 clamp(44px,6vw,74px)/1.1 Sora,system-ui,sans-serif;letter-spacing:-.04em;margin:9px 0;color:white}
+.ice-name i{font:600 .48em/1 Sora,system-ui,sans-serif;letter-spacing:.05em}
+.ice-tag{display:block;float:none;position:absolute;top:100%;font:600 13px/1.5 monospace;letter-spacing:.1em;color:#d2e8ed}
+.ice-card .ice-tag{position:static;float:right;margin:0 0 0 10px}
+.ice-card small{display:inline-block}
+.ice-card .ice-more{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center}
+.ice-card .ice-more b{font:600 13px system-ui;color:#f1fbff}
+.ice-card .ice-name{clear:both;font-size:48px}
+.ice-more{display:inline-block;color:var(--cyan);margin-top:15px}
+.ice-card:hover .ice-more{text-decoration:underline}
+.ice-info{padding:20px 6% 24px}
+.ice-meter,.ice-foot,.ice-stats{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ice-meter b,.ice-stats b{color:var(--cyan);font:700 23px/1.4 Sora,system-ui,sans-serif;white-space:nowrap}
+.ice-track{height:6px;background:#203747;margin-top:6px}
+.ice-track span{display:block;height:100%;width:80%;background:linear-gradient(90deg,#139bbf,#72f7fa);box-shadow:0 0 14px #54eaf34d}
+.ice-frames{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 16px}
+#icey .ice-frames img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid #ffffff2b}
+#icey .ice-frames a:hover img{border-color:var(--cyan)}
+.ice-stats{justify-content:flex-start;gap:20px;font-size:13px}
+.ice-stats span,.ice-foot span{color:#a7c0cc;font-size:13px}
+.ice-foot{margin-top:18px;padding-top:16px;border-top:1px solid #25404b}
+#icey [data-ice-close]{background:var(--cyan);color:#06202a;padding:12px 20px;border-radius:9px;font:700 15px/1.4 system-ui}
+#icey button:hover{background:white;color:#08151e}
+@media(max-width:680px){
+ #icey .ice-cover{aspect-ratio:auto;min-height:200px;padding:24px 5% 42px}
+ .ice-card{min-height:238px;padding:20px 5%}
+ .ice-card>img,#icey .ice-cover img{object-position:86% center}
+ .ice-card>div,#ice-title{max-width:53%}
+ .ice-card:before{background:linear-gradient(90deg,#05121aee,#05121a9e 48%,transparent 69%)}
+ .ice-card .ice-tag{float:none;margin:4px 0;letter-spacing:0}
+ .ice-card .ice-name,.ice-name{font-size:clamp(30px,8vw,42px)}
+ .ice-card small,#ice-title small,.ice-tag,.ice-more{font-size:12px}
+ .ice-info{padding:12px 5% 16px}
+ .ice-stats,.ice-foot{gap:8px;flex-wrap:wrap}
+ .ice-stats b,.ice-meter b{font-size:19px}
+ .ice-frames{gap:4px;margin:14px 0}
+ .ice-foot{margin-top:12px;padding-top:12px}
+ #icey [data-ice-close]{padding:11px 14px}
+}
