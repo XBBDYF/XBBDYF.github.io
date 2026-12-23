@@ -28,7 +28,7 @@ node scripts/serve.cjs 4318
 - `scripts/studio.cjs` 管理两套页面模板、群号、语言列表和 13 条对白的入点与出点。`scripts/lang/*.json` 管理标题、文案和字幕。文本需与英语模板的键及数组长度一致。字幕和网页均由构建器生成。
 - `assets/studio.css`、`assets/studio.js` 管理通用导航、首页、轮播、主题、筛选、音乐和弹窗。`assets/shottrick.css` 管理游戏专页。`assets/reading.css` 与原有阅读样式一起加载，不改 Markdown 语法或流程图绘制方式。
 - `scripts/build.cjs` 负责读取文章列表、构建文章与 RSS，并调用作品站模板。`scripts/build-retro.cjs` 保留单独入口。如果本地另有开发中的 `scripts/markdown.cjs`，检查命令会额外测试图注、成对配图和 Mermaid 样例。
-- 本地游戏 `src/front.h` 的关于页列出 1、2 群已满，3 群为 **1138564593**。游戏从 QQ 群文件获取。没有收录游戏压缩包。MELODY 的旧二维码属于另一个入口，不能拿来替换游戏的群号。
+- 官网下载页显示 QQ 交流 4 群 **1138895242**，无需登录或评论即可查看。游戏从 QQ 群文件获取。没有收录游戏压缩包。MELODY 的旧二维码属于另一个入口，不能拿来替换游戏的群号。
 - 游戏玩法、机型和安装方法依照本地 `locale/ui/08-help.txt` 与 `README.md`。原作开发与发行署名见 [Steam](https://store.steampowered.com/app/4150720/) 和游戏内关于页。本站明确标出 PSP 移植作者。
 
 ## 素材

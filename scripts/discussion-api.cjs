@@ -88,7 +88,7 @@ module.exports=function createDiscussion(dir,port){
         const eligible=db.prepare(`SELECT 1 FROM messages m LEFT JOIN moderation h ON h.id=m.id
           WHERE m.topic='shottrick' AND m.name=? AND coalesce(h.hidden,0)=0 LIMIT 1`).get(user.name);
         if(!eligible)return send(403);
-        return send(200,{release:require('./community.cjs').release,group:'1138564593'});
+        return send(200,{release:require('./community.cjs').release,group:require('./community.cjs').group});
       }
       if(req.method==='GET'){
         if(action)return action==='me'?send(200,{user:user&&features.profile(user.name)}):features.get(action,url,user,send);
