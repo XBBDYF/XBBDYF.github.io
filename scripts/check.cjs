@@ -72,7 +72,9 @@ for(const l of locales){
    assert.equal((html.match(/class="post-card /g)||[]).length,posts.length);
    assert.ok(!/<audio[^>]+src=/.test(html));
   }
-  assert.ok(html.includes('shottrick-540p.mp4'));
+  const pv=l.startsWith('zh')?'shottrick-540p.mp4':l==='ja'?'shottrick-ja-540p.mp4':'shottrick-en-540p.mp4';
+  const videos=html.match(/shottrick(?:-en|-ja)?-540p\.mp4/g);
+  assert.ok(videos?.length>=3 && videos.every(file=>file===pv),l+' trailer links');
   assert.equal((html.match(/<track /g)||[]).length,locales.length);
   for(const k of locales)assert.ok(html.includes('srclang="'+k+'"'));
  }

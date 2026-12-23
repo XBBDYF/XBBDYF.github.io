@@ -111,10 +111,11 @@ ${detect}${home?themeInit:''}${css(p)}${game?`<link rel="stylesheet" href="${p}a
  <div>${locales.map(l=>`<a hreflang="${l}" lang="${l}" href="${p}${page(l,game)}" ${l===lang?'aria-current="page"':''}>${alphabet[l]}</a>`).join('')}</div></details>
  <button class="tool hamburger" aria-label="${t.menu}" aria-expanded="false" aria-controls="navigation">${icon('menu')}${icon('close')}</button>
  </div></div></header>`;
- const trailer=cls=>`<a class="btn ghost ${cls||''}" href="${a}shottrick-540p.mp4" data-film>${icon('play')}${t.trailer}</a>`;
+ const film=lang.startsWith('zh')?'shottrick-540p.mp4':lang==='ja'?'shottrick-ja-540p.mp4':'shottrick-en-540p.mp4';
+ const trailer=cls=>`<a class="btn ghost ${cls||''}" href="${a}${film}" data-film>${icon('play')}${t.trailer}</a>`;
  const tracks=locales.map(l=>`<track kind="subtitles" label="${alphabet[l]}" srclang="${l}" src="${a}sub/${l}.vtt"${l===lang&&!zh?' default':''}>`).join('');
  const player=`<dialog class="player" id="movie" aria-label="${t.trailer}"><div class="dialog-top"><strong>${t.title} <small>PSP</small></strong><button class="tool dismiss" aria-label="${t.close}" autofocus>${icon('close')}</button></div>
- <video width="960" height="540" controls preload="none" playsinline poster="${a}cover.webp" src="${a}shottrick-540p.mp4">${tracks}</video><div class="dialog-tail"><span>01:24 &nbsp; / &nbsp; 540p</span><a href="${a}shottrick-540p.mp4">${t.videoFail} ${icon('open')}</a></div></dialog>`;
+ <video width="960" height="540" controls preload="none" playsinline poster="${a}cover.webp" src="${a}${film}">${tracks}</video><div class="dialog-tail"><span>01:24 &nbsp; / &nbsp; 540p</span><a href="${a}${film}">${t.videoFail} ${icon('open')}</a></div></dialog>`;
  const logo=`<h1 class="game-logo logo-${art}"><img src="${a}title-${art}.webp" width="1080" height="${({zh:503,ja:641,en:626})[art]}" alt="${t.title}" fetchpriority="high"></h1>`;
  const badge=`<div class="release">${icon('pad')} PSP <b></b><i></i>${t.beta}</div>`;
  const footer=`<footer class="end"><div class="shell">${brand(root)}<span>© XBBDYF</span>
@@ -139,7 +140,7 @@ ${detect}${home?themeInit:''}${css(p)}${game?`<link rel="stylesheet" href="${p}a
  ${[[t.game,t.title,'shottrick/index.html','feature'],[t.app,'MELODY · '+t.music,p+'project/psp.html','disc'],[t.story,t.note,p+'posts/7.html','wave']].map(([kind,name,href,style],i)=>`<article class="focus ${style}">
  <a href="${href}"><div class="still"><div class="visual"></div>${i===1?'<strong>MELODY<small>MUSIC PLAYER</small></strong>':''}${i===2?'<span class="xmb" aria-hidden="true">△ ○ × □</span>':''}</div>
  <div class="caption"><small>${kind} <i></i> PSP</small><h3>${name} ${icon('open')}</h3></div></a>
- ${!i?`<a href="${a}shottrick-540p.mp4" class="play-chip" data-film aria-label="${t.trailer}">${icon('play')} 01:24</a>`:''}</article>`).join('')}
+ ${!i?`<a href="${a}${film}" class="play-chip" data-film aria-label="${t.trailer}">${icon('play')} 01:24</a>`:''}</article>`).join('')}
  </div></section>`;
  const journal=`<section class="block" id="blog"><div class="sect"><h2>${t.journal}</h2><small>JOURNAL</small><a href="${p}feed.xml" aria-label="${t.rss}">RSS ${icon('open')}</a></div>
  <div class="journals"><div class="entries">

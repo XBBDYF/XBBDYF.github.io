@@ -20,31 +20,12 @@
   });
   const nodes=box.querySelectorAll('.ice-node');
   const note=box.querySelector('[aria-live]');
-  const rail=box.querySelector('.ice-nodes');
-  const bubble=document.createElement('span');
-  bubble.className='ice-bubble';
-  bubble.setAttribute('aria-hidden','true');
-  rail.prepend(bubble);
-  let selected=box.querySelector('[aria-current]');
-  function preview(node){
-    bubble.textContent=node.textContent;
-    rail.style.setProperty('--point',node.style.left);
-    bubble.style.setProperty('--tip',node===nodes[0]?'9px':node===nodes[nodes.length-1]?'49px':'29px');
-    box.classList.toggle('ice-early',parseFloat(node.style.left)<60);
-  }
   function select(node){
-    selected=node;
-    preview(node);
     nodes.forEach(b=>b.setAttribute('aria-pressed',String(b===node)));
     note.textContent=node.hasAttribute('aria-current')?node.dataset.detail:node.textContent==='100%'?'100% · ICEY / PSP + PS Vita':node.textContent+' · '+node.dataset.detail;
   }
-  preview(selected);
   nodes.forEach((node,i)=>{
     node.addEventListener('click',()=>select(node));
-    node.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')preview(node)});
-    node.addEventListener('pointerleave',()=>preview(selected));
-    node.addEventListener('focus',()=>preview(node));
-    node.addEventListener('blur',()=>preview(selected));
     node.addEventListener('keydown',e=>{
       const next=nodes[i+({ArrowLeft:-1,ArrowRight:1}[e.key]||0)];
       if(!next||next===node)return;
