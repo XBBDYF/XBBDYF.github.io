@@ -24,7 +24,27 @@
 <link rel="preload" href="../assets/shottrick/night.webp" as="image" fetchpriority="high">
 <link rel="preload" href="../assets/sora.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(localStorage.getItem('xb-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><link rel="stylesheet" href="../assets/studio.css?v=8684c4b2c1"><script src="../assets/studio.js?v=08076e3fb0" defer></script>
-<link rel="stylesheet" href="../assets/icey.css?v=f499eb2701"><script defer src="../assets/icey.js?v=35f6352b96"></script><link rel="stylesheet" href="../assets/community.css?v=55247d3858"><script defer src="../assets/community-tools.js?v=7df6e8f313"></script><script defer src="../assets/community.js?v=d550753fda"></script></head><body class="studio" id="top"><a class="skip" href="#main">本文へスキップ</a><header class="xb-head"><div class="shell">
+<link rel="stylesheet" href="../assets/christmas.css?v=b8625d55bf"><link rel="stylesheet" href="../assets/icey.css?v=f499eb2701"><script defer src="../assets/icey.js?v=35f6352b96"></script><link rel="stylesheet" href="../assets/community.css?v=55247d3858"><script defer src="../assets/community-tools.js?v=7df6e8f313"></script><script defer src="../assets/community.js?v=d550753fda"></script></head><body class="studio" id="top"><a class="skip" href="#main">本文へスキップ</a><div id="xb-xmas" hidden>
+ <details><summary>
+ <img loading="lazy" decoding="async" src="../assets/christmas-thumb.webp?v=852e03cda3" width="106" height="56" alt="">
+ <span><b>みんな、メリークリスマス！</b><small><time datetime="2026-12-24">12.24</time> 聖夜 × クレイジーサーズデー <i aria-hidden="true">⌄</i></small></span>
+ </summary>
+ <div class="xb-card"><p>12月24日はクリスマスイブ、そしてケンタッキーの木曜日。領域展開「無限おかわり」！</p><a href="../assets/christmas.webp?v=71a8725049" target="_blank" rel="noopener"><img loading="lazy" decoding="async" width="1280" height="1024" data-full="../assets/christmas.webp?v=71a8725049" alt="五条悟 × 宿傩 · Gojo × Sukuna · KFC"></a></div></details>
+ <button type="button" title="クリスマスの飾りを非表示" aria-label="クリスマスの飾りを非表示">×</button></div><script>(function initChristmas(){
+ const bar=document.getElementById('xb-xmas');
+ const key='xb-christmas-2026-hidden';
+ try{if(localStorage.getItem(key))return;}catch{}
+ bar.hidden=false;
+ bar.querySelector('button').onclick=()=>{
+   bar.hidden=true;
+   try{localStorage.setItem(key,'1');}catch{}
+ };
+ const card=bar.querySelector('details');
+ card.addEventListener('toggle',()=>{
+   const pic=card.querySelector('img[data-full]');
+   if(card.open&&pic&&!pic.hasAttribute('src'))pic.src=pic.dataset.full;
+ });
+})()</script><header class="xb-head"><div class="shell">
  <a href="#top" class="xb-brand"><i aria-hidden="true"></i>XBBDYF</a>
  <nav id="navigation" aria-label="メニュー"><a href="#top" aria-current="page">ホーム</a><a href="#projects" >作品</a><a href="#blog" >日誌</a><a href="#about" >プロフィール</a></nav>
  <div class="utilities">

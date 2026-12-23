@@ -72,5 +72,5 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  <div class="ice-status"><b>${build} · ${eta}</b><div aria-live="polite">${steps[3]}</div></div><div class="ice-gallery"><button type="button" class="ice-slide" aria-label="← · ${open}">‹</button><div class="ice-frames">${shots}</div><button type="button" class="ice-slide" aria-label="→ · ${open}">›</button></div><div class="ice-source">PSP · PPSSPP &nbsp; / &nbsp; v0.7.3</div>
  <div class="ice-stats"><div><strong>v0.7.3 ${steps[6]} · ${result}</strong><span>v0.7.3 · PPSSPP · 480 × 272 · ${detail} · 59.932 FPS</span></div></div>
  <div class="ice-foot"><span>${state} · v0.8.3</span><button type="button" data-ice-close>${close} →</button></div></div></dialog>`;
- return {card,wrap:html=>html.replace('</head>',`<link rel="stylesheet" href="${url('icey.css')}"><script defer src="${url('icey.js')}"></script></head>`).replace('</body>',modal+'</body>')};
+ return {card,wrap:html=>require('./christmas.cjs')(html,prefix,hash,lang).replace('</head>',`<link rel="stylesheet" href="${url('icey.css')}"><script defer src="${url('icey.js')}"></script></head>`).replace('</body>',modal+'</body>')};
 };

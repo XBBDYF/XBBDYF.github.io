@@ -1,0 +1,32 @@
+#xb-xmas[hidden]{display:none}
+#xb-xmas{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 100%,#125864,transparent 68%),#082637;color:#fff9df;font:500 14px/1.4 system-ui,sans-serif;text-align:center;border-bottom:2px solid #dcb665;overflow:hidden}
+#xb-xmas *{box-sizing:border-box}
+#xb-xmas details{position:static;margin:0;padding:0;border:0;background:none}
+#xb-xmas summary{position:relative;display:flex;justify-content:center;align-items:center;gap:18px;padding:12px 52px;cursor:pointer;list-style:none}
+#xb-xmas summary::-webkit-details-marker{display:none}
+#xb-xmas summary img{display:block;width:106px;height:56px;border:2px solid ivory;border-radius:5px;transform:rotate(-4deg);box-shadow:1px 4px 8px #0006}
+#xb-xmas summary span{text-align:left}
+#xb-xmas b{display:block;font:800 21px/1.28 system-ui,sans-serif;color:#fffbe9}
+#xb-xmas small{display:block;color:#ffdf9e;font:600 13px/1.5 system-ui,sans-serif;margin-top:4px}
+#xb-xmas time{display:inline-block;background:#b32e44;color:white;font:bold 12px/1.5 monospace;padding:0 5px;border-radius:4px;margin-right:4px}
+#xb-xmas i{display:inline-block;font:bold 18px/1 system-ui;vertical-align:3px}
+#xb-xmas details[open] i{transform:rotate(180deg);vertical-align:-4px}
+#xb-xmas button{position:absolute;right:8px;top:18px;background:#062131b3;color:white;border:1px solid #fff5;border-radius:50%;font:22px/1 system-ui;width:40px;height:40px;cursor:pointer;padding:0}
+#xb-xmas button:hover{background:#af2d43}
+#xb-xmas :focus-visible{outline:2px solid #ffd580;outline-offset:-3px}
+#xb-xmas .xb-card{padding:0 14px 20px}
+#xb-xmas p{font:600 15px/1.6 system-ui,sans-serif;color:#fff9df;margin:2px auto 12px}
+#xb-xmas .xb-card img{display:block;width:min(100%,760px,76vh);height:auto;margin:auto;border-radius:10px}
+#xb-xmas summary:before,#xb-xmas summary:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#xb-xmas summary:before{background:radial-gradient(circle at 10px 15px,#fff 1px,transparent 2px),radial-gradient(circle at 46px 34px,#fffa 1px,transparent 1.6px),radial-gradient(circle at 85px 65px,#fff9 1.6px,transparent 2px);background-size:111px 80px;mask-image:linear-gradient(90deg,black,transparent 40% 60%,black)}
+#xb-xmas summary:after{background:url(christmas.svg) left bottom/auto 100% no-repeat,url(christmas.svg) right -40px bottom/auto 100% no-repeat;mask-image:linear-gradient(90deg,black 12%,transparent 30% 70%,black 88%)}
+@media(prefers-reduced-motion:no-preference){#xb-xmas summary:before{animation:xb-snow 8s linear infinite}@keyframes xb-snow{50%{background-position:9px 40px}to{background-position:0 80px}}}
+@media(max-width:760px){
+ #xb-xmas summary{justify-content:flex-start;gap:10px;padding:12px 46px 12px 12px}
+ #xb-xmas summary img{width:22%;max-width:92px;height:auto}
+ #xb-xmas b{font-size:16px}
+ #xb-xmas small,#xb-xmas time{font-size:11px}
+ #xb-xmas summary:after{opacity:.25}
+ #xb-xmas button{right:4px;top:14px;width:36px;height:36px}
+}
+@media print{#xb-xmas{display:none}}

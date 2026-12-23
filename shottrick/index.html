@@ -50,7 +50,27 @@
  if(!target.hash&&(nav==='reload'||(!internal&&nav!=='back_forward')))target.hash='icey';
  location.replace(target.href);
 })({"zh-Hans":"../shottrick/","zh-Hant":"../zh-hant/shottrick/","en":"../en/shottrick/","ja":"../ja/shottrick/","ko":"../ko/shottrick/","fr":"../fr/shottrick/","de":"../de/shottrick/","es":"../es/shottrick/","es-419":"../es-419/shottrick/","pt-BR":"../pt-br/shottrick/","it":"../it/shottrick/","pl":"../pl/shottrick/","ru":"../ru/shottrick/","tr":"../tr/shottrick/","th":"../th/shottrick/"})</script><link rel="stylesheet" href="../assets/studio.css?v=8684c4b2c1"><link rel="stylesheet" href="../assets/shottrick.css?v=10735ef2d0"><script src="../assets/studio.js?v=08076e3fb0" defer></script>
-<link rel="stylesheet" href="../assets/icey.css?v=f499eb2701"><script defer src="../assets/icey.js?v=35f6352b96"></script><link rel="stylesheet" href="../assets/community.css?v=55247d3858"><script defer src="../assets/community-tools.js?v=7df6e8f313"></script><script defer src="../assets/community.js?v=d550753fda"></script></head><body class="bar" id="top"><a class="skip" href="#main">跳至正文</a><header class="xb-head"><div class="shell">
+<link rel="stylesheet" href="../assets/christmas.css?v=b8625d55bf"><link rel="stylesheet" href="../assets/icey.css?v=f499eb2701"><script defer src="../assets/icey.js?v=35f6352b96"></script><link rel="stylesheet" href="../assets/community.css?v=55247d3858"><script defer src="../assets/community-tools.js?v=7df6e8f313"></script><script defer src="../assets/community.js?v=d550753fda"></script></head><body class="bar" id="top"><a class="skip" href="#main">跳至正文</a><div id="xb-xmas" hidden>
+ <details><summary>
+ <img loading="lazy" decoding="async" src="../assets/christmas-thumb.webp?v=852e03cda3" width="106" height="56" alt="">
+ <span><b>祝大家圣诞快乐！</b><small><time datetime="2026-12-24">12.24</time> 平安夜 × 疯狂星期四 <i aria-hidden="true">⌄</i></small></span>
+ </summary>
+ <div class="xb-card"><p>12 月 24 日，平安夜，也是疯狂星期四。领域展开——无限续杯！</p><a href="../assets/christmas.webp?v=71a8725049" target="_blank" rel="noopener"><img loading="lazy" decoding="async" width="1280" height="1024" data-full="../assets/christmas.webp?v=71a8725049" alt="五条悟 × 宿傩 · Gojo × Sukuna · KFC"></a></div></details>
+ <button type="button" title="关闭圣诞装饰" aria-label="关闭圣诞装饰">×</button></div><script>(function initChristmas(){
+ const bar=document.getElementById('xb-xmas');
+ const key='xb-christmas-2026-hidden';
+ try{if(localStorage.getItem(key))return;}catch{}
+ bar.hidden=false;
+ bar.querySelector('button').onclick=()=>{
+   bar.hidden=true;
+   try{localStorage.setItem(key,'1');}catch{}
+ };
+ const card=bar.querySelector('details');
+ card.addEventListener('toggle',()=>{
+   const pic=card.querySelector('img[data-full]');
+   if(card.open&&pic&&!pic.hasAttribute('src'))pic.src=pic.dataset.full;
+ });
+})()</script><header class="xb-head"><div class="shell">
  <a href="../index.html" class="xb-brand"><i aria-hidden="true"></i>XBBDYF</a>
  <nav id="navigation" aria-label="菜单"><a href="../index.html" >首页</a><a href="#rules" >游戏玩法</a><a href="#gallery" >游戏画面</a><a href="#download" >下载游戏</a></nav>
  <div class="utilities">
