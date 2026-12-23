@@ -106,3 +106,13 @@ html:has(#icey[open]){overflow:hidden}
 #icey .ice-node{padding-top:23px}
 #icey .ice-node[aria-current]:before{background:white;box-shadow:0 0 0 4px white,0 0 16px cyan}
 #icey .ice-node:hover:before,#icey .ice-node[aria-pressed=true]:before{background:white;border-color:#00879c}
+#icey .ice-meter b{visibility:hidden}
+#icey .ice-node[aria-current]{
+ top:-54px;transform:translateX(-50%);padding:0;width:60px;height:42px;
+ color:var(--cyan);font:800 21px/1 system-ui;text-decoration:none;
+}
+#icey .ice-node[aria-current]::before{display:none}
+#icey .ice-node[aria-current]::after{content:"";position:absolute;top:48px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:white;box-shadow:0 0 8px cyan;pointer-events:none}
+#icey .ice-node[data-step="90"]{left:min(90%,100% - 44px)!important}
+#icey .ice-node[data-step="90"]::before{left:calc(50% - 1px + max(0px,44px - 10cqw));width:2px;border:0;border-radius:1px}
+#icey .ice-nodes{container-type:inline-size}
