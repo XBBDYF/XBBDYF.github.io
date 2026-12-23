@@ -63,12 +63,12 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const nodes=[0,40,60,percent,100].map((n,i)=>`<button type="button" class="ice-node" style="left:${n}%" aria-pressed="${n===percent}" ${n===percent?'aria-current="step"':''} data-detail="${steps[i]}" aria-label="${n}% · ${steps[i]}">${n}%</button>`).join('');
  const meter=`<div class="ice-meter"><span>${progress}</span><b>${percent}%</b></div><div class="ice-track" style="--progress:${percent}%"><span></span></div>`;
  const card=`<a class="ice-card" href="#icey" data-ice-open><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${intro}</small>${heading}${meter}<div class="ice-eta">${eta}</div><span class="ice-more"><b>PSP-1000 · 40–60 FPS</b> ${open} ↗</span></div></a>`;
- const shots=[0,1,2].map(i=>`<a href="${url('icey/play-'+i+'.gif')}" target="_blank" rel="noopener" aria-label="${open} · 0${i+1}"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="${url('icey/play-'+i+'.gif')}"><img loading="lazy" src="${url('icey/play-'+i+'.webp')}" width="300" height="170" alt=""></picture></a>`).join('');
+ const shots=Array.from({length:9},(_,i)=>i).map(i=>`<a href="${url('icey/play-'+i+'.gif')}" target="_blank" rel="noopener" aria-label="${open} · 0${i+1}"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="${url('icey/play-'+i+'.gif')}"><img loading="lazy" src="${url('icey/play-'+i+'.webp')}" width="300" height="170" alt=""></picture></a>`).join('');
  const modal=`<dialog id="icey" aria-labelledby="ice-title">
  <button type="button" class="dismiss" aria-label="${close}" autofocus>×</button>
  <div class="ice-cover"><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div id="ice-title"><small>${intro}</small>${heading}</div></div>
  <div class="ice-info">${meter}<div class="ice-nodes">${nodes}</div>
- <div class="ice-status"><b>${eta}</b><div aria-live="polite">${steps[3]}</div></div><div class="ice-frames">${shots}</div><div class="ice-source">PSP · PPSSPP &nbsp; / &nbsp; v0.7.3</div>
+ <div class="ice-status"><b>${eta}</b><div aria-live="polite">${steps[3]}</div></div><div class="ice-gallery"><button type="button" class="ice-slide" aria-label="← · ${open}">‹</button><div class="ice-frames">${shots}</div><button type="button" class="ice-slide" aria-label="→ · ${open}">›</button></div><div class="ice-source">PSP · PPSSPP &nbsp; / &nbsp; v0.7.3</div>
  <div class="ice-stats"><div><strong>${result}</strong><span>PPSSPP · 480 × 272 · ${detail} · 59.932 FPS</span></div></div>
  <div class="ice-foot"><span>${state} · v0.7.3</span><button type="button" data-ice-close>${close} →</button></div></div></dialog>`;
  return {card,wrap:html=>html.replace('</head>',`<link rel="stylesheet" href="${url('icey.css')}"><script defer src="${url('icey.js')}"></script></head>`).replace('</body>',modal+'</body>')};

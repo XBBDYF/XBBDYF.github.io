@@ -19,6 +19,25 @@
     }
   });
   const nodes=box.querySelectorAll('.ice-node');
+  const strip=box.querySelector('.ice-frames');
+  const arrows=box.querySelectorAll('.ice-slide');
+  function updateGallery(){
+    arrows[0].disabled=strip.scrollLeft<1;
+    arrows[1].disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-1;
+  }
+  function move(direction){
+    const step=strip.children[1].offsetLeft-strip.children[0].offsetLeft;
+    strip.scrollBy({left:direction*step});
+  }
+  arrows.forEach((button,i)=>button.addEventListener('click',()=>move(i?1:-1)));
+  strip.addEventListener('scroll',updateGallery,{passive:true});
+  new ResizeObserver(updateGallery).observe(strip);
+  strip.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();
+    const next=e.key==='ArrowLeft'?e.target.previousElementSibling:e.target.nextElementSibling;
+    next?.focus();
+  });
   const note=box.querySelector('[aria-live]');
   function select(node){
     nodes.forEach(b=>b.setAttribute('aria-pressed',String(b===node)));

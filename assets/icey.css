@@ -28,7 +28,21 @@ html:has(#icey[open]){overflow:hidden}
 .ice-meter b,.ice-stats b{color:var(--cyan);font:700 23px/1.4 Sora,system-ui,sans-serif;white-space:nowrap}
 .ice-track{height:6px;background:#203747;margin-top:6px}
 .ice-track span{display:block;height:100%;width:var(--progress);background:linear-gradient(90deg,#139bbf,#72f7fa);box-shadow:0 0 14px #54eaf34d}
-.ice-frames{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 5px}
+.ice-gallery{position:relative}
+.ice-frames{display:flex;gap:8px;margin:16px 0 5px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.ice-frames::-webkit-scrollbar{display:none}
+.ice-frames a{flex:0 0 calc((100% - 16px)/3);scroll-snap-align:start}
+.ice-frames a:focus-visible{outline:2px solid var(--cyan);outline-offset:-3px}
+#icey .ice-slide{position:absolute;top:50%;transform:translateY(-50%);z-index:1;width:34px;height:40px;border-radius:18px;background:#061925df;color:var(--cyan);font:26px/1 system-ui;padding:0 0 4px;box-shadow:inset 0 0 0 1px #72f7fa55}
+.ice-slide:first-child{left:-17px}
+.ice-slide:last-child{right:-17px}
+#icey .ice-slide:disabled{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){.ice-frames{scroll-behavior:smooth}}
+@media(max-width:680px){
+ .ice-frames a{flex-basis:84%}
+ .ice-slide:first-child{left:-8px}
+ .ice-slide:last-child{right:-8px}
+}
 #icey .ice-frames img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid #ffffff2b}
 #icey .ice-frames a:hover img{border-color:var(--cyan)}
 .ice-stats{justify-content:flex-start;gap:20px;font-size:13px}
