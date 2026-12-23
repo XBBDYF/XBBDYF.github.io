@@ -11,7 +11,7 @@ const strings=Object.fromEntries(locales.map(k=>[k,JSON.parse(fs.readFileSync(pa
 const folder=k=>k==='zh-Hans'?'':k.toLowerCase()+'/';
 const page=(k,game)=>folder(k)+(game?'shottrick/':'')+'index.html';
 // Only the two unprefixed entry pages negotiate language. Run before first paint.
-function chooseLanguage(paths,home){
+function chooseLanguage(paths){
  if(!/^https?:$/.test(location.protocol))return;
  const current=new URL(location.href);
  if(current.searchParams.get('lang')==='zh-Hans')return;
@@ -35,7 +35,7 @@ function chooseLanguage(paths,home){
  target.hash=current.hash;
  const internal=document.referrer&&new URL(document.referrer).origin===location.origin;
  const nav=performance.getEntriesByType('navigation')[0]?.type;
- if(home&&!target.hash&&(nav==='reload'||(!internal&&nav!=='back_forward')))target.hash='icey';
+ if(!target.hash&&(nav==='reload'||(!internal&&nav!=='back_forward')))target.hash='icey';
  location.replace(target.href);
 }
 const unlock={
@@ -87,7 +87,7 @@ function generate({write,hash,esc,siteUrl,articles,avatar}){
  const desc=esc(game?t.intro:t.author);
  const alt=locales.map(l=>`<link rel="alternate" hreflang="${l}" href="${url(l,game)}">`).join('\n');
  const routes=Object.fromEntries(locales.map(l=>[l,p+page(l,game).replace(/index\.html$/,'')]));
- const detect=zh?`<script>(${chooseLanguage})(${JSON.stringify(routes)},${home})</script>`:'';
+ const detect=zh?`<script>(${chooseLanguage})(${JSON.stringify(routes)})</script>`:'';
  const head=`<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -133,7 +133,7 @@ ${detect}${home?themeInit:''}${css(p)}${game?`<link rel="stylesheet" href="${p}a
  <a class="btn primary" href="${p}${i?'posts/7.html':'project/psp.html'}">${i?t.read:t.details} ${icon('next')}</a></div></section>`).join('')}
  <div class="slide-controls"><div class="switches">${[t.title,t.music,t.note].map((name,i)=>`<button aria-label="${name}" aria-pressed="${i===0}" data-index="${i}"><i></i></button>`).join('')}</div>
  <div class="arrows">${arrows}</div></div></div>`;
- const ice=home?require('./icey.cjs')(p,hash,lang):null;
+ const ice=require('./icey.cjs')(p,hash,lang);
  const spotlight=`<section class="block" id="projects">
  <div class="sect"><h2>${t.projects}</h2><small>PROJECTS</small></div>
  ${ice?.card||""}<div class="spotlight">
@@ -174,7 +174,7 @@ ${detect}${home?themeInit:''}${css(p)}${game?`<link rel="stylesheet" href="${p}a
  <dl>${[[t.platform,'PSP-1000'],[t.size,'≈ 399 MiB'],[t.original,'Alliance Arts / WHO YOU'],[t.port,'XBBDYF · 洗不白的衣服']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></div></section>
  <div class="fine shell"><p>${t.warning}</p><p>© Alliance Arts Inc.</p></div>`;
  const html=head+header+'<main id="main">'+(game?gamePage:'<div class="shell">'+cover+spotlight+journal+'</div>')+'</main>'+footer+player+'</body></html>\n';
- return community.mount(home?ice.wrap(html):html,p,game?'shottrick':'board',hash);
+ return community.mount(ice.wrap(html),p,game?'shottrick':'board',hash);
  }
  const validate=(value,ref,key)=>{
   if(Array.isArray(ref)){if(value?.length!==ref.length)throw new Error(key);ref.forEach((v,i)=>validate(value[i],v,key+i));}

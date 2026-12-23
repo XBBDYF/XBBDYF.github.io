@@ -55,6 +55,8 @@ for(const l of locales){
  assert.equal(cues.split(' --> ').length-1,13,'All dialogue is subtitled');
  for(const isGame of [false,true]){
   const html=read(page(l,isGame));
+  assert.equal((html.match(/<dialog id="icey"/g)||[]).length,1,page(l,isGame));
+  for(const f of ['icey.js','icey.css'])cache('assets/'+f,html);
   assert.ok(html.includes('<html lang="'+l+'">'));
   for(const f of ['studio.js','studio.css'])cache('assets/'+f,html);
   if(isGame){
