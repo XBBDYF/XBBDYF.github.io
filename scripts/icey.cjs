@@ -66,7 +66,8 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
   it:'In attesa del caricamento',pl:'Oczekuje na przesłanie',ru:'Ожидание загрузки',tr:'Yükleme bekleniyor',th:'รออัปโหลด'
  };
  const current=steps[3];
- const build='v0.8.3 · '+(waiting[lang]||waiting[lang.split('-')[0]]||waiting.en);
+ const version='v1.0.0';
+ const build=version+' · '+(waiting[lang]||waiting[lang.split('-')[0]]||waiting.en);
  const nodes=[[0,steps[0]],[40,steps[1]],[60,steps[2]],[90,steps[3]],[percent,current],[100,eta]].map(([n,text])=>`<button type="button" class="ice-node" data-step="${n}" style="left:${n}%" aria-pressed="${n===percent}" ${n===percent?'aria-current="step"':''} data-detail="${text}" aria-label="${n}% · ${text}">${n}%</button>`).join('');
  const meter=`<div class="ice-meter"><span>${progress}</span><b>${percent}%</b></div><div class="ice-track" style="--progress:${percent}%"><span><i></i></span></div>`;
  const card=`<a class="ice-card" href="#icey" data-ice-open><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${intro}</small>${heading}${meter}<div class="ice-eta">${eta}</div><span class="ice-more"><b>${build}</b> ${open} ↗</span></div></a>`;
@@ -77,6 +78,6 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  <div class="ice-info">${meter}<div class="ice-nodes">${nodes}</div>
  <div class="ice-status"><b>${build} · ${eta}</b><div aria-live="polite">${current}</div><a class="ice-bili" target="_blank" rel="noopener" href="https://space.bilibili.com/535975174">${steps[9]} · 洗不白的衣服 ↗</a></div><div class="ice-gallery"><button type="button" class="ice-slide" aria-label="← · ${open}">‹</button><div class="ice-frames">${shots}</div><button type="button" class="ice-slide" aria-label="→ · ${open}">›</button></div><div class="ice-source">PSP · PPSSPP &nbsp; / &nbsp; v0.7.3</div>
  <div class="ice-stats"><div><strong>v0.7.3 ${steps[6]} · ${result}</strong><span>v0.7.3 · PPSSPP · 480 × 272 · ${detail} · 59.932 FPS</span></div></div>
- <div class="ice-foot"><span>${state} · v0.8.3</span><button type="button" data-ice-close>${close} →</button></div></div></dialog>`;
+ <div class="ice-foot"><span>${state} · ${version}</span><button type="button" data-ice-close>${close} →</button></div></div></dialog>`;
  return {card,wrap:html=>require('./christmas.cjs')(html,prefix,hash,lang).replace('</head>',`<link rel="stylesheet" href="${url('icey.css')}"><script defer src="${url('icey.js')}"></script></head>`).replace('</body>',modal+'</body>')};
 };
