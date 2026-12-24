@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清纯少女 Pure Girl · PSP 移植版 v0.3.2 · XBBDYF</title>
+<meta name="description" content="《清纯少女 / ピュアガール》PSP 记忆棒原生移植版 v0.3.2：完整收录 43 个成人回想与 6 段特别路线，57 章 13,076 页，支持简体中文与日文原文。">
+<meta name="theme-color" content="#f5f6fc">
+<meta property="og:title" content="清纯少女 Pure Girl · PSP 移植版 v0.3.2">
+<meta property="og:description" content="完整收录全篇与特别路线 · 480×272 原生 PSP 界面 · v0.3.2 修复存档写入与标题菜单">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xbbdyf.github.io/puregirl/">
+<meta property="og:image" content="https://xbbdyf.github.io/assets/puregirl/preview.png">
+<link rel="stylesheet" href="../assets/studio.css">
+<style>
+:root{--pg-teal:#008f9d;--pg-teal-dark:#006571;--pg-blush:#fff0f5;--pg-rose:#c62f69}
+body{background:radial-gradient(ellipse at 100% -10%,#ff8ccb38,transparent 54%),radial-gradient(ellipse at -5% 4%,#35d8ff2b,transparent 46%),var(--paper);background-repeat:no-repeat}
+.pg-head .shell{gap:24px}
+.pg-head nav{margin-left:auto;gap:24px;font-size:14px;font-weight:650;flex-wrap:wrap}
+.pg-head nav a:hover{color:var(--pg-teal)}
+.pg-main{padding-bottom:42px}
+.pg-hero{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(26px,4vw,64px);align-items:center;padding:clamp(28px,4vw,58px) 0 clamp(36px,4vw,64px)}
+.pg-eyebrow{display:inline-flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--pg-teal-dark);font-size:13px;font-weight:750;letter-spacing:.05em}
+.pg-eyebrow span{padding:3px 9px;border:1px solid #008f9d42;border-radius:999px;background:#ffffff99}
+.pg-r18{color:#a91f54!important;background:#ffe7f1!important;border-color:#c62f6959!important}
+.pg-hero h1{font-size:clamp(36px,4.5vw,68px);line-height:1.06;letter-spacing:-.05em;margin:18px 0 8px;color:#253250}
+.pg-hero h1 small{display:block;margin-top:10px;font:700 clamp(15px,1.35vw,21px)/1.4 Sora,system-ui,sans-serif;letter-spacing:.04em;color:var(--pg-teal)}
+.pg-lead{font-size:clamp(15px,1.18vw,19px);line-height:1.75;color:#46516e;margin:14px 0 22px}
+.pg-lead strong{color:#253250}
+.pg-actions{display:flex;flex-wrap:wrap;gap:11px}
+.pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 19px;border-radius:12px;font-weight:750;font-size:15px;transition:transform .2s,box-shadow .2s}
+.pg-btn:hover{transform:translateY(-2px)}
+.pg-btn.primary{background:linear-gradient(107deg,#ff3c89,#e51b5c);color:#fff;box-shadow:0 8px 24px -9px #e2196577}
+.pg-btn.secondary{background:var(--pg-teal);color:#fff;box-shadow:0 8px 24px -11px #00657188}
+.pg-btn.ghost{border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.pg-shot{position:relative;padding:10px;border-radius:22px;background:#ffffffb8;border:1px solid #ffffff;box-shadow:0 25px 60px -28px #3a235888}
+.pg-shot img{border-radius:14px;width:100%}
+.pg-shot figcaption{display:flex;justify-content:space-between;gap:12px;padding:10px 6px 1px;font-size:12px;color:var(--muted)}
+.pg-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:30px}
+.pg-stat{padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:15px}
+.pg-stat b{display:block;font:800 clamp(22px,2.3vw,34px)/1.1 Sora,system-ui,sans-serif;letter-spacing:-.04em;color:#253250}
+.pg-stat span{display:block;margin-top:7px;color:var(--muted);font-size:13px}
+.pg-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(16px,2vw,28px);align-items:start}
+.pg-card{padding:clamp(21px,2.4vw,34px);border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 8px 32px -24px #1b245077;margin-bottom:18px}
+.pg-card h2{font-size:clamp(21px,1.9vw,29px);letter-spacing:-.035em;margin-bottom:15px;display:flex;align-items:center;gap:10px}
+.pg-card h2:before{content:"";width:5px;height:1.06em;border-radius:4px;background:linear-gradient(180deg,#00a5b2,#f23d84)}
+.pg-card h3{font-size:16px;margin:20px 0 7px}
+.pg-card p,.pg-card li{color:#454d69;line-height:1.78;font-size:14.5px}
+.pg-card ul,.pg-card ol{padding-left:20px;margin:8px 0}
+.pg-card li+li{margin-top:6px}
+.pg-card code{font:600 12.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--fog);padding:2px 6px;border-radius:6px;color:#23365f}
+.pg-card a:not(.pg-btn){color:var(--pg-teal-dark);font-weight:650;border-bottom:1px solid #008f9d3d}
+.pg-note{padding:13px 15px;border-radius:11px;background:#fff4f8;border:1px solid #f23d8438;color:#8e2450;font-size:13.5px;line-height:1.7}
+.pg-steps{counter-reset:step;list-style:none!important;padding:0!important;margin:12px 0 0!important}
+.pg-steps li{position:relative;padding-left:36px;margin:0 0 14px!important}
+.pg-steps li:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:8px;background:var(--pg-teal);color:#fff;font:750 12px/24px Sora,sans-serif;text-align:center}
+.pg-files{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+.pg-files th,.pg-files td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.pg-files th{color:var(--muted);font-size:12px;letter-spacing:.04em;font-weight:700}
+.pg-files td:last-child{white-space:nowrap;color:var(--muted)}
+.pg-hash{display:block;margin-top:4px;font:600 11.5px/1.5 ui-monospace,Consolas,monospace;color:var(--muted);word-break:break-all}
+.pg-keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:10px}
+.pg-key{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:8px;background:var(--fog);font-size:13px;color:#344468}
+.pg-key b{color:#1d2c4e;white-space:nowrap}
+.pg-foot{padding:28px 0 42px;color:var(--muted);font-size:12.5px;line-height:1.8}
+.pg-foot .shell{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:20px}
+.pg-foot a{color:var(--pg-teal-dark);border-bottom:1px solid #008f9d3d}
+@media(max-width:900px){.pg-hero,.pg-grid{grid-template-columns:1fr}.pg-shot{max-width:680px}.pg-stats{grid-template-columns:repeat(2,1fr)}.pg-head nav{gap:14px;font-size:13px}}
+@media(max-width:500px){.pg-head .shell{height:auto;min-height:72px;padding-block:12px;flex-wrap:wrap}.pg-head nav{margin-left:0;width:100%;gap:14px}.pg-stats{gap:9px}.pg-stat{padding:14px}.pg-keys{grid-template-columns:1fr}.pg-btn{width:100%}.pg-hero h1{letter-spacing:-.035em}}
+@media(prefers-reduced-motion:reduce){.pg-btn{transition:none}}
+</style>
+</head>
+<body class="studio">
+<a class="skip" href="#main">跳到正文</a>
+<header class="xb-head pg-head">
+  <div class="shell">
+    <a class="xb-brand" href="../index.html"><i aria-hidden="true"></i>XBBDYF</a>
+    <nav aria-label="页面导航">
+      <a href="../index.html">返回主页</a>
+      <a href="#download">下载</a>
+      <a href="#install">安装</a>
+      <a href="#changes">更新日志</a>
+      <a href="https://github.com/XBBDYF/XBBDYF.github.io/releases/tag/puregirl-v0.3.2" target="_blank" rel="noopener">GitHub Release ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="pg-main">
+  <div class="shell">
+    <section class="pg-hero" aria-labelledby="pg-title">
+      <div>
+        <div class="pg-eyebrow"><span>PSP 原生移植</span><span>记忆棒版</span><span>v0.3.2</span><span class="pg-r18">R18 · 全篇收录</span></div>
+        <h1 id="pg-title">清纯少女<small>Pure Girl · ピュアガール · PSP</small></h1>
+        <p class="pg-lead">480×272 原生 PSP 界面，<strong>全篇 57 章、13,076 页</strong>。原版 43 个成人回想与 6 段特别路线全部收录，5,304 条原声音频，支持简体中文与日文原文切换。</p>
+        <div class="pg-actions">
+          <a class="pg-btn primary" href="https://github.com/XBBDYF/XBBDYF.github.io/releases/download/puregirl-v0.3.2/PureGirl-PSP-v0.3.2.zip">下载完整安装包 · 930 MiB ↓</a>
+          <a class="pg-btn secondary" href="https://github.com/XBBDYF/XBBDYF.github.io/releases/download/puregirl-v0.3.2/PureGirl-PSP-v0.3.2-EBOOT.PBP">仅更新 EBOOT · 20 MiB ↓</a>
+          <a class="pg-btn ghost" href="https://github.com/XBBDYF/XBBDYF.github.io/releases/download/puregirl-v0.3.2/PureGirl-PSP-v0.3.2-INSTALL.txt">安装说明</a>
+        </div>
+        <p class="pg-note" style="margin-top:18px"><strong>R18 提示：</strong>本移植完整包含原作成人与特别内容，仅面向适龄玩家。请根据所在地规定与自身情况使用，并支持原版。</p>
+      </div>
+      <figure class="pg-shot">
+        <img src="../assets/puregirl/preview.png" width="962" height="546" alt="清纯少女 PSP 版预览：移植署名、标题菜单、标准字号与大字阅读画面" fetchpriority="high">
+        <figcaption><span>程序内 480×272 帧缓冲 · 标准 / 大字两档阅读</span><span>移植：洗不白的衣服</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="pg-stats" aria-label="项目概况">
+      <div class="pg-stat"><b>57 章</b><span>8 章日常 + 49 章成人篇</span></div>
+      <div class="pg-stat"><b>13,076 页</b><span>12,602 页成人回想与特别路线</span></div>
+      <div class="pg-stat"><b>5,304</b><span>原版 OGG 音乐、语音与音效</span></div>
+      <div class="pg-stat"><b>480×272</b><span>PSP 原生显示 · 中文 / 日本語</span></div>
+    </section>
+
+    <div class="pg-grid">
+      <div>
+        <section class="pg-card" id="changes">
+          <h2>v0.3.2 修了什么</h2>
+          <ul>
+            <li><strong>修复真机快存与手动存档失败。</strong>改用 PSP 原生存档读写；写完后关闭文件、重新打开逐字节回读，确认通过才切换当前存档。同一段测试的文件占用峰值由 12 个降到 7 个。</li>
+            <li><strong>标题菜单不再卡手。</strong>上下切换时复用已解压的按钮与标签，按键音可重叠播放，长按方向键也保持完整尾音。</li>
+            <li><strong>快速翻页与配音。</strong>预取下一句语音开头，优先显示字幕并及时补上背景；自动阅读会等待配音结束。</li>
+            <li><strong>成人回想结束返回到正确位置。</strong>从标题页章节列表或回想列表进入任何成人章节，读完后都能回到对应的回想行。</li>
+            <li><strong>存档兼容。</strong>支持旧版 39 项设置布局与既有手动槽、快速槽、自动槽；字号设置单独保存在 <code>pg_font.cfg</code>，不会因字号写入状态而丢掉进度。</li>
+          </ul>
+        </section>
+
+        <section class="pg-card" id="install">
+          <h2>安装与更新</h2>
+          <h3>首次安装 / 换卡</h3>
+          <ol class="pg-steps">
+            <li>下载 <strong>PureGirl-PSP-v0.3.2.zip</strong> 并解压，得到 <code>PUREGIRL</code> 文件夹。</li>
+            <li>把整个文件夹放到记忆棒 <code>PSP/GAME/</code> 下，确认 <code>PSP/GAME/PUREGIRL/</code> 内直接有 <code>EBOOT.PBP</code>、<code>book.dat</code>、<code>audio.pak</code> 三份文件。</li>
+            <li>安全弹出记忆棒并断开 USB，从 PSP「游戏 → Memory Stick」启动。系统设置应显示 <code>v0.3.2 · 音频包</code>。</li>
+          </ol>
+          <h3>已经安装 v0.3.1 音频包版</h3>
+          <p>退出游戏并备份旧的 <code>EBOOT.PBP</code>、<code>pg_a.sav</code>、<code>pg_b.sav</code>、<code>pg_font.cfg</code>。只下载并替换 <strong>PureGirl-PSP-v0.3.2-EBOOT.PBP</strong>，原 <code>book.dat</code> 与 <code>audio.pak</code> 保持不变即可，不必重新下载完整包。</p>
+          <h3>存档操作</h3>
+          <div class="pg-keys">
+            <div class="pg-key"><span>快速保存</span><b>按住 L 再按 R / L+R</b></div>
+            <div class="pg-key"><span>快速读取</span><b>按住 L 再按 △</b></div>
+            <div class="pg-key"><span>手动存档</span><b>START → 保存进度 → 空格 ○</b></div>
+            <div class="pg-key"><span>读取存档</span><b>标题「读取进度」/ START → 读取进度</b></div>
+            <div class="pg-key"><span>切换语言</span><b>阅读中单按 SELECT</b></div>
+            <div class="pg-key"><span>标准 / 大字</span><b>按住 SELECT 再按 ↑</b></div>
+            <div class="pg-key"><span>重听语音</span><b>R</b></div>
+            <div class="pg-key"><span>阅读记录</span><b>□ 或 ↑ / ↓</b></div>
+          </div>
+          <p style="margin-top:13px">手动存档共 15 页 150 格，第 16 页是快速存档，第 17 页是自动存档。首次安装或更新后建议分别试一次快存和手动存档，正常退出并重启，再在读取页确认两个槽位。</p>
+        </section>
+
+        <section class="pg-card" id="content">
+          <h2>内容与入口</h2>
+          <ul>
+            <li><strong>标题「开始游戏」</strong>：进入日常篇序章选段，8 章 474 页。</li>
+            <li><strong>附加内容 → 特别路线一 / 二</strong>：后宫篇 <code>HL01</code> 与柠檬篇 <code>LE01</code>，其余特别篇续章也在成人回想中。</li>
+            <li><strong>附加内容 → 成人回想</strong>：共 49 个成人章节，每页 8 项，↑↓ 选择、L/R 翻页、○ 开始、× 返回。</li>
+            <li><strong>附加内容 → 画面鉴赏</strong>：阅读中出现的场景与 CG（含成人画面）会解锁；□ 可切换分类。</li>
+            <li><strong>标题页 □ 章节选择</strong>：57 章全部可直接跳转；<strong>△</strong> 继续上次阅读。</li>
+            <li><strong>附加内容 → 音乐鉴赏 / 系统语音</strong>：原版 24 首 BGM 与 26 条系统语音试听。</li>
+          </ul>
+          <p class="pg-note">新增中文文本为批量机器翻译，并保留逐页日文原文；可按 SELECT 对照。少数成人场景以稳定背景与立绘层合成呈现，没有逐帧复刻原版多平面转场与擦除动画。</p>
+        </section>
+      </div>
+
+      <aside>
+        <section class="pg-card" id="download">
+          <h2>下载文件</h2>
+          <table class="pg-files">
+            <thead><tr><th>文件</th><th>大小</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://github.com/XBBDYF/XBBDYF.github.io/releases/download/puregirl-v0.3.2/PureGirl-PSP-v0.3.2.zip"><strong>PureGirl-PSP-v0.3.2.zip</strong></a><br>完整安装包：EBOOT、book.dat、audio.pak</td><td>929.7 MiB</td></tr>
+              <tr><td><a href="https://github.com/XBBDYF/XBBDYF.github.io/releases/download/puregirl-v0.3.2/PureGirl-PSP-v0.3.2-EBOOT.PBP"><strong>PureGirl-PSP-v0.3.2-EBOOT.PBP</strong></a><br>v0.3.1 音频包版仅更新程序</td><td>20.0 MiB</td></tr>
+              <tr><td><a href="https://github.com/XBBDYF/XBBDYF.github.io/releases/download/puregirl-v0.3.2/PureGirl-PSP-v0.3.2-INSTALL.txt">PureGirl-PSP-v0.3.2-INSTALL.txt</a><br>完整安装与真机复测说明</td><td>3.9 KiB</td></tr>
+              <tr><td><a href="https://github.com/XBBDYF/XBBDYF.github.io/releases/download/puregirl-v0.3.2/PureGirl-PSP-v0.3.2-SHA256SUMS.txt">PureGirl-PSP-v0.3.2-SHA256SUMS.txt</a><br>压缩包、程序与资源的校验值</td><td>338 B</td></tr>
+            </tbody>
+          </table>
+          <h3>SHA-256</h3>
+          <span class="pg-hash">PureGirl-PSP-v0.3.2.zip<br>fab2484f9ff379ec169b587b460f6b9d8dbb4b51dbd3a182c98d8e7d619e485b</span>
+          <span class="pg-hash" style="margin-top:10px">PureGirl-PSP-v0.3.2-EBOOT.PBP<br>ec911a7480f79c81b7bf01cf34a558ab20487b4e05337bc41f1cfe32adf49277</span>
+          <p style="margin-top:15px"><a class="pg-btn ghost" href="https://github.com/XBBDYF/XBBDYF.github.io/releases/tag/puregirl-v0.3.2">打开 GitHub Release 全部文件 ↗</a></p>
+        </section>
+
+        <section class="pg-card">
+          <h2>文件与资源</h2>
+          <ul>
+            <li><strong>运行方式</strong>：PSP 记忆棒应用 <code>PSP/GAME/PUREGIRL/EBOOT.PBP</code>，通过 PSP 原生硬件解码音频包与渲染界面。</li>
+            <li><strong>资源组成</strong>：<code>book.dat</code> 286.2 MiB（50,867 张贴图），<code>audio.pak</code> 647.9 MiB（5,304 条原音频，含 5,038 条对白声音开头）。</li>
+            <li><strong>内存策略</strong>：4 MiB 贴图解压缓存、双缓冲；正常合包测试运行期峰值占用 7 个文件。</li>
+            <li><strong>版本</strong>：v0.3.2 记忆棒版；ISO 版本暂未提供。</li>
+            <li><strong>分级</strong>：R18；原作 © Frontwing。本页为同人移植与非商业分享，请支持正版。</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <footer class="pg-foot">
+    <div class="shell">
+      <span>清纯少女 / Pure Girl · PSP v0.3.2 · 移植：洗不白的衣服</span>
+      <span><a href="../index.html">返回 XBBDYF 主页</a> · <a href="https://github.com/XBBDYF/XBBDYF.github.io">GitHub</a></span>
+    </div>
+  </footer>
+</main>
+</body>
+</html>
