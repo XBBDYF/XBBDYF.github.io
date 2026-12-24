@@ -34,20 +34,20 @@ const hardware={
  th:'บนเครื่อง PSP-1000 ของผม ประมาณ 90% ของฉากทำได้ 60 FPS และบางครั้งลดลงเหลือ 40 FPS'
 };
 const stages={
- 'zh-Hans':'移植启动|战斗与关卡搭建|主线贯通|PSP 版和 PS Vita 原生版的测试已全部完成。|预计完成|英日文宣传片制作中|旧版实测|我正在制作《艾希》的英文版和日文版宣传片。',
- 'zh-Hant':'移植啟動|戰鬥與關卡建置|主線貫通|PSP 版和 PS Vita 原生版的測試已全部完成。|預計完成|英日文宣傳片製作中|舊版實測|我正在製作《艾希》的英文版和日文版宣傳片。',
- en:'Port started|Combat and levels|Main campaign playable|All tests are complete on PSP and native PS Vita.|Estimated completion|English and Japanese trailers in production|Earlier build results|I’m working on the English and Japanese trailers for ICEY.',
- ja:'移植開始|戦闘とステージの実装|メインルート開通|PSP 版と PS Vita ネイティブ版の全テストが完了しました。|完成予定|英語版・日本語版PV制作中|旧版の実測値|現在『ICEY』の英語版と日本語版のプロモーション映像を制作しています。',
- ko:'이식 시작|전투 및 스테이지 구현|메인 스토리 진행 가능|PSP 버전과 PS Vita 네이티브 버전의 테스트를 모두 마쳤습니다.|완성 예정|영어·일본어 트레일러 제작 중|이전 버전 측정값|ICEY의 영어판과 일본어판 트레일러를 제작하고 있습니다.',
- fr:'Début du portage|Combats et niveaux|Campagne jouable|Tous les tests sur PSP et sur la version native PS Vita sont terminés.|Fin prévue|Bandes-annonces en anglais et en japonais|Mesures de la version précédente|Je prépare les bandes-annonces d’ICEY en anglais et en japonais.',
- de:'Start der Portierung|Kämpfe und Levels|Kampagne spielbar|Alle Tests für PSP und die native PS Vita-Version sind abgeschlossen.|Voraussichtlicher Abschluss|Englischer und japanischer Trailer in Arbeit|Frühere Messwerte|Ich arbeite am englischen und am japanischen Trailer zu ICEY.',
- es:'Inicio del proyecto|Combate y niveles|Campaña jugable|Ya terminé todas las pruebas de la versión de PSP y la nativa de PS Vita.|Finalización prevista|Tráilers en inglés y japonés en producción|Mediciones anteriores|Estoy preparando los tráilers de ICEY en inglés y japonés.',
- pt:'Início do projeto|Combate e fases|Campanha jogável|Concluí todos os testes da versão de PSP e da versão nativa de PS Vita.|Conclusão prevista|Trailers em inglês e japonês em produção|Medições anteriores|Estou preparando os trailers de ICEY em inglês e japonês.',
- it:'Inizio del porting|Combattimenti e livelli|Campagna giocabile|Ho completato tutti i test della versione PSP e di quella nativa per PS Vita.|Fine prevista|Trailer in inglese e giapponese in lavorazione|Misure precedenti|Sto preparando i trailer di ICEY in inglese e giapponese.',
- pl:'Początek prac|Walka i poziomy|Grywalna kampania|Wszystkie testy wersji na PSP i natywnej wersji na PS Vita zakończone.|Planowane zakończenie|Zwiastuny po angielsku i japońsku w produkcji|Wcześniejsze pomiary|Przygotowuję angielski i japoński zwiastun ICEY.',
- ru:'Начало работ|Бои и уровни|Кампания проходима|Все тесты версии для PSP и нативной версии для PS Vita завершены.|Плановое завершение|В работе трейлеры на английском и японском|Прежние замеры|Готовлю трейлеры ICEY на английском и японском языках.',
- tr:'Proje başlangıcı|Dövüş ve bölümler|Ana hikâye oynanabilir|PSP ve yerel PS Vita sürümlerinin tüm testleri tamamlandı.|Tahmini bitiş|İngilizce ve Japonca fragmanlar hazırlanıyor|Önceki ölçümler|ICEY için İngilizce ve Japonca fragmanlar hazırlıyorum.',
- th:'เริ่มพอร์ต|ระบบต่อสู้และด่าน|เล่นเนื้อเรื่องหลักได้|ทดสอบเวอร์ชัน PSP และเวอร์ชันเนทีฟของ PS Vita ครบทั้งหมดแล้ว|คาดว่าจะเสร็จ|กำลังทำตัวอย่างภาษาอังกฤษและญี่ปุ่น|ผลทดสอบรุ่นก่อน|ผมกำลังทำวิดีโอตัวอย่าง ICEY เวอร์ชันภาษาอังกฤษและภาษาญี่ปุ่น'
+ 'zh-Hans':'移植启动|战斗与关卡搭建|主线贯通|PSP 版和 PS Vita 原生版的测试已全部完成。|预计完成|英日文宣传片制作中|旧版实测|《艾希》中文版宣传片已完成，英文版和日文版正在制作中。',
+ 'zh-Hant':'移植啟動|戰鬥與關卡建置|主線貫通|PSP 版和 PS Vita 原生版的測試已全部完成。|預計完成|英日文宣傳片製作中|舊版實測|《艾希》中文版宣傳片已完成，英文版和日文版正在製作中。',
+ en:'Port started|Combat and levels|Main campaign playable|All tests are complete on PSP and native PS Vita.|Estimated completion|English and Japanese trailers in production|Earlier build results|The Chinese trailer for ICEY is finished. I’m working on the English and Japanese versions.',
+ ja:'移植開始|戦闘とステージの実装|メインルート開通|PSP 版と PS Vita ネイティブ版の全テストが完了しました。|完成予定|英語版・日本語版PV制作中|旧版の実測値|『ICEY』の中国語版PVが完成しました。英語版と日本語版は制作中です。',
+ ko:'이식 시작|전투 및 스테이지 구현|메인 스토리 진행 가능|PSP 버전과 PS Vita 네이티브 버전의 테스트를 모두 마쳤습니다.|완성 예정|영어·일본어 트레일러 제작 중|이전 버전 측정값|ICEY 중국어 트레일러를 완성했고 영어판과 일본어판을 제작 중입니다.',
+ fr:'Début du portage|Combats et niveaux|Campagne jouable|Tous les tests sur PSP et sur la version native PS Vita sont terminés.|Fin prévue|Bandes-annonces en anglais et en japonais|Mesures de la version précédente|La bande-annonce chinoise d’ICEY est prête. Je prépare les versions anglaise et japonaise.',
+ de:'Start der Portierung|Kämpfe und Levels|Kampagne spielbar|Alle Tests für PSP und die native PS Vita-Version sind abgeschlossen.|Voraussichtlicher Abschluss|Englischer und japanischer Trailer in Arbeit|Frühere Messwerte|Der chinesische Trailer zu ICEY ist fertig. Ich arbeite an der englischen und der japanischen Fassung.',
+ es:'Inicio del proyecto|Combate y niveles|Campaña jugable|Ya terminé todas las pruebas de la versión de PSP y la nativa de PS Vita.|Finalización prevista|Tráilers en inglés y japonés en producción|Mediciones anteriores|El tráiler de ICEY en chino está listo. Estoy preparando las versiones en inglés y japonés.',
+ pt:'Início do projeto|Combate e fases|Campanha jogável|Concluí todos os testes da versão de PSP e da versão nativa de PS Vita.|Conclusão prevista|Trailers em inglês e japonês em produção|Medições anteriores|O trailer de ICEY em chinês está pronto. Estou preparando as versões em inglês e japonês.',
+ it:'Inizio del porting|Combattimenti e livelli|Campagna giocabile|Ho completato tutti i test della versione PSP e di quella nativa per PS Vita.|Fine prevista|Trailer in inglese e giapponese in lavorazione|Misure precedenti|Il trailer di ICEY in cinese è pronto. Sto preparando le versioni in inglese e giapponese.',
+ pl:'Początek prac|Walka i poziomy|Grywalna kampania|Wszystkie testy wersji na PSP i natywnej wersji na PS Vita zakończone.|Planowane zakończenie|Zwiastuny po angielsku i japońsku w produkcji|Wcześniejsze pomiary|Chiński zwiastun ICEY jest gotowy. Pracuję nad wersją angielską i japońską.',
+ ru:'Начало работ|Бои и уровни|Кампания проходима|Все тесты версии для PSP и нативной версии для PS Vita завершены.|Плановое завершение|В работе трейлеры на английском и японском|Прежние замеры|Китайский трейлер ICEY готов. Работаю над английской и японской версиями.',
+ tr:'Proje başlangıcı|Dövüş ve bölümler|Ana hikâye oynanabilir|PSP ve yerel PS Vita sürümlerinin tüm testleri tamamlandı.|Tahmini bitiş|İngilizce ve Japonca fragmanlar hazırlanıyor|Önceki ölçümler|ICEY’nin Çince fragmanı hazır. İngilizce ve Japonca sürümleri üzerinde çalışıyorum.',
+ th:'เริ่มพอร์ต|ระบบต่อสู้และด่าน|เล่นเนื้อเรื่องหลักได้|ทดสอบเวอร์ชัน PSP และเวอร์ชันเนทีฟของ PS Vita ครบทั้งหมดแล้ว|คาดว่าจะเสร็จ|กำลังทำตัวอย่างภาษาอังกฤษและญี่ปุ่น|ผลทดสอบรุ่นก่อน|ตัวอย่าง ICEY ภาษาจีนเสร็จแล้ว กำลังทำเวอร์ชันภาษาอังกฤษและภาษาญี่ปุ่น'
 };
 module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const [intro,title,progress,open,close,state,detail]=(labels[lang]||labels[lang.split('-')[0]]||labels.en).split('|');
