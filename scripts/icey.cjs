@@ -59,9 +59,14 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const date=lang.startsWith('zh')||lang==='ja'?'12月25日':new Intl.DateTimeFormat(lang,{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date('2026-12-25'));
  const eta=steps[4]+' · '+date+' ('+steps[8]+')';
  steps[4]=eta;
- const percent=96;
- const current=steps[3]+(lang.startsWith('zh')||lang==='ja'?'':' ')+steps[7];
- const build='v0.8.3 · '+steps[5];
+ const percent=99;
+ const waiting={
+  'zh-Hans':'等待上传中','zh-Hant':'等待上傳中',en:'Waiting for upload',ja:'アップロード待ち',ko:'업로드 대기 중',
+  fr:'En attente de mise en ligne',de:'Upload ausstehend',es:'Pendiente de subida',pt:'Aguardando envio',
+  it:'In attesa del caricamento',pl:'Oczekuje na przesłanie',ru:'Ожидание загрузки',tr:'Yükleme bekleniyor',th:'รออัปโหลด'
+ };
+ const current=steps[3];
+ const build='v0.8.3 · '+(waiting[lang]||waiting[lang.split('-')[0]]||waiting.en);
  const nodes=[[0,steps[0]],[40,steps[1]],[60,steps[2]],[90,steps[3]],[percent,current],[100,eta]].map(([n,text])=>`<button type="button" class="ice-node" data-step="${n}" style="left:${n}%" aria-pressed="${n===percent}" ${n===percent?'aria-current="step"':''} data-detail="${text}" aria-label="${n}% · ${text}">${n}%</button>`).join('');
  const meter=`<div class="ice-meter"><span>${progress}</span><b>${percent}%</b></div><div class="ice-track" style="--progress:${percent}%"><span><i></i></span></div>`;
  const card=`<a class="ice-card" href="#icey" data-ice-open><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${intro}</small>${heading}${meter}<div class="ice-eta">${eta}</div><span class="ice-more"><b>${build}</b> ${open} ↗</span></div></a>`;
