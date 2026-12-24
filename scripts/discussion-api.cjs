@@ -53,10 +53,27 @@ module.exports=function createDiscussion(dir,port){
       const origin=port?base:'https://xbbdyf.github.io';
       if(port && req.headers.host!=='127.0.0.1:'+port)return send(403);
       res.setHeader('Access-Control-Allow-Origin',origin);
-      res.setHeader('Access-Control-Allow-Headers','Authorization,Content-Type');
+      res.setHeader('Access-Control-Allow-Headers','Authorization,Content-Type,X-ICEY-Language,Range');
       res.setHeader('Access-Control-Allow-Methods','GET,POST,OPTIONS');
       if(req.method==='OPTIONS')return send(204);
       const url=new URL(req.url,base);
+      const icey=process.env.ICEY_RELEASE_DIR;
+      const iceFile=url.pathname.match(/^\/api\/download\/icey\/([0-7])$/);
+      if(url.pathname.startsWith('/release/icey/')||iceFile||['/api/comments/icey','/api/download/icey'].includes(url.pathname)){
+        if(!icey&&(!port||iceFile))return send(404);
+        if(icey){
+          const release=require('./icey-release.cjs');
+          if(url.pathname==='/release/icey/status')return send(200,release.status(icey));
+          if(!release.status(icey).open)return send(404);
+          if(url.pathname.startsWith('/release/icey/'))return release.serve(icey,url.pathname.slice('/release/icey/'.length),req,res,send);
+        }
+      }
+      if(url.pathname.startsWith('/icey/')&&process.env.ICEY_PRIVATE_DIR){
+        const preview=require(path.join(process.env.ICEY_PRIVATE_DIR,'private.cjs'));
+        return await preview(req,res,token=>!!db.prepare(
+          "SELECT 1 FROM sessions s JOIN roles r ON r.name=s.name WHERE s.id=? AND s.expires>? AND r.role='admin'"
+        ).get(digest('Bearer '+token),Date.now()));
+      }
       const media=url.pathname.match(/^\/api\/media\/([a-f0-9-]{36}\.(png|jpg|webp|mp4|webm))$/);
       if(media && req.method==='GET'){
         const item=db.prepare('SELECT m.id,h.hidden FROM messages m LEFT JOIN moderation h ON h.id=m.id WHERE m.media=?').get(media[1]);
@@ -76,8 +93,8 @@ module.exports=function createDiscussion(dir,port){
         fs.createReadStream(file,{start,end}).on('error',()=>res.destroy()).pipe(res);
         return;
       }
-      const topic=url.pathname.match(/^\/api\/comments\/(board|melody|shottrick|post-[\w-]{1,50})$/)?.[1];
-      const download=url.pathname==='/api/download/shottrick';
+      const topic=url.pathname.match(/^\/api\/comments\/(board|melody|shottrick|icey|post-[\w-]{1,50})$/)?.[1];
+      const download=iceFile?'icey':url.pathname.match(/^\/api\/download\/(shottrick|icey)$/)?.[1];
       const action=url.pathname.match(/^\/api\/(register|login|logout|contact|me|inbox|seen|recovery|reset|admin|report)$/)?.[1];
       if(!topic&&!action&&!download)return send(404);
       const session=digest(req.headers.authorization||'');
@@ -86,8 +103,13 @@ module.exports=function createDiscussion(dir,port){
         if(req.method!=='GET')return send(405);
         if(!user)return send(401);
         const eligible=db.prepare(`SELECT 1 FROM messages m LEFT JOIN moderation h ON h.id=m.id
-          WHERE m.topic='shottrick' AND m.name=? AND coalesce(h.hidden,0)=0 LIMIT 1`).get(user.name);
+          WHERE m.topic=? AND m.name=? AND coalesce(h.hidden,0)=0 LIMIT 1`).get(download,user.name);
         if(!eligible)return send(403);
+        if(iceFile){
+          if(!/^(en|ja|ko|es|fr|de|pl|pt|ru|it|th|tr)(-[a-z0-9]+)?$/i.test(req.headers['x-icey-language']||''))return send(403);
+          return require('./icey-release.cjs').serve(icey,null,req,res,send,+iceFile[1]);
+        }
+        if(download==='icey')return send(200,{eligible:true});
         return send(200,{release:require('./community.cjs').release,group:require('./community.cjs').group});
       }
       if(req.method==='GET'){

@@ -1,4 +1,12 @@
 html:has(#icey[open]){overflow:hidden}
+#new-ice{position:fixed;z-index:35;right:16px;bottom:calc(22px + env(safe-area-inset-bottom));padding:6px 14px 6px 6px;border-radius:44px;box-shadow:0 4px 25px #020e2455;border:1px solid #7aeaf2;display:flex;align-items:center;gap:10px;font:600 14px/1.3 system-ui;color:white;background:#071720;text-decoration:none}
+#new-ice img{width:48px;height:48px;border-radius:50%}
+#new-ice small{display:block;color:#ffde72;font:700 11px monospace}
+#new-ice:hover{box-shadow:0 0 16px #41cde2}
+#icey .release-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+#icey .release-links a{padding:12px 16px;font-weight:bold;color:#061a23;background:#79faff;border-radius:6px;text-decoration:none}
+#icey .release-links a+a{background:transparent;color:#89faff;border:1px solid #54868a}
+@media(max-width:550px){#new-ice{right:9px;padding:4px 8px 4px 4px;font-size:12px;gap:5px}#new-ice img{width:35px;height:35px}#new-ice small{font-size:10px}}
 #icey:not([open]){display:none}
 #icey,.ice-card{--cyan:#72f7fa;box-sizing:border-box;background:#08151e;color:#f1fbff;font:500 15px/1.45 Sora,system-ui,sans-serif;text-align:left;letter-spacing:normal;text-decoration:none;isolation:isolate}
 #icey *, .ice-card *{box-sizing:border-box}

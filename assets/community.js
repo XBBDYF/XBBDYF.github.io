@@ -108,6 +108,7 @@
   const reward=document.querySelector('[data-reward]');
   let attempt=0;
   async function checkDownload(jump=false){
+    if(topic==='icey')document.dispatchEvent(new CustomEvent('icey-access',{detail:{jump}}));
     if(!gate||!reward||topic!=='shottrick')return;
     const seq=++attempt,link=reward.querySelector('[data-release]');
     const group=reward.querySelector('.ticket strong');

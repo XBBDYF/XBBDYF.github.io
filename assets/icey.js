@@ -25,10 +25,11 @@
     cancelAnimationFrame(frame);
     tick(start);
   }
+  let published=false;
   const open=()=>{
     if(!box.open&&!document.querySelector('dialog[open]')){
       box.showModal();
-      if(motion.matches)charge();
+      if(!published&&motion.matches)charge();
     }
     // Consume the fragment so entering the same link again triggers hashchange.
     if(box.open&&location.hash==='#icey')history.replaceState(history.state,'',location.pathname+location.search);
@@ -80,7 +81,7 @@
       select(next);
     });
   });
-  box.addEventListener('close',()=>select(box.querySelector('[aria-current]')));
+  box.addEventListener('close',()=>{if(!published)select(box.querySelector('[aria-current]'))});
   window.addEventListener('hashchange',()=>{
     if(location.hash==='#icey')open();
     else if(box.open)box.close();
@@ -90,5 +91,54 @@
   });
   const internal=document.referrer&&new URL(document.referrer).origin===location.origin;
   const navigation=performance.getEntriesByType('navigation')[0]?.type;
-  if(location.hash==='#icey'||(!location.hash&&(navigation==='reload'||(!internal&&navigation!=='back_forward'))))open();
+  const initial=location.hash==='#icey'||(!location.hash&&(navigation==='reload'||(!internal&&navigation!=='back_forward')));
+  if(location.hostname!=='xbbdyf.github.io'){if(initial)open();return}
+  let started=false;
+  function start(){if(!started&&initial)open();started=true}
+  setTimeout(start,1200);
+  const server='https://101.34.205.78/release/icey/';
+  const lang=document.documentElement.lang||'zh-Hans';
+  const href='/icey/?lang='+encodeURIComponent(lang);
+  let timer;
+  async function syncRelease(){
+    if(published)return;
+    clearTimeout(timer);
+    try{
+      const response=await fetch(server+'status',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+      if(!response.ok)throw Error();
+      const state=await response.json();
+      if(!state.open){
+        timer=setTimeout(syncRelease,state.launch>state.now?Math.min(3600000,state.launch-state.now+50):60000);
+        return;
+      }
+      if(published)return;
+      published=true;
+      cancelAnimationFrame(frame);
+      const zh=lang.startsWith('zh'),ja=lang==='ja';
+      const label=zh?'艾希已发布':ja?'ICEY 配信開始':'ICEY is out';
+      const link=document.createElement('a');
+      link.href=href;link.id='new-ice';
+      link.innerHTML='<img alt="" src="'+server+'preview/vita-icon.png"><span><small>NEW GAME</small>'+label+' ↗</span>';
+      document.body.append(link);
+      const title=zh?'圣诞快乐，艾希来了。':ja?'メリークリスマス、ICEY 登場！':'Merry Christmas. ICEY is here.';
+      const intro=zh?'从森林的第一道门，到旁白不想让你走的那条路，现在都可以带在身上了。挑一台掌机，出发吧。':ja?'PSP と PS Vita で、ナレーターの指示に従うかどうかはあなた次第。':'Follow the narrator or find your own way on PSP and PS Vita.';
+      const card=document.querySelector('.ice-card');
+      if(card){
+        card.href=href;
+        card.querySelector('small').textContent=label;
+        card.querySelector('.ice-meter').textContent='V1.0.0　/　PSP + PS Vita';
+        card.querySelector('.ice-track').remove();
+        card.querySelector('.ice-eta').remove();
+        card.querySelector('.ice-more').textContent=label+' ↗';
+        card.replaceWith(card.cloneNode(true));
+      }
+      const info=box.querySelector('.ice-info');
+      box.querySelector('.ice-cover small').textContent='12.25　/　V1.0.0';
+      info.innerHTML='<h2>'+title+'</h2><p>'+intro+'</p><div class="release-links"><a href="'+href+'">'+(zh?'进入《艾希》官网':ja?'ゲーム紹介':'Explore ICEY')+' →</a><a href="'+href+'#download">'+(zh?'选择安装包':ja?'ダウンロード':'Download')+'</a></div>';
+      if(started&&!box.open&&!location.hash&&!internal)open();
+    }catch{if(!published)timer=setTimeout(syncRelease,60000)}
+    finally{start()}
+  }
+  syncRelease();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncRelease()});
 })();

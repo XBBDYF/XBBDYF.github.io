@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>艾希 ICEY · XBBDYF</title>
+<style>body{margin:0;background:#060e15;color:white;font:16px system-ui}#waiting{padding:15vh 8%}#waiting a{color:#79f6fa}</style>
+</head><body><div id="waiting"><h1>ICEY</h1><a href="/#icey">返回制作进度　→</a></div>
+<script>
+(async()=>{
+ const api='https://101.34.205.78',base=api+'/release/icey/';
+ const language=new URLSearchParams(location.search).get('lang')||localStorage.getItem('xb-language')||navigator.language;
+ const lang=/^(en|ja|ko|es|fr|de|pl|pt|ru|it|th|tr|zh)(-[a-z0-9]+)?$/i.test(language)?language:'en';
+ const response=await fetch(base+'launch.html',{cache:'no-store'});
+ if(!response.ok){location.replace('/#icey');return}
+ const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+ document.documentElement.lang=lang;
+ document.title=doc.title;
+ doc.querySelectorAll('script').forEach(s=>s.remove());
+ doc.querySelectorAll('[src],[href]').forEach(el=>{
+   const attr=el.hasAttribute('src')?'src':'href',url=el.getAttribute(attr);
+   if(!/^(#|\/|https:)/.test(url))el.setAttribute(attr,base+url);
+ });
+ document.head.append(...doc.head.querySelectorAll('link'));
+ document.body.replaceChildren(...doc.body.childNodes);
+ for(const src of [base+'launch.js','/assets/community-tools.js','/assets/community.js']){
+   await new Promise((resolve,reject)=>{
+     const script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=reject;document.body.append(script);
+   });
+ }
+ if(location.hash==='#download'||location.hash==='#discussion')document.querySelector(location.hash).scrollIntoView();
+})().catch(()=>{if(document.querySelector('#waiting'))document.querySelector('#waiting h1').textContent='ICEY · 暂时无法连接，请刷新重试'});
+</script></body></html>
