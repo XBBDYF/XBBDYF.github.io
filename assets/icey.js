@@ -96,7 +96,7 @@
   let started=false;
   function start(){if(!started&&initial)open();started=true}
   setTimeout(start,1200);
-  const server='https://101.34.205.78/release/icey/';
+  const server='/icey/';
   const lang=document.documentElement.lang||'zh-Hans';
   const href='/icey/?lang='+encodeURIComponent(lang);
   let timer;
@@ -104,13 +104,14 @@
     if(published)return;
     clearTimeout(timer);
     try{
-      const response=await fetch(server+'status',{cache:'no-store',signal:AbortSignal.timeout(8000)});
-      if(!response.ok)throw Error();
-      const state=await response.json();
-      if(!state.open){
-        timer=setTimeout(syncRelease,state.launch>state.now?Math.min(3600000,state.launch-state.now+50):60000);
+      const launch=Date.parse('2026-12-25T12:00:00+08:00');
+      if(Date.now()<launch){
+        timer=setTimeout(syncRelease,Math.min(3600000,launch-Date.now()+50));
         return;
       }
+      const response=await fetch(server+'packs.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+      if(!response.ok)throw Error();
+      if((await response.json()).length!==8)throw Error();
       if(published)return;
       published=true;
       cancelAnimationFrame(frame);

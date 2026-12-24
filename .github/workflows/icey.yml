@@ -1,0 +1,52 @@
+name: ICEY launch
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 3 25 12 *'
+    - cron: '17 4 25 12 *'
+permissions:
+  contents: write
+  pages: write
+concurrency: icey-launch
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify draft and publish at 04:00 UTC
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=$(date -ud '2026-12-25 04:00' +%s)
+          delay=$((target-$(date +%s)))
+          if (( delay < -86400 )); then exit 0; fi
+          api="repos/$REPO/releases"
+          gh api "$api" --jq '.[] | select(.tag_name=="icey-v1.0.0")' > /tmp/release.json
+          id=$(jq -er .id /tmp/release.json)
+          if jq -e .draft /tmp/release.json; then
+            asset=$(jq -er '.assets[] | select(.name=="ICEY-site.zip") | .id' /tmp/release.json)
+            gh api "$api/assets/$asset" -H 'Accept: application/octet-stream' > /tmp/site.zip
+            echo 'ea84d86fad167570abd96fca0987add8846822aca508a2e2dee2078a4caa5be1  /tmp/site.zip' | sha256sum -c -
+            unzip -q /tmp/site.zip -d icey
+            node --check icey/launch.js
+            jq -e --slurpfile packs icey/packs.json '
+              .assets as $a | ($a|length)==10 and
+              all($packs[0][]; . as $p | any($a[];
+                .name==($p.name|split("/")|last) and .size==$p.size and
+                .state=="uploaded" and .digest==("sha256:"+$p.sha)))' /tmp/release.json
+            if (( delay > 3600 )); then echo "Preflight only"; exit 0; fi
+            git config user.name github-actions[bot]
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -f icey
+            if ! git diff --cached --quiet; then git commit -m 'Publish ICEY 1.0.0 site and trailer'; fi
+            delay=$((target-$(date +%s)))
+            if (( delay > 0 )); then sleep "$delay"; fi
+            git pull --rebase origin main
+            git push origin HEAD:main
+            gh api -X PATCH "$api/$id" -F draft=false -f make_latest=false
+          fi
+          gh api -X POST "repos/$REPO/pages/builds"

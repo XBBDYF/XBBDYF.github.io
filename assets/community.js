@@ -108,7 +108,7 @@
   const reward=document.querySelector('[data-reward]');
   let attempt=0;
   async function checkDownload(jump=false){
-    if(topic==='icey')document.dispatchEvent(new CustomEvent('icey-access',{detail:{jump}}));
+    if(topic==='icey'||topic==='post-icey')document.dispatchEvent(new CustomEvent('icey-access',{detail:{jump,member:token?member.dataset.name:''}}));
     if(!gate||!reward||topic!=='shottrick')return;
     const seq=++attempt,link=reward.querySelector('[data-release]');
     const group=reward.querySelector('.ticket strong');
@@ -143,6 +143,7 @@
   const tools=window.communityTools(root,base,headers,refresh);
   function identify(user,next='',code){
     token=next;
+    member.dataset.name=user?.name||'';
     checkDownload();
     try{sessionStorage.setItem('communitySession',token);}catch{}
     auth.hidden=!!user;
