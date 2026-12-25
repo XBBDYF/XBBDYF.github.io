@@ -15,7 +15,16 @@ async function applyLocale(){
  text('#loop','pause');text('#keys h2','combo');text('#keys>p','comboText');
  text('#download h2','which');text('#download>p','downloadText');
  text('#gate p','gate');text('#gate a','comments');text('#faq h2','faq');text('section:last-of-type h2','yourTurn');text('section:last-of-type>p','yourText');
- const summaries=['nameQ','bridgeQ','doorQ','vitaQ'];document.querySelectorAll('#faq summary').forEach((e,i)=>{if(L[summaries[i]])e.textContent=L[summaries[i]]});
+ const summaries=['nameQ','bridgeQ','doorQ','vitaQ'],answers=['nameA','bridgeA','doorA','vitaA'];
+ document.querySelectorAll('#faq summary').forEach((e,i)=>{if(L[summaries[i]])e.textContent=L[summaries[i]]});
+ document.querySelectorAll('#faq details').forEach((e,i)=>{
+  if(!L[answers[i]])return;
+  e.innerHTML='<summary>'+L[summaries[i]]+'</summary>'+L[answers[i]];
+  if(i===2)e.innerHTML+='<br><button class="link" data-video="preview/Gate-compare.mp4">▶ '+(L.demo||'Before and after')+'</button>';
+ });
+ bindVideos();
+ const sectionLabels=['01 / THE OTHER WAY','02 / IN YOUR POCKET','03 / CONTROLS','04 / DOWNLOAD　V1.0.0','05 / FAQ','06 / COMMENTS'];
+ document.querySelectorAll('main section>small').forEach((e,i)=>e.textContent=sectionLabels[i]||e.textContent);
  document.querySelectorAll('#layouts button').forEach((e,i)=>e.textContent=[L.mobile,L.classic,L.swap][i]);
  document.querySelectorAll('#devices button').forEach((e,i)=>e.textContent=[L.psp,L.vita,L.updates,L.updates][i]);
  const title=document.querySelector('title');if(title)title.textContent='ICEY · V1.0.0 | PSP / PS Vita';
@@ -35,9 +44,9 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches){mini.autoplay=false;mi
 function label(){loop.textContent=mini.paused?'播放动图 ▶':'暂停动图 Ⅱ'}
 mini.onplay=mini.onpause=label;label();
 loop.onclick=()=>mini.paused?mini.play():mini.pause();
-document.querySelectorAll('[data-video]').forEach(b=>b.onclick=()=>{
+function bindVideos(){document.querySelectorAll('[data-video]').forEach(b=>b.onclick=()=>{
  q('dialog b').textContent=b.textContent;v.src=root+b.dataset.video;d.showModal();v.play().catch(()=>{});
-});
+});}
 q('dialog button').onclick=()=>d.close();d.onclose=()=>{v.pause();v.removeAttribute('src');v.load()};
 let turns=0;
 q('#back').onclick=()=>{q('#line').textContent=['「等等，右边。你刚才按的是左边。」','「这里真的没有隐藏结局。你怎么还按？」','「……好吧。你赢了。这次换我跟着你走。」'][turns++%3]};
