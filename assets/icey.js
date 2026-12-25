@@ -6,7 +6,7 @@
     if(box.open&&location.hash==='#icey')history.replaceState(history.state,'',location.pathname+location.search);
   }
   box.addEventListener('click',event=>{
-    if(event.target.closest('.dismiss'))box.close();
+    if(event.target.closest('.dismiss,[data-ice-close]'))box.close();
     if(event.target===box){
       const r=box.getBoundingClientRect();
       if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)box.close();

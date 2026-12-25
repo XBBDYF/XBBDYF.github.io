@@ -147,3 +147,26 @@ html:has(#icey[open]){overflow:hidden}
  #icey .ice-track i{width:8px;height:8px;top:6px;right:6px}
  #icey .ice-track i::before{right:4px;top:3px}
 }
+#icey .ice-cover{padding:18px 6%;min-height:194px;box-sizing:border-box}
+#icey .ice-name{font-size:clamp(34px,6vw,56px)}
+#icey .ice-get,#icey .mi-foot button{display:inline-block;background:#79faff;color:#061a23;border-radius:8px;padding:10px 16px;font:bold 14px/1.35 system-ui;text-decoration:none;border:0}
+#icey .ice-get:hover{background:white}
+#icey .miside{background:radial-gradient(ellipse at top right,#48233966,transparent 65%),#08151f;text-align:left;overflow-wrap:anywhere}
+#icey .miside small{color:#ffabc8;font-weight:bold;letter-spacing:.1em}
+#icey .mi-head,#icey .mi-foot,#icey .mi-contact{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#icey .mi-head h2{font:800 36px/1.2 system-ui;color:white;margin:6px 0;border:none;padding:0}
+#icey .mi-head i{font:600 22px system-ui;color:#ffabc8}
+#icey .mi-head b{font:800 32px system-ui;color:#ffe08c}
+#icey .miside p{margin:3px 0 20px;color:#d5e2ea;font:15px/1.7 system-ui}
+#icey .mi-scale{position:relative;margin:0 10px;height:42px;font:600 11px monospace;color:#bcced8}
+#icey .mi-scale span{position:absolute;transform:translateX(-50%);padding-top:8px;white-space:nowrap}
+#icey .mi-scale span:not(:first-child):before{content:"";position:absolute;top:-10px;left:50%;transform:translate(-50%,-50%);width:7px;height:7px;border:2px solid #94acbe;border-radius:50%;background:#0b1823}
+#icey .mi-scale span:first-child,#icey .mi-foot strong{color:#ffdf84}
+#icey .mi-foot button{background:#183643;color:#98f7ff}
+#icey .mi-contact{margin-top:16px;padding-top:14px;border-top:1px solid #304651;color:#cddbe5;font:13px/1.5 system-ui}
+#icey .mi-contact a{color:#94edf6;text-decoration:none}
+#icey .mi-contact a:hover{text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){
+ #icey .miside .ice-track i{animation:mi-pulse 1.8s ease-in-out infinite alternate}
+ @keyframes mi-pulse{to{box-shadow:0 0 4px 2px #ffeda2,0 0 20px 6px #ffcb52}}
+}

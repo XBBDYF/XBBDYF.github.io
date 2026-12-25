@@ -24,12 +24,25 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const label=tw?'艾希已發佈':zh?'艾希已发布':ja?'ICEY 配信開始':'ICEY is out';
  const href='/icey/?lang='+encodeURIComponent(lang);
  const card=`<a class="ice-card" href="${href}"><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${label}</small>${heading}<div class="ice-meter">v1.0.0　/　PSP + PS Vita</div><span class="ice-more">${label} ↗</span></div></a>`;
+ const phases={
+  'zh-Hans':'筹备与验证中','zh-Hant':'籌備與驗證中',en:'Planning & feasibility checks',ja:'準備・検証中',ko:'준비 및 검증 중',de:'Planung und Prüfung',fr:'Préparation et vérification',es:'Preparación y pruebas',pt:'Preparação e análise',it:'Preparazione e verifica',ru:'Подготовка и проверка',pl:'Przygotowania i weryfikacja',tr:'Hazırlık ve inceleme',th:'กำลังเตรียมและตรวจสอบ'
+ };
+ const phase=phases[lang]||phases[lang.split('-')[0]]||phases.en;
+ const locale=zh?null:require('../icey/locales/'+(lang==='es-419'?'es':lang==='pt'?'pt-BR':lang)+'.json');
+ const download=tw?'下載艾希':zh?'下载艾希':locale.download+' · ICEY';
+ const next=tw?'我的下一個移植專案':zh?'我的下一个移植项目':ja?'次の移植プロジェクト':'NEXT PORT';
+ const note=tw?'我正在籌備把《米塔》移植到 PSP 和 PS Vita。第一步，先看看兩台掌機上哪些方案可行。':zh?'我正在筹备把《米塔》移植到 PSP 和 PS Vita。第一步，先看看两台掌机上哪些方案可行。':'PSP / PS Vita';
  const modal=`<a href="${href}" id="new-ice"><img alt="" src="/icey/preview/vita-icon.png"><span><small>NEW GAME</small>${label} ↗</span></a>
- <dialog id="icey" aria-labelledby="ice-title">
+ <dialog id="icey" aria-labelledby="miside-title">
  <button type="button" class="dismiss" aria-label="${close}" autofocus>×</button>
- <div class="ice-cover"><img alt="" src="${art}" width="1440" height="509"><div id="ice-title"><small>12.25　/　v1.0.0</small>${heading}</div></div>
- <div class="ice-info"><h2>${tw?'聖誕快樂，艾希來了。':zh?'圣诞快乐，艾希来了。':ja?'メリークリスマス、ICEY 登場！':'Merry Christmas. ICEY is here.'}</h2>
- <p>${tw?'從森林的第一道門，到旁白不想讓你走的那條路，現在都可以帶在身上了。':zh?'从森林的第一道门，到旁白不想让你走的那条路，现在都可以带在身上了。挑一台掌机，出发吧。':ja?'PSP と PS Vita で、ナレーターの指示に従うかどうかはあなた次第。':'Follow the narrator or find your own way on PSP and PS Vita.'}</p>
- <div class="release-links"><a href="${href}#download">${tw?'下載遊戲':zh?'下载游戏':ja?'ダウンロード':'Download'} ↓</a><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1YZS8zUEzg/">▶ ${tw?'B 站宣傳片':zh?'B 站宣传片':ja?'予告編':'Trailer'}</a><a href="${href}">${tw?'遊戲官網':zh?'游戏官网':ja?'ゲーム紹介':'Explore ICEY'} →</a></div></div></dialog>`;
+ <div class="ice-cover"><img alt="" src="${art}" width="1440" height="509"><div id="ice-title"><small>v1.0.0 · PSP / PS Vita</small><span class="ice-name">${title}${title==='ICEY'?'':' <i>ICEY</i>'}</span><a class="ice-get" href="${href}#download">${download} ↓</a></div></div>
+ <div class="ice-info miside"><small>${next}</small>
+ <div class="mi-head"><h2 id="miside-title">${zh?'米塔 <i>MiSide</i>':'MiSide'}</h2><b>0%</b></div>
+ <p>${note}</p>
+ <div class="ice-track" style="--progress:0%" role="progressbar" aria-labelledby="miside-title" aria-valuenow="0" aria-valuetext="0% · ${phase}"><span><i></i></span></div>
+ <div class="mi-scale" aria-hidden="true">${[0,25,50,75,100].map(n=>`<span style="left:${n}%">${n}%</span>`).join('')}</div>
+ <div class="mi-foot"><strong>${phase}</strong><button type="button" data-ice-close>${close} →</button></div>
+ <div class="mi-contact"><a href="mailto:3415574663@qq.com">✉ 3415574663@qq.com</a><span>${zh?'QQ 交流 4 群':'QQ #4'} · 1138895242</span>
+ <a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1YZS8zUEzg/">▶ ICEY · ${tw?'B 站宣傳片':zh?'B 站宣传片':locale.trailer}</a></div></div></dialog>`;
  return {card,wrap:html=>require('./christmas.cjs')(html,prefix,hash,lang).replace('</head>',`<link rel="stylesheet" href="${url('icey.css')}"><script defer src="${url('icey.js')}"></script></head>`).replace('</body>',modal+'</body>')};
 };
