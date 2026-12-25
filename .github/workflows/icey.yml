@@ -1,5 +1,8 @@
 name: ICEY launch
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/icey.yml']
   workflow_dispatch:
   schedule:
     - cron: '37 3 25 12 *'
