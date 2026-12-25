@@ -31,18 +31,21 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const locale=zh?null:require('../icey/locales/'+(lang==='es-419'?'es':lang==='pt'?'pt-BR':lang)+'.json');
  const download=tw?'下載艾希':zh?'下载艾希':locale.download+' · ICEY';
  const next=tw?'我的下一個移植專案':zh?'我的下一个移植项目':ja?'次の移植プロジェクト':'NEXT PORT';
- const note=tw?'我正在籌備把《米塔》移植到 PSP 和 PS Vita。第一步，先看看兩台掌機上哪些方案可行。':zh?'我正在筹备把《米塔》移植到 PSP 和 PS Vita。第一步，先看看两台掌机上哪些方案可行。':'PSP / PS Vita';
+ const note=tw?'我想把《米塔》帶到 PSP 和 PS Vita 上。先看看兩台掌機能跑到哪一步。':zh?'我想把《米塔》带到 PSP 和 PS Vita 上。先看看两台掌机能跑到哪一步。':ja?'PSP と PS Vita でどこまで動かせるか、まずは検証から。':lang==='en'?'I want to bring MiSide to PSP and PS Vita. First, let’s see what each handheld can handle.':'MiSide · PSP / PS Vita';
  const modal=`<a href="${href}" id="new-ice"><img alt="" src="/icey/preview/vita-icon.png"><span><small>NEW GAME</small>${label} ↗</span></a>
- <dialog id="icey" aria-labelledby="miside-title">
- <button type="button" class="dismiss" aria-label="${close}" autofocus>×</button>
- <div class="ice-cover"><img alt="" src="${art}" width="1440" height="509"><div id="ice-title"><small>v1.0.0 · PSP / PS Vita</small><span class="ice-name">${title}${title==='ICEY'?'':' <i>ICEY</i>'}</span><a class="ice-get" href="${href}#download">${download} ↓</a></div></div>
- <div class="ice-info miside"><small>${next}</small>
- <div class="mi-head"><h2 id="miside-title">${zh?'米塔 <i>MiSide</i>':'MiSide'}</h2><b>0%</b></div>
+ <dialog id="icey" class="mi-room" aria-labelledby="miside-title">
+ <div class="mi-top"><a href="${href}#download"><img alt="" src="/icey/preview/vita-icon.png"><b>${download} ↗</b><small>v1.0.0</small></a><button type="button" class="dismiss" aria-label="${close}" autofocus>×</button></div>
+ <div class="mi-scene">
+ <img class="mi-photo" src="${url('miside-room.webp')}" alt=""><img class="mi-photo mi-night" src="${url('miside-dark.webp')}" alt="">
+ <div class="mi-brand"><small>♥　${next}</small><h2 id="miside-title">MiSide</h2><b>${zh?'米塔　/　':''}PSP + PS Vita</b></div>
+ <button class="mi-light" type="button" aria-pressed="false" data-light="${tw?'開燈':zh?'开灯':ja?'点灯':'Light on'}"><span aria-hidden="true">☾</span> ${tw?'關燈':zh?'关灯':ja?'消灯':'Light off'}</button>
+ <a class="mi-source" href="https://store.steampowered.com/app/2527500/MiSide/" target="_blank" rel="noopener">${tw?'原作畫面':zh?'原作画面':ja?'原作画面':'PC'} · Steam ↗</a></div>
+ <div class="ice-info miside">
+ <div class="mi-head"><strong><span aria-hidden="true">♥</span> ${phase}</strong><b>0%</b></div>
  <p>${note}</p>
  <div class="ice-track" style="--progress:0%" role="progressbar" aria-labelledby="miside-title" aria-valuenow="0" aria-valuetext="0% · ${phase}"><span><i></i></span></div>
  <div class="mi-scale" aria-hidden="true">${[0,25,50,75,100].map(n=>`<span style="left:${n}%">${n}%</span>`).join('')}</div>
- <div class="mi-foot"><strong>${phase}</strong><button type="button" data-ice-close>${close} →</button></div>
- <div class="mi-contact"><a href="mailto:3415574663@qq.com">✉ 3415574663@qq.com</a><span>${zh?'QQ 交流 4 群':'QQ #4'} · 1138895242</span>
- <a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1YZS8zUEzg/">▶ ICEY · ${tw?'B 站宣傳片':zh?'B 站宣传片':locale.trailer}</a></div></div></dialog>`;
+ <div class="mi-contact"><div><a href="mailto:3415574663@qq.com">✉ 3415574663@qq.com</a><span>${zh?'QQ 交流 4 群':'QQ #4'} · 1138895242</span></div>
+ <button type="button" data-ice-close>${close} →</button></div></div></dialog>`;
  return {card,wrap:html=>require('./christmas.cjs')(html,prefix,hash,lang).replace('</head>',`<link rel="stylesheet" href="${url('icey.css')}"><script defer src="${url('icey.js')}"></script></head>`).replace('</body>',modal+'</body>')};
 };

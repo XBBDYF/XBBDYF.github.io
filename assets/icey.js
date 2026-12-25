@@ -1,6 +1,15 @@
 (()=>{
   const box=document.getElementById('icey');
   if(!box?.showModal)return;
+  const light=box.querySelector('.mi-light');
+  if(light){
+    const off=light.textContent;
+    light.onclick=()=>{
+      const dark=box.classList.toggle('lights-out');
+      light.setAttribute('aria-pressed',String(dark));
+      light.textContent=dark?'☀ '+light.dataset.light:off;
+    };
+  }
   function open(){
     if(!document.querySelector('dialog[open]'))box.showModal();
     if(box.open&&location.hash==='#icey')history.replaceState(history.state,'',location.pathname+location.search);
