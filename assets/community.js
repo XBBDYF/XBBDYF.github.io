@@ -183,7 +183,7 @@
   pick.onclick=()=>{if(file.value){file.value='';pick.textContent=label;}else file.click();};
   file.onchange=()=>{pick.textContent=file.value?file.files[0].name+' ×':label;};
   // Only show the published announcement while it is public and owned by the site admin.
-  const pinnedId=topic==='shottrick'?39:null;
+  const pinnedId=topic==='shottrick'?39:topic==='post-icey'?272:null;
   function message(m){
     const row=document.createElement('div');
     row.className='chat-row';
@@ -202,7 +202,7 @@
     row.querySelector('time').textContent=new Date(m.created).toLocaleString(lang,{dateStyle:'short',timeStyle:'short'});
     const content=row.lastChild;
     content.textContent=m.body;
-    content.className='chat-text clipped';
+    content.className=m.owner&&m.id===pinnedId&&topic==='post-icey'?'chat-text':'chat-text clipped';
     const fold=document.createElement('button');
     fold.className='chat-fold';fold.hidden=true;fold.textContent=expand;
     fold.setAttribute('aria-expanded','false');

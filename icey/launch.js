@@ -42,6 +42,33 @@ async function applyLocale(){
 
 }
 const q=s=>document.querySelector(s),d=q('dialog'),v=q('dialog video');
+const fileHelp=q('#file-help');
+if(fileHelp&&['en','ja'].includes(localeKey)){
+ const [title,reason,more,...steps]=localeKey==='ja'?[
+  '起動時に「破損データ」と表示されたら',
+  '解凍や転送の途中でファイルが壊れたり、一部が欠けたりした可能性があります。まずセーブデータをバックアップしてください。',
+  '機種別の復旧手順',
+  '空き容量を確認し、機種に合ったフルパッケージを再ダウンロードします。更新用ファイルだけでは起動できません。',
+  'PSP・PPSSPP・Adrenaline：PCでZIPを空のフォルダーに解凍します。エラーが出たら転送を中止してください。PSPフォルダーをメモリースティックのルートに統合し、PSP/GAME/ICEYTEST/EBOOT.PBP を確認します。PSP/PSP と二重にならないようにしてください。',
+  'PS Vitaネイティブ版：ux0:data/ICEYPSV01/ をバックアップし、VPKを解凍せずに転送します。転送完了後にVitaShellで上書きインストールしてください。',
+  '転送が終わってから安全に取り外してください。再発する場合はケーブルやカードリーダーを替えて再転送し、機種名、ゲームのバージョン、エラー画面の写真を添えてご連絡ください。'
+ ]:[
+  '“Corrupted Data” when you start ICEY?',
+  'Files may be missing or damaged after extraction or transfer. Back up your saves before reinstalling.',
+  'How to reinstall on your device',
+  'Check free space and download a fresh full package for your device. An update alone cannot replace a missing installation.',
+  'PSP, PPSSPP or Adrenaline — Extract the ZIP into an empty folder on your computer. Stop if extraction reports an error. Merge the entire PSP folder into the memory stick root. Check for PSP/GAME/ICEYTEST/EBOOT.PBP and avoid a nested PSP/PSP folder.',
+  'Native PS Vita — Back up ux0:data/ICEYPSV01/. Transfer the VPK without extracting it. Once the transfer finishes, install it over the existing version with VitaShell.',
+  'Wait for copying to finish before safely ejecting the device. If the error returns, try another cable or card reader. Please email me your device model, game version and a photo of the error if you still need help.'
+ ];
+ fileHelp.querySelector('b').textContent=title;
+ fileHelp.querySelector('p').textContent=reason;
+ fileHelp.querySelector('summary').textContent=more;
+ for(const step of steps){
+  const li=document.createElement('li');li.textContent=step;fileHelp.querySelector('ol').append(li);
+ }
+ fileHelp.hidden=false;
+}
 const loop=q('#loop'),mini=q('.xmb video');
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){mini.autoplay=false;mini.pause()}
 function label(){loop.textContent=mini.paused?'播放动图 ▶':'暂停动图 Ⅱ'}
