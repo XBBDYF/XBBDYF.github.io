@@ -1,4 +1,34 @@
 const api='https://101.34.205.78',root='/icey/';
+const language=(document.documentElement.lang||'zh-Hans').toLowerCase();
+const localeKey=language.startsWith('zh-hant')?'zh-Hant':language.split('-')[0];
+async function applyLocale(){
+ let L;
+ try{L=await fetch(root+'locales/'+(localeKey==='pt'? 'pt-BR':localeKey)+'.json').then(r=>r.ok?r.json():null)}catch{}
+ if(!L)return;
+ Object.assign(L,{who:L.question,combo:L.try,which:L.device,psp:L.hardware,vita:L.native,updates:L.update,pspLite:L.lite,pspFull:L.full,yourTurn:L.speak,yourText:L.share,storyText:L.intro,downloadText:L.free,comboText:L.layout,languageText:L.language});
+ document.documentElement.lang=localeKey;
+ const text=(s,k)=>{const e=q(s);if(e&&L[k])e.textContent=L[k]};
+ document.querySelectorAll('[data-nav]').forEach(e=>e.textContent=L[e.dataset.nav]||e.textContent);
+ text('header h2','who'); text('header p','voice'); text('.choice p','arrow');
+ text('#back','back');text('#next','follow');text('#story h2','story');text('#story>p','storyText');
+ text('.split h2','pocket');text('.split>div>p','pocketText');text('.split>div>p:nth-of-type(2)','languageText');
+ text('#loop','pause');text('#keys h2','combo');text('#keys>p','comboText');
+ text('#download h2','which');text('#download>p','downloadText');
+ text('#gate p','gate');text('#gate a','comments');text('#faq h2','faq');text('section:last-of-type h2','yourTurn');text('section:last-of-type>p','yourText');
+ const summaries=['nameQ','bridgeQ','doorQ','vitaQ'];document.querySelectorAll('#faq summary').forEach((e,i)=>{if(L[summaries[i]])e.textContent=L[summaries[i]]});
+ document.querySelectorAll('#layouts button').forEach((e,i)=>e.textContent=[L.mobile,L.classic,L.swap][i]);
+ document.querySelectorAll('#devices button').forEach((e,i)=>e.textContent=[L.psp,L.vita,L.updates,L.updates][i]);
+ const title=document.querySelector('title');if(title)title.textContent='ICEY · V1.0.0 | PSP / PS Vita';
+ window.iceLocale=L;
+ if(window.iceChoices){
+  window.iceChoices[0][0]=L.pspLite;window.iceChoices[0][1]=L.installLite;
+  window.iceChoices[1][0]=L.pspFull;window.iceChoices[1][1]=L.installFull;
+  window.iceChoices[2][0]=L.vita;window.iceChoices[2][1]=L.installVita;
+  window.iceChoices[3][0]=L.updates;window.iceChoices[3][1]=L.installUpdate;
+  window.iceNames.splice(0,8,L.fix,L.updateLite,L.pspLite,L.updateFull,L.pspFull,L.coverCN,L.coverEN,L.coverJP);
+  render();
+ }
+}
 const q=s=>document.querySelector(s),d=q('dialog'),v=q('dialog video');
 const loop=q('#loop'),mini=q('.xmb video');
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){mini.autoplay=false;mini.pause()}
@@ -33,6 +63,7 @@ const choices=[
  ['只更新已有安装','旧版 V1.0.0 的 PSP 和 Adrenaline 用户用门修复包覆盖 EBOOT.PBP。0.8.4 用户按原版本选更新包，同时覆盖 EBOOT.PBP、view.bin、cover.bin。PS Vita 请用完整 VPK。更新后从标题继续，不要直接读旧即时快照。',[0,1,3]]
 ];
 const names=['V1.0.0 · 浮桥与隐藏门修复','0.8.4 精简版更新','PSP 精简版','0.8.4 完整版更新','PSP 完整版','中文封面','英文封面','日文封面'];
+window.iceChoices=choices;window.iceNames=names;
 let packs=[],device=0,unlocked=false,request=0;
 const rule={value:document.documentElement.lang.startsWith('zh')?'zh':'en'},result=q('#result');
 function render(){
@@ -77,3 +108,4 @@ async function check({jump=false,member=''}={}){
 document.addEventListener('icey-access',e=>check(e.detail));
 tabs('#devices',i=>{device=i;render()});
 fetch(root+'packs.json').then(r=>r.json()).then(data=>{packs=data;render()}).catch(()=>result.textContent='安装清单读取失败');
+applyLocale();

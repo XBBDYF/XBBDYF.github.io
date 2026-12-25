@@ -5,6 +5,9 @@ nav,footer,.choice,dialog>div,.move,.package,#qq{display:flex;align-items:center
 nav,footer{padding:17px 6%;font:bold 13px monospace;letter-spacing:.08em}
 .proof{background:#15242e;text-align:center;font-size:12px;color:#ffd782;padding:5px}
 nav{border-bottom:1px solid var(--edge)}nav div,.actions,.choice div,.tabs{display:flex;gap:24px;flex-wrap:wrap}
+.ice-languages{gap:8px;font-size:11px;font-weight:400;letter-spacing:0}
+.ice-languages a{opacity:.72}.ice-languages a:hover{opacity:1;color:var(--cyan)}
+@media(max-width:680px){.ice-languages{order:3;width:100%;overflow:auto;white-space:nowrap;padding-bottom:4px}}
 .brand,em,small,.link,.choice button,.choice a,strong{color:var(--a)}
 header{padding:4vw 7%;background:linear-gradient(90deg,#061018da,transparent 75%),linear-gradient(0deg,#060e15,transparent 22%),url(cover.webp) 78% center/cover;min-height:clamp(440px,39vw,700px);display:flex;align-items:center}
 small{font:700 13px/1.5 monospace;letter-spacing:.18em}h1{font:italic 1000 clamp(88px,12vw,210px)/.93 Arial;letter-spacing:-.07em;margin:.1em 0 .15em;text-shadow:0 4px #0a5169,0 0 45px #36ffff33}
