@@ -56,6 +56,9 @@
 #discussion .chat-pages button[disabled],#discussion button:disabled{opacity:.45;cursor:default}
 #discussion .chat-new{width:100%}
 #discussion .chat-row{scroll-margin-top:96px}
+#discussion .owner-share{margin-top:14px;border-top:1px solid #9cabb550;padding-top:4px;overflow-wrap:anywhere}
+#discussion .owner-share p{font:inherit;line-height:1.65;margin:10px 0}
+#discussion .owner-share input{max-width:100%}
 #discussion .chat-fold{padding-left:0}
 #discussion .chat-list .chat-pinned{padding:14px;margin:12px 0;border:1px solid #dab16d;border-radius:14px;background:var(--soft)}
 #discussion .chat-pinned>span{display:block;margin-bottom:6px;color:#ffdc96;font:700 13px/1.5 system-ui}

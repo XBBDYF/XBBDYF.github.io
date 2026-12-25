@@ -184,6 +184,36 @@
   file.onchange=()=>{pick.textContent=file.value?file.files[0].name+' ×':label;};
   // Only show the published announcement while it is public and owned by the site admin.
   const pinnedId=topic==='shottrick'?39:topic==='post-icey'?272:null;
+  function shareNote(){
+    const ice=topic==='post-icey';
+    const note=document.createElement('div');
+    note.className='owner-share';
+    const en=document.createElement('p'),ja=document.createElement('p');
+    en.lang='en';ja.lang='ja';
+    en.textContent=ice
+      ? 'I’m still figuring out how to reach players outside China. If you enjoyed ICEY, would you share this page with a friend who still plays on PSP or Vita? I’d love to see a clip of the moment you decided to ignore the narrator. Thanks for helping more people find the game!'
+      : 'I’m still learning how to get the word out outside China. If this game made you laugh, please show it to a friend or share a clip in your local PSP community. A link to this page helps people find the latest build. Thank you!';
+    ja.textContent=ice
+      ? '中国以外の皆さんにこの移植版をどう知ってもらえばいいのか、まだ手探りです。ICEYを楽しんでいただけたら、今もPSPやVitaで遊んでいるお友達にこのページを紹介してもらえるとうれしいです。ナレーターの指示を初めて無視した瞬間の動画も、ぜひ見せてください！ いつも応援ありがとうございます。'
+      : '中国以外の皆さんにこのゲームをどう届ければいいのか、まだ手探りです。遊んでいて思わず笑った場面があったら、ぜひお友達やPSP仲間に動画を見せてあげてください。最新版が見つかるように、このページも一緒に紹介していただけると助かります。いつもありがとうございます！';
+    const copy=document.createElement('button');
+    copy.type='button';
+    const japanese=lang.startsWith('ja');
+    copy.textContent=japanese?'紹介用リンクをコピー':'Copy game link';
+    const url=new URL(ice?'/icey/':'/shottrick/',location.origin).href;
+    copy.onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(url);
+        copy.textContent=japanese?'コピーしました ✓':'Copied ✓';
+      }catch{
+        const input=document.createElement('input');
+        input.value=url;input.readOnly=true;input.setAttribute('aria-label',copy.textContent);
+        copy.replaceWith(input);input.select();
+      }
+    };
+    note.append(...(japanese?[ja,en]:[en,ja]),copy);
+    return note;
+  }
   function message(m){
     const row=document.createElement('div');
     row.className='chat-row';
@@ -213,6 +243,7 @@
       if(short&&row.getBoundingClientRect().top<0)row.scrollIntoView();
     };
     row.append(fold);
+    if(m.owner&&m.id===pinnedId)row.append(shareNote());
     requestAnimationFrame(()=>{fold.hidden=content.scrollHeight<=content.clientHeight+1;});
     const address=document.createElement('small');
     address.dataset.member=m.name;
