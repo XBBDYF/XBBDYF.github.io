@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>艾希 ICEY · V1.0.0 | PSP / PS Vita</title><link rel="icon" href="preview/vita-icon.png">
+<title>艾希 ICEY · PSP v1.0.0 · PS Vita v1.0.1</title><link rel="icon" href="preview/vita-icon.png">
 <link rel="stylesheet" href="/assets/community.css"><link rel="stylesheet" href="launch.css">
 <script defer src="launch.js"></script><script defer src="/assets/community-tools.js"></script><script defer src="/assets/community.js"></script></head>
 <body>
@@ -8,7 +8,7 @@
 <nav><a href="/" class="brand">◀ XBBDYF</a><div class="ice-languages"><a href="?lang=zh-Hans">简体中文</a><a href="?lang=zh-Hant">繁體中文</a><a href="?lang=en">English</a><a href="?lang=ja">日本語</a><a href="?lang=ko">한국어</a><a href="?lang=fr">Français</a><a href="?lang=de">Deutsch</a><a href="?lang=es">Español</a><a href="?lang=pt-BR">Português</a><a href="?lang=it">Italiano</a><a href="?lang=pl">Polski</a><a href="?lang=ru">Русский</a><a href="?lang=tr">Türkçe</a><a href="?lang=th">ไทย</a></div><div><a href="#story" data-nav="game">游戏</a><a href="#keys" data-nav="controls">操作</a><a href="#download" data-nav="download">下载</a><a href="#discussion" data-nav="comments">留言</a></div></nav>
 <header><div class="lead"><small>艾希　 /　 PSP + PS VITA</small><h1>ICEY</h1><h2>谁在说话？</h2>
 <p>耳边的声音说，往右走。<br>可按键在你手里。</p>
-<div class="actions"><a class="outline" href="https://www.bilibili.com/video/BV1YZS8zUEzg/" target="_blank" rel="noopener">▶ B 站宣传片</a><button class="solid" data-video="zh.mp4">▶　中文宣传片　<time>03:33</time></button><a class="outline" href="#download">下载 V1.0.0　↓</a></div></div></header>
+<div class="actions"><a class="outline" href="https://www.bilibili.com/video/BV1YZS8zUEzg/" target="_blank" rel="noopener">▶ B 站宣传片</a><button class="solid" data-video="zh.mp4">▶　中文宣传片　<time>03:33</time></button><a class="outline" href="#download">下载游戏　↓</a></div></div></header>
 <main>
 <section class="choice"><p id="line" aria-live="polite">「接下来，请按箭头所指的方向前进。」</p><div><button id="back">← 偏要回头</button><a href="#story" id="next">跟着走 →</a></div></section>
 <section id="story"><small>01　/　THE OTHER WAY</small><h2>听他的，还是听你的？</h2>
@@ -24,9 +24,13 @@
 <section id="keys"><small>03　/　CONTROLS</small><h2>先试一套连招。</h2><p>选好习惯的布局，再按顺序输入。游戏内在「选项 → 控制选项」切换，旧存档会沿用原来的布局。</p>
 <div class="tabs" id="layouts"><button>手机四键</button><button>经典</button><button>互换</button></div><div id="moves"></div>
 <a id="combo" target="_blank" class="link">打开完整连招表 ↗</a>　<a class="link" target="_blank" href="evidence/controls-guide.png">三套布局对照 ↗</a></section>
-<section id="download"><small>04　/　DOWNLOAD　　V1.0.0</small><h2>你用哪台掌机？</h2>
+<section id="download"><small>04　/　DOWNLOAD　 /　 PSP 1.0.0 · PS Vita 1.0.1</small><h2>你用哪台掌机？</h2>
 <p>免费个人移植 · 已合并浮桥开关、隐藏门和战斗封墙修复。首次安装选整包，已有进度请先备份存档。</p>
-<div class="tabs" id="devices"><button>PSP 实机</button><button>PPSSPP / Adrenaline</button><button>PS Vita 原生</button><button>旧版更新</button></div>
+<div class="vita-update"><b>PS Vita · v1.0.1</b>
+<p id="vita-fix">这次修的是部分 PS Vita 启动或选完语言后闪退、卡在 ERR 018，重试又报 ERR 501 的问题。我把剧情配音包的读取推迟到需要时，避免标题页因读取失败而卡住。</p>
+<p id="vita-extra">中、英、日三种语言合并为一个 VPK，各有备用字库。配音读不到时会临时显示字幕，不会改掉你的字幕和画质设置。LiveArea 只在首次确认或更换语言时请求更新。</p>
+<p id="vita-test">Vita3K 模拟读取故障时，旧版能复现报错，新版已进入标题页。原机仍需复测。若再遇到问题，请保留报错画面和 ux0:data/ICEYPSV01/boot.log（如有）。PSP 和 Adrenaline 无需更新。</p></div>
+<div class="tabs" id="devices"><button>PSP 实机</button><button>PPSSPP / Adrenaline</button><button>PS Vita 1.0.1</button><button>PSP 更新</button></div>
 <article id="guide"></article>
 <div class="access">
 <div id="qq" hidden><b>QQ 交流 4 群　<strong>1138895242</strong></b><button class="solid" id="copy">复制群号</button><p>在 QQ 搜索群号，加入后到「群文件」按上方文件名查找。无需登录或评论。</p></div>

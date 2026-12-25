@@ -1,10 +1,15 @@
 const api='https://101.34.205.78',root='/icey/';
 const language=(document.documentElement.lang||'zh-Hans').toLowerCase();
-const localeKey=language.startsWith('zh-hant')?'zh-Hant':language.split('-')[0];
+const localeKey=/^zh-(hant|tw|hk|mo)/.test(language)?'zh-Hant':language.split('-')[0];
 async function applyLocale(){
  let L;
- try{L=await fetch(root+'locales/'+(localeKey==='pt'? 'pt-BR':localeKey)+'.json').then(r=>r.ok?r.json():null)}catch{}
+ if(localeKey==='zh')return;
+ try{L=await fetch(root+'locales/'+(localeKey==='pt'? 'pt-BR':localeKey)+'.json?v=101').then(r=>r.ok?r.json():null)}catch{}
  if(!L)return;
+ for(const key of ['fix','extra','test'])q('#vita-'+key).textContent=L['vita_'+key];
+ q('header a[href="#download"]').textContent=L.download+' ↓';
+ choices[2][1]=L.installVita;
+ if(localeKey==='zh-Hant'){render();return}
  Object.assign(L,{who:L.question,combo:L.try,which:L.device,psp:L.hardware,vita:L.native,updates:L.update,pspLite:L.lite,pspFull:L.full,yourTurn:L.speak,yourText:L.share,storyText:L.intro,downloadText:L.free,comboText:L.layout,languageText:L.language});
  document.documentElement.lang=localeKey;
  const text=(s,k)=>{const e=q(s);if(e&&L[k])e.textContent=L[k]};
@@ -22,21 +27,19 @@ async function applyLocale(){
   e.innerHTML='<summary>'+L[summaries[i]]+'</summary>'+L[answers[i]];
   if(i===2)e.innerHTML+='<br><button class="link" data-video="preview/Gate-compare.mp4">▶ '+(L.demo||'Before and after')+'</button>';
  });
- bindVideos();
- const sectionLabels=['01 / THE OTHER WAY','02 / IN YOUR POCKET','03 / CONTROLS','04 / DOWNLOAD　V1.0.0','05 / FAQ','06 / COMMENTS'];
- document.querySelectorAll('main section>small').forEach((e,i)=>e.textContent=sectionLabels[i]||e.textContent);
+ const sectionLabels=['01 / THE OTHER WAY','02 / IN YOUR POCKET','03 / CONTROLS','04 / DOWNLOAD','05 / FAQ','06 / COMMENTS'];
+ document.querySelectorAll('main section:not(.choice) small').forEach((e,i)=>{if(!e.closest('#download'))e.textContent=sectionLabels[i]||e.textContent});
  document.querySelectorAll('#layouts button').forEach((e,i)=>e.textContent=[L.mobile,L.classic,L.swap][i]);
- document.querySelectorAll('#devices button').forEach((e,i)=>e.textContent=[L.psp,L.vita,L.updates,L.updates][i]);
- const title=document.querySelector('title');if(title)title.textContent='ICEY · V1.0.0 | PSP / PS Vita';
+ document.querySelectorAll('#devices button').forEach((e,i)=>e.textContent=[L.hardware,'PPSSPP / Adrenaline','PS Vita 1.0.1','PSP · '+L.update][i]);
+ const title=document.querySelector('title');if(title)title.textContent='ICEY · PSP v1.0.0 · PS Vita v1.0.1';
  window.iceLocale=L;
- if(window.iceChoices){
-  window.iceChoices[0][0]=L.pspLite;window.iceChoices[0][1]=L.installLite;
-  window.iceChoices[1][0]=L.pspFull;window.iceChoices[1][1]=L.installFull;
-  window.iceChoices[2][0]=L.vita;window.iceChoices[2][1]=L.installVita;
-  window.iceChoices[3][0]=L.updates;window.iceChoices[3][1]=L.installUpdate;
-  window.iceNames.splice(0,8,L.fix,L.updateLite,L.pspLite,L.updateFull,L.pspFull,L.coverCN,L.coverEN,L.coverJP);
-  render();
+ for(const [i,key] of ['Lite','Full','Vita','Update'].entries()){
+  choices[i][0]=[L.lite,L.full,L.native+' v1.0.1','PSP · '+L.update][i];
+  choices[i][1]=L['install'+key];
  }
+ names.splice(0,6,L.fix,'0.8.4 · '+L.lite,L.lite,'0.8.4 · '+L.full,L.full,'PS Vita v1.0.1');
+ render();
+
 }
 const q=s=>document.querySelector(s),d=q('dialog'),v=q('dialog video');
 const loop=q('#loop'),mini=q('.xmb video');
@@ -48,6 +51,7 @@ function bindVideos(){document.querySelectorAll('[data-video]').forEach(b=>b.onc
  q('dialog b').textContent=b.textContent;v.src=root+b.dataset.video;d.showModal();v.play().catch(()=>{});
 });}
 q('dialog button').onclick=()=>d.close();d.onclose=()=>{v.pause();v.removeAttribute('src');v.load()};
+bindVideos();
 let turns=0;
 q('#back').onclick=()=>{q('#line').textContent=['「等等，右边。你刚才按的是左边。」','「这里真的没有隐藏结局。你怎么还按？」','「……好吧。你赢了。这次换我跟着你走。」'][turns++%3]};
 q('#next').onclick=()=>q('#line').textContent='「很好。现在，把剑握紧。」';
@@ -68,11 +72,11 @@ q('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(group);q('#
 const choices=[
  ['PSP 精简整包','推荐 PSP-1000 等实机。标准贴图，解压约 709 MiB。将 ZIP 中的 PSP 文件夹合并至记忆棒根目录，检查 PSP/GAME/ICEYTEST/EBOOT.PBP。',[2]],
  ['PSP 完整整包','支持三档贴图，展开约 1.82 GiB。合并 PSP 文件夹到模拟记忆棒根目录，避免出现 PSP/PSP。',[4]],
- ['PS Vita 原生版','预留约 3 GB，备份 ux0:data/ICEYPSV01/ 后用 VitaShell 安装一个 VPK。三者只需选一个，首次启动封面不同，均可切换三种语言。',[5,6,7]],
+ ['PS Vita 原生版 v1.0.1','只需一个 VPK。预留约 3 GB，旧版用户先备份 ux0:data/ICEYPSV01/，再用 VitaShell 覆盖安装，保留原气泡和存档。启动后确认标题页显示 PS Vita V1.0.1。',[5]],
  ['只更新已有安装','旧版 V1.0.0 的 PSP 和 Adrenaline 用户用门修复包覆盖 EBOOT.PBP。0.8.4 用户按原版本选更新包，同时覆盖 EBOOT.PBP、view.bin、cover.bin。PS Vita 请用完整 VPK。更新后从标题继续，不要直接读旧即时快照。',[0,1,3]]
 ];
-const names=['V1.0.0 · 浮桥与隐藏门修复','0.8.4 精简版更新','PSP 精简版','0.8.4 完整版更新','PSP 完整版','中文封面','英文封面','日文封面'];
-window.iceChoices=choices;window.iceNames=names;
+const names=['V1.0.0 · 浮桥与隐藏门修复','0.8.4 精简版更新','PSP 精简版','0.8.4 完整版更新','PSP 完整版','PS Vita v1.0.1'];
+
 let packs=[],device=0,unlocked=false,request=0;
 const rule={value:document.documentElement.lang.startsWith('zh')?'zh':'en'},result=q('#result');
 function render(){
@@ -86,8 +90,8 @@ function render(){
   const name=file.name.split('/').pop();
   row.innerHTML='<div><b>'+names[id]+'</b><code>'+name+'</code></div><strong>'+(file.size/1048576).toFixed(2)+' MiB</strong>';
   if(direct&&unlocked){
-   const link=document.createElement('button');link.className='solid';link.textContent='Download ↓';
-   link.onclick=()=>{if(unlocked&&rule.value==='en')location.assign('https://github.com/XBBDYF/XBBDYF.github.io/releases/download/icey-v1.0.0/'+encodeURIComponent(name))};
+   const link=document.createElement('button');link.className='solid';link.textContent=(window.iceLocale?.download||'Download')+' ↓';
+   link.onclick=()=>{if(unlocked&&rule.value==='en')location.assign('https://github.com/XBBDYF/XBBDYF.github.io/releases/download/'+(file.tag||'icey-v1.0.0')+'/'+encodeURIComponent(name))};
    row.append(link);
   }
   q('#guide').append(row);
@@ -116,5 +120,5 @@ async function check({jump=false,member=''}={}){
 }
 document.addEventListener('icey-access',e=>check(e.detail));
 tabs('#devices',i=>{device=i;render()});
-fetch(root+'packs.json').then(r=>r.json()).then(data=>{packs=data;render()}).catch(()=>result.textContent='安装清单读取失败');
+fetch(root+'packs.json?v=101').then(r=>r.json()).then(data=>{packs=data;render()}).catch(()=>result.textContent='安装清单读取失败');
 applyLocale();

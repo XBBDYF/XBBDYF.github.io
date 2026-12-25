@@ -50,7 +50,7 @@
   "full": "PSP Vollversion",
   "installLite": "Für PSP-1000 und andere Modelle. Standardtexturen, entpackt ca. 709 MiB. PSP im Stammverzeichnis des Memory Stick zusammenführen. PSP/GAME/ICEYTEST/EBOOT.PBP prüfen.",
   "installFull": "Drei Texturstufen, ca. 1,82 GiB. PSP im Stammverzeichnis des virtuellen Speichers zusammenführen. PSP/PSP vermeiden.",
-  "installVita": "3 GB freihalten. ux0:data/ICEYPSV01/ sichern. Ein VPK mit VitaShell installieren. Nur das Startbild unterscheidet sich. Alle drei Sprachen sind enthalten.",
+  "installVita": "3 GB freihalten. ux0:data/ICEYPSV01/ sichern, mit VitaShell darüber installieren und PS Vita V1.0.1 im Titel prüfen.",
   "installUpdate": "Ältere v1.0.0 auf PSP oder Adrenaline: EBOOT.PBP mit Gate-Fix ersetzen. Für 0.8.4 passendes Update wählen und EBOOT.PBP, view.bin und cover.bin ersetzen. Vita: komplettes VPK. Über das Titelmenü fortsetzen, keinen alten Emulatorzustand laden.",
   "fix": "Brücken- und Türkorrektur",
   "coverCN": "Chinesisches Cover",
@@ -72,5 +72,8 @@
   "speak": "Jetzt bist du dran.",
   "share": "Erzähl von deiner Konsole, deinem Weg oder einem Problem.",
   "rights": "Kostenloser inoffizieller Port · Rechte bei den jeweiligen Inhabern.",
-  "original": "Original auf Steam"
+  "original": "Original auf Steam",
+  "vita_fix": "Absturz beim Start oder nach der Sprachwahl behoben (ERR 018, dann ERR 501). Sprachdateien werden erst später geöffnet.",
+  "vita_extra": "Ein VPK für alle drei Sprachen. Ersatzschriften und vorübergehende Untertitel bei Tonfehlern.",
+  "vita_test": "Lesefehler in Vita3K getestet. Hardwaretest steht aus. PSP und Adrenaline bleiben bei 1.0.0."
 }

@@ -50,7 +50,7 @@
   "full": "PSP tam sürüm",
   "installLite": "PSP-1000 ve diğer modeller için. Standart dokular, açılınca 709 MiB. PSP klasörünü kart kökünde birleştir. PSP/GAME/ICEYTEST/EBOOT.PBP dosyasını kontrol et.",
   "installFull": "Üç doku seviyesi, yaklaşık 1,82 GiB. PSP klasörünü sanal kart kökünde birleştir. PSP/PSP oluşmasın.",
-  "installVita": "3 GB ayır. ux0:data/ICEYPSV01/ dizinini yedekle ve VitaShell ile tek VPK kur. Sadece kapak değişir. Hepsinde üç dil var.",
+  "installVita": "3 GB ayır. ux0:data/ICEYPSV01/ dizinini yedekle ve VitaShell ile üzerine kur. Başlıkta PS Vita V1.0.1 kontrolü yap.",
   "installUpdate": "PSP ve Adrenaline eski v1.0.0 için Gate-Fix ile EBOOT.PBP dosyasını değiştir. 0.8.4 için uygun yamayla EBOOT.PBP, view.bin ve cover.bin dosyalarını değiştir. Vita için tam VPK kur. Eski durum yerine ana menüden devam et.",
   "fix": "Köprü ve kapı düzeltmesi",
   "coverCN": "Çince kapak",
@@ -72,5 +72,8 @@
   "speak": "Sıra sende.",
   "share": "Cihazını, rotanı veya sorununu anlat.",
   "rights": "Ücretsiz gayriresmî uyarlama · Haklar asıl sahiplerine aittir.",
-  "original": "Steam’de orijinal oyun"
+  "original": "Steam’de orijinal oyun",
+  "vita_fix": "Başlangıçta veya dil seçiminden sonra çökme düzeltildi (ERR 018, ardından ERR 501). Sesler artık başlıkta yüklenmiyor.",
+  "vita_extra": "Üç dil tek VPK içinde. Yedek yazı tipleri ve ses hatalarında geçici altyazılar eklendi.",
+  "vita_test": "Vita3K ile okuma hataları test edildi. Konsolda doğrulama bekleniyor. PSP ve Adrenaline 1.0.0 sürümünde kalıyor."
 }

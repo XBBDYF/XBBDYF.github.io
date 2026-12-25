@@ -50,7 +50,7 @@
   "full": "PSP completo",
   "installLite": "Para PSP-1000 e outros modelos. Texturas padrão, 709 MiB após extrair. Mescle PSP na raiz do cartão. Confira PSP/GAME/ICEYTEST/EBOOT.PBP.",
   "installFull": "Três níveis de textura, cerca de 1,82 GiB. Mescle PSP na raiz do cartão virtual. Evite PSP/PSP.",
-  "installVita": "Reserve 3 GB. Faça backup de ux0:data/ICEYPSV01/ e instale apenas um VPK pelo VitaShell. Só muda a capa. Todos têm três idiomas.",
+  "installVita": "Reserve 3 GB. Faça backup de ux0:data/ICEYPSV01/ e instale por cima com VitaShell. Confira PS Vita V1.0.1 no início.",
   "installUpdate": "Em versões antigas da v1.0.0 no PSP ou Adrenaline, substitua EBOOT.PBP com Gate-Fix. Na 0.8.4 use a atualização correspondente para EBOOT.PBP, view.bin e cover.bin. No Vita use o VPK completo. Continue pelo menu inicial sem carregar estados antigos.",
   "fix": "Correção da ponte e da porta",
   "coverCN": "Capa chinesa",
@@ -72,5 +72,8 @@
   "speak": "Sua vez de falar.",
   "share": "Conte qual é seu portátil, seu caminho ou algum problema.",
   "rights": "Adaptação gratuita não oficial · Direitos dos respectivos titulares.",
-  "original": "Original no Steam"
+  "original": "Original no Steam",
+  "vita_fix": "Corrigido o fechamento ao iniciar ou escolher o idioma (ERR 018 e depois ERR 501). As vozes não são mais carregadas no título.",
+  "vita_extra": "Um VPK para os três idiomas. Fontes adicionais e legendas temporárias se o áudio falhar.",
+  "vita_test": "Falhas de leitura simuladas no Vita3K. Falta confirmar no console. PSP e Adrenaline continuam em 1.0.0."
 }

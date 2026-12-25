@@ -23,7 +23,7 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const zh=lang.startsWith('zh'),ja=lang==='ja',tw=lang==='zh-Hant';
  const label=tw?'艾希已發佈':zh?'艾希已发布':ja?'ICEY 配信開始':'ICEY is out';
  const href='/icey/?lang='+encodeURIComponent(lang);
- const card=`<a class="ice-card" href="${href}"><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${label}</small>${heading}<div class="ice-meter">v1.0.0　/　PSP + PS Vita</div><span class="ice-more">${label} ↗</span></div></a>`;
+ const card=`<a class="ice-card" href="${href}"><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${label}</small>${heading}<div class="ice-meter">PSP v1.0.0 · PS Vita v1.0.1</div><span class="ice-more">${label} ↗</span></div></a>`;
  const phases={
   'zh-Hans':'筹备与验证中','zh-Hant':'籌備與驗證中',en:'Planning & feasibility checks',ja:'準備・検証中',ko:'준비 및 검증 중',de:'Planung und Prüfung',fr:'Préparation et vérification',es:'Preparación y pruebas',pt:'Preparação e análise',it:'Preparazione e verifica',ru:'Подготовка и проверка',pl:'Przygotowania i weryfikacja',tr:'Hazırlık ve inceleme',th:'กำลังเตรียมและตรวจสอบ'
  };
@@ -34,7 +34,7 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const note=tw?'我想把《米塔》帶到 PSP 和 PS Vita 上。先看看兩台掌機能跑到哪一步。':zh?'我想把《米塔》带到 PSP 和 PS Vita 上。先看看两台掌机能跑到哪一步。':ja?'PSP と PS Vita でどこまで動かせるか、まずは検証から。':lang==='en'?'I want to bring MiSide to PSP and PS Vita. First, let’s see what each handheld can handle.':'MiSide · PSP / PS Vita';
  const modal=`<a href="${href}" id="new-ice"><img alt="" src="/icey/preview/vita-icon.png"><span><small>NEW GAME</small>${label} ↗</span></a>
  <dialog id="icey" class="mi-room" aria-labelledby="miside-title">
- <div class="mi-top"><a href="${href}#download"><img alt="" src="/icey/preview/vita-icon.png"><b>${download} ↗</b><small>v1.0.0</small></a><button type="button" class="dismiss" aria-label="${close}" autofocus>×</button></div>
+ <div class="mi-top"><a href="${href}#download"><img alt="" src="/icey/preview/vita-icon.png"><b>${download} ↗</b><small>PS Vita v1.0.1</small></a><button type="button" class="dismiss" aria-label="${close}" autofocus>×</button></div>
  <div class="mi-scene">
  <img class="mi-photo" src="${url('miside-room.webp')}" alt=""><img class="mi-photo mi-night" src="${url('miside-dark.webp')}" alt="">
  <div class="mi-brand"><small>♥　${next}</small><h2 id="miside-title">MiSide</h2><b>${zh?'米塔　/　':''}PSP + PS Vita</b></div>

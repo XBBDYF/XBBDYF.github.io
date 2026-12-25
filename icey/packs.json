@@ -25,18 +25,9 @@
     "sha": "7541650eaefa51b515179253efe3cf24d51d0cacc131eea9a8ddc2ed7ae26cc0"
   },
   {
-    "name": "ICEY-1.0.0-Vita.vpk",
-    "size": 613522760,
-    "sha": "7baeb63229f2bbb0b801b9bf859d06fb1ea199010204e92c90d84a797f8bc37c"
-  },
-  {
-    "name": "Vita-LiveArea/ICEY-1.0.0-Vita-EN.vpk",
-    "size": 613522601,
-    "sha": "3fefc9a3a101d089161d42be19c12f3ee15b03f7a724df0f70b8ddc13d9a5309"
-  },
-  {
-    "name": "Vita-LiveArea/ICEY-1.0.0-Vita-JA.vpk",
-    "size": 613522588,
-    "sha": "a801189fee98c615c757dcee3d2e18b95d7e138086d460c916f914909d3c6537"
+    "name": "ICEY-1.0.1-Vita.vpk",
+    "size": 613944746,
+    "sha": "a44a1d3e83f4f3e276870acc41f36c88a3102b24b0c9242536aa097a340306a8",
+    "tag": "icey-v1.0.1"
   }
 ]

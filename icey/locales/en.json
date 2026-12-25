@@ -50,7 +50,7 @@
   "full": "PSP Full",
   "installLite": "For PSP-1000 and other PSPs. Standard textures, about 709 MiB unpacked. Merge PSP into the memory stick root. Check PSP/GAME/ICEYTEST/EBOOT.PBP.",
   "installFull": "Three texture levels, about 1.82 GiB unpacked. Merge PSP into the virtual memory stick root. Avoid PSP/PSP.",
-  "installVita": "Allow 3 GB. Back up ux0:data/ICEYPSV01/ and install one VPK via VitaShell. Only the startup artwork differs. All three support all languages.",
+  "installVita": "Reserve 3 GB. Back up ux0:data/ICEYPSV01/ and install the VPK over the old version using VitaShell. Check PS Vita V1.0.1 on the title screen.",
   "installUpdate": "On earlier PSP or Adrenaline v1.0.0 builds, replace EBOOT.PBP with Gate-Fix. For 0.8.4 choose the matching update and replace EBOOT.PBP, view.bin and cover.bin. Use a full VPK for Vita. Continue from the title screen, not a save state.",
   "fix": "Bridge and hidden door fix",
   "coverCN": "Chinese cover",
@@ -72,5 +72,8 @@
   "speak": "Your turn to speak.",
   "share": "Tell me about your handheld, your route or a problem you ran into.",
   "rights": "Free unofficial port · All rights remain with the original owners.",
-  "original": "Original on Steam"
+  "original": "Original on Steam",
+  "vita_fix": "Fixed crashes at startup or after language selection (ERR 018, then ERR 501 on retry). The title screen no longer opens story voice files early.",
+  "vita_extra": "One VPK for Chinese, English and Japanese. Backup fonts and temporary subtitles cover missing resources without changing your settings.",
+  "vita_test": "Tested with read errors in Vita3K. Hardware retest pending. PSP and Adrenaline stay on 1.0.0."
 }

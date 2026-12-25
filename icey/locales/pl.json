@@ -50,7 +50,7 @@
   "full": "Pełna PSP",
   "installLite": "Dla PSP-1000 i innych modeli. Standardowe tekstury, po rozpakowaniu 709 MiB. Scal PSP w katalogu głównym karty. Sprawdź PSP/GAME/ICEYTEST/EBOOT.PBP.",
   "installFull": "Trzy poziomy tekstur, ok. 1,82 GiB. Scal PSP w katalogu głównym wirtualnej karty. Unikaj PSP/PSP.",
-  "installVita": "Zostaw 3 GB. Skopiuj ux0:data/ICEYPSV01/ i zainstaluj jeden VPK przez VitaShell. Różnią się tylko okładką. Wszystkie mają trzy języki.",
+  "installVita": "Zostaw 3 GB. Skopiuj ux0:data/ICEYPSV01/ i nadpisz przez VitaShell. Sprawdź PS Vita V1.0.1 na ekranie tytułowym.",
   "installUpdate": "Starsze v1.0.0 na PSP lub Adrenaline: zastąp EBOOT.PBP z Gate-Fix. Dla 0.8.4 wybierz odpowiednią łatkę i zastąp EBOOT.PBP, view.bin oraz cover.bin. Vita wymaga pełnego VPK. Wznów z menu gry, bez starych stanów emulatora.",
   "fix": "Poprawka mostu i drzwi",
   "coverCN": "Okładka chińska",
@@ -72,5 +72,8 @@
   "speak": "Teraz ty.",
   "share": "Opowiedz o konsoli, swojej drodze lub problemie.",
   "rights": "Darmowy nieoficjalny port · Prawa należą do właścicieli oryginału.",
-  "original": "Oryginał na Steam"
+  "original": "Oryginał na Steam",
+  "vita_fix": "Naprawiono awarię przy starcie lub po wyborze języka (ERR 018, potem ERR 501). Głosy nie są wczytywane na ekranie tytułowym.",
+  "vita_extra": "Jeden VPK dla trzech języków. Zapasowe czcionki i tymczasowe napisy przy błędach dźwięku.",
+  "vita_test": "Test błędów odczytu w Vita3K. Do potwierdzenia na konsoli. PSP i Adrenaline pozostają na 1.0.0."
 }

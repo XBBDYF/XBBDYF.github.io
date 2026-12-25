@@ -50,7 +50,7 @@
   "full": "PSP 完全版",
   "installLite": "PSP-1000などの実機向け。標準テクスチャ、展開後約709 MiB。メモリースティック直下にPSPフォルダーを統合し、PSP/GAME/ICEYTEST/EBOOT.PBPを確認。",
   "installFull": "テクスチャ3段階、展開後約1.82 GiB。仮想メモリースティック直下にPSPフォルダーを統合。PSP/PSPにならないよう注意。",
-  "installVita": "約3 GBの空き容量が必要。ux0:data/ICEYPSV01/をバックアップし、VitaShellでVPKを1つだけインストール。違いは起動時の絵柄だけで、すべて3言語対応。",
+  "installVita": "3 GBを確保し、ux0:data/ICEYPSV01/ をバックアップ。VitaShellで上書きし、タイトルで PS Vita V1.0.1 を確認。",
   "installUpdate": "旧v1.0.0のPSPとAdrenalineはGate-FixのEBOOT.PBPで上書き。0.8.4は同じ版の更新用ファイルでEBOOT.PBP、view.bin、cover.binを上書き。VitaはVPK一式を使用。ステートロードせずタイトルから再開。",
   "fix": "浮き橋と隠し扉の修正",
   "coverCN": "中国語表紙",
@@ -72,5 +72,8 @@
   "speak": "次はあなたの番。",
   "share": "使っている本体や攻略ルート、困ったことを教えてください。",
   "rights": "非公式・無料移植版 · 原作の権利は各権利者に帰属します。",
-  "original": "Steamで原作を見る"
+  "original": "Steamで原作を見る",
+  "vita_fix": "起動時や言語選択後の強制終了（ERR 018、再試行時 ERR 501）を修正。タイトルで物語の音声を先読みしません。",
+  "vita_extra": "日中英の3言語を1つのVPKに統合。予備フォントを追加し、音声が読めない場合は一時的に字幕を表示します。",
+  "vita_test": "Vita3Kで読み込みエラーを再現して確認。実機での再確認は未実施。PSPとAdrenalineは1.0.0のままです。"
 }

@@ -42,3 +42,9 @@ body #discussion{--accent:#84ebfd;--panel:#0c1d27;--text:#effaff;--rule:#254552;
  nav div,.choice div{gap:14px}nav{gap:6px;font-size:12px}small{font-size:11px}
  .actions>*{padding:10px 12px;font-size:13px}.tabs button{padding:10px}.move{padding:9px 0}kbd{font-size:15px}.access{padding:14px}select{display:block;margin-top:8px}
 }
+
+.vita-update{margin:22px 0;padding:18px 22px;background:#0c222e;border-left:3px solid #75faff;overflow-wrap:anywhere}
+.vita-update b{color:#75faff;font:700 18px system-ui}
+.vita-update p{margin:.6em 0;font-size:15px;line-height:1.7}
+.vita-update p:last-child{color:#aac3d0;font-size:14px;margin-bottom:0}
+#guide{overflow-wrap:anywhere}

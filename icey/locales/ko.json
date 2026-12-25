@@ -50,7 +50,7 @@
   "full": "PSP 완전판",
   "installLite": "PSP-1000 등 실기용. 표준 텍스처, 압축 해제 후 약 709 MiB. 메모리 스틱 루트에 PSP 폴더를 병합하고 PSP/GAME/ICEYTEST/EBOOT.PBP 확인.",
   "installFull": "텍스처 3단계, 약 1.82 GiB. 가상 메모리 스틱 루트에 PSP 폴더를 병합하세요. PSP/PSP 중복 주의.",
-  "installVita": "약 3 GB 확보 후 ux0:data/ICEYPSV01/ 백업. VitaShell로 VPK 하나만 설치하세요. 시작 표지만 다르며 모두 3개 언어를 지원합니다.",
+  "installVita": "3 GB 확보 후 ux0:data/ICEYPSV01/ 백업. VitaShell로 덮어쓰고 타이틀에서 PS Vita V1.0.1 확인.",
   "installUpdate": "PSP와 Adrenaline 구형 v1.0.0은 Gate-Fix로 EBOOT.PBP 교체. 0.8.4는 해당 버전 패치로 EBOOT.PBP, view.bin, cover.bin 교체. Vita는 전체 VPK 사용. 이전 상태 대신 타이틀에서 이어 하세요.",
   "fix": "다리 및 비밀문 수정",
   "coverCN": "중국어 표지",
@@ -72,5 +72,8 @@
   "speak": "이제 당신 차례예요.",
   "share": "기기와 플레이 경로, 문제를 알려 주세요.",
   "rights": "비공식 무료 이식작 · 원작의 권리는 각 권리자에게 있습니다.",
-  "original": "Steam 원작"
+  "original": "Steam 원작",
+  "vita_fix": "시작 또는 언어 선택 후 종료되는 문제(ERR 018, 재시도 시 ERR 501)를 수정했습니다. 타이틀에서 음성을 미리 읽지 않습니다.",
+  "vita_extra": "한 VPK에 중·영·일 3개 언어를 통합했습니다. 예비 글꼴을 추가하고 음성 오류 시 임시 자막을 표시합니다.",
+  "vita_test": "Vita3K 읽기 오류 테스트 통과. 실기 재검증 예정. PSP와 Adrenaline은 1.0.0 유지."
 }
