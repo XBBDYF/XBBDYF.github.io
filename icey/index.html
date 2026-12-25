@@ -20,11 +20,27 @@
  });
  document.head.append(...doc.head.querySelectorAll('link'));
  document.body.replaceChildren(...doc.body.childNodes);
- for(const src of [base+'launch.js?v=help1','/assets/community-tools.js','/assets/community.js?v=share272']){
+ if(!location.hash||location.hash==='#icey'){
+   fetch(base+'miside.json',{cache:'no-cache'}).then(r=>r.json()).then(({dialogs,css,js})=>{
+     const key=Object.keys(dialogs).find(k=>k.toLowerCase()===lang.toLowerCase())||
+       (/^zh/i.test(lang)?(/-(tw|hk|mo|hant)/i.test(lang)?'zh-Hant':'zh-Hans'):Object.keys(dialogs).find(k=>k.split('-')[0]===lang.toLowerCase().split('-')[0]));
+     const style=document.createElement('link');
+     style.rel='stylesheet';
+     style.href='/assets/icey.css?v='+css;
+     style.onload=()=>{
+       document.body.insertAdjacentHTML('beforeend',dialogs[key]||dialogs.en);
+       const script=document.createElement('script');
+       script.src='/assets/icey.js?v='+js;
+       document.body.append(script);
+     };
+     document.head.append(style);
+   }).catch(()=>{});
+ }
+ for(const src of [base+'launch.js?v=after1','/assets/community-tools.js','/assets/community.js?v=share272']){
    await new Promise((resolve,reject)=>{
      const script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=reject;document.body.append(script);
    });
  }
- if(location.hash==='#download'||location.hash==='#discussion')document.querySelector(location.hash).scrollIntoView();
+ if(['#after-icey','#story','#keys','#download','#discussion'].includes(location.hash))document.querySelector(location.hash).scrollIntoView();
 })().catch(()=>{if(document.querySelector('#waiting'))document.querySelector('#waiting h1').textContent='ICEY · 暂时无法连接，请刷新重试'});
 </script></body></html>

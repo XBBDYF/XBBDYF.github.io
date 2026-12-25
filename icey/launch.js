@@ -41,7 +41,28 @@ async function applyLocale(){
  render();
 
 }
-const q=s=>document.querySelector(s),d=q('dialog'),v=q('dialog video');
+const q=s=>document.querySelector(s),d=q('#player')||q('dialog'),v=d.querySelector('video');
+const afterCopy={
+ 'zh-Hant':['老馬的《艾希：續》','這次換成了女旁白。要是她也讓你往右走，你還會先往左試試嗎？喜歡《艾希》的朋友，幫我個忙，去 Steam 把老馬他們的續作加入願望清單吧！','去 Steam 加願望清單','春節前我可能還會給掌機版《艾希》做點新內容。內容和日期都還沒定。你最想讓我加什麼？','來留言聊聊'],
+ en:['After ICEY','This time there’s a new voice in your ear. If she tells you to go right, will you still try left first? If you enjoyed ICEY, please give Lao Ma and the team a hand by wishlisting their sequel.','Wishlist on Steam','I might make something new for my handheld port of ICEY before Lunar New Year. I haven’t settled on the details or a date yet. What would you like to see?','Tell me in the comments'],
+ ja:['After ICEY','今度の語り手は女性です。彼女に「右へ」と言われたら、やっぱり左に行ってみますか？ ICEYが好きな方は、ぜひ老馬さんたちの続編をSteamのウィッシュリストに加えてください！','Steamでウィッシュリストに追加','春節前に、私の携帯機版ICEYにも何か新しい要素を加えるかもしれません。内容も日程もまだ未定です。何が欲しいですか？','コメントで教えてください'],
+ ko:['After ICEY','이번엔 여성 해설자가 오른쪽으로 가라고 하면 왼쪽부터 가 볼 건가요? 라오마 팀의 후속작을 Steam 찜 목록에 추가해 주세요!','Steam에서 찜하기','설 전에 제가 이식한 휴대용 ICEY에 새 콘텐츠를 추가할지도 몰라요. 내용과 일정은 아직 미정입니다. 어떤 걸 원하세요?','댓글 남기기'],
+ fr:['After ICEY','Si la nouvelle narratrice te dit d’aller à droite, essaieras-tu encore la gauche ? Soutiens Lao Ma et son équipe en ajoutant la suite à ta liste de souhaits.','Liste de souhaits Steam','Je pourrais ajouter du contenu à mon portage avant le Nouvel An lunaire. Rien n’est fixé. Des idées ?','Laisser un commentaire'],
+ de:['After ICEY','Wenn die neue Erzählerin dich nach rechts schickt, gehst du zuerst nach links? Unterstütze Lao Ma und sein Team mit einem Platz auf deiner Wunschliste.','Zur Steam-Wunschliste','Vielleicht ergänze ich meinen Handheld-Port vor dem chinesischen Neujahr. Inhalt und Termin sind noch offen. Was wünschst du dir?','Kommentieren'],
+ es:['After ICEY','Si la nueva narradora te dice que vayas a la derecha, ¿probarás primero la izquierda? Apoya a Lao Ma y su equipo añadiendo la secuela a tu lista de deseados.','Lista de deseados de Steam','Puede que añada contenido a mi adaptación portátil antes del Año Nuevo lunar. Aún no hay fecha ni detalles. ¿Qué te gustaría ver?','Cuéntamelo aquí'],
+ pt:['After ICEY','Se a nova narradora mandar você ir à direita, vai tentar a esquerda primeiro? Apoie Lao Ma e sua equipe adicionando a sequência à sua lista de desejos.','Lista de desejos do Steam','Talvez eu adicione conteúdo à minha versão portátil antes do Ano Novo Lunar. Nada está definido. O que você gostaria de ver?','Comente aqui'],
+ it:['After ICEY','Se la nuova narratrice ti dice di andare a destra, proverai prima a sinistra? Sostieni Lao Ma e il suo team aggiungendo il seguito alla lista dei desideri.','Lista dei desideri di Steam','Potrei aggiungere contenuti alla mia versione portatile prima del Capodanno lunare. Nulla è deciso. Cosa ti piacerebbe vedere?','Lascia un commento'],
+ pl:['After ICEY','Jeśli nowa narratorka każe ci iść w prawo, najpierw sprawdzisz lewą stronę? Wesprzyj Lao Ma i jego zespół, dodając kontynuację do listy życzeń.','Lista życzeń Steam','Może przed chińskim Nowym Rokiem dodam coś do mojego portu na konsole przenośne. Nie ma jeszcze planu ani daty. Jakieś pomysły?','Napisz komentarz'],
+ ru:['After ICEY','Если новая рассказчица попросит идти направо, сначала пойдёшь налево? Поддержи Лао Ма и его команду, добавив продолжение в список желаемого.','В желаемое в Steam','Возможно, до китайского Нового года я добавлю что-нибудь в свой порт ICEY. Пока ни даты, ни конкретных планов. Что предложишь?','Оставить комментарий'],
+ tr:['After ICEY','Yeni anlatıcı sağa git derse önce solu dener misin? Devam oyununu istek listene ekleyerek Lao Ma ve ekibine destek ol.','Steam istek listesi','Çin Yeni Yılı öncesinde taşınabilir ICEY sürümüme yeni içerik ekleyebilirim. Henüz tarih ve içerik belli değil. Ne görmek istersin?','Yorum yaz'],
+ th:['After ICEY','ถ้าผู้บรรยายหญิงคนใหม่บอกให้ไปทางขวา คุณจะลองไปทางซ้ายก่อนไหม ช่วยสนับสนุนทีมของเหล่าหม่าด้วยการเพิ่มภาคต่อลงในรายการสิ่งที่อยากได้','รายการสิ่งที่อยากได้บน Steam','ผมอาจเพิ่มเนื้อหาใหม่ให้ ICEY เวอร์ชันพกพาก่อนตรุษจีน ยังไม่ได้กำหนดเนื้อหาหรือวัน อยากเห็นอะไรบ้างครับ','แสดงความคิดเห็น']
+};
+if(q('#after-icey')){
+ const copy=afterCopy[localeKey];
+ if(copy)['title','copy','steam','plan','talk'].forEach((id,i)=>q('#after-'+id).textContent=copy[i]+(i===2?' ↗':i===4?' ↓':''));
+ if(localeKey.startsWith('zh'))q('.after-jump').textContent=localeKey==='zh'?'艾希：续 ↘':'艾希：續 ↘';
+ else q('.after-feature .outline').textContent='Lao Ma · Bilibili ↗';
+}
 const fileHelp=q('#file-help');
 if(fileHelp&&['en','ja'].includes(localeKey)){
  const [title,reason,more,...steps]=localeKey==='ja'?[
@@ -86,7 +107,7 @@ q('header .actions a').textContent='▶ Bilibili · '+(key==='zh'?'中文':key==
 document.addEventListener('click',event=>{
  const b=event.target.closest('button[data-video]');
  if(!b)return;
- q('dialog b').textContent=b.textContent;
+ d.querySelector('b').textContent=b.textContent;
  v.replaceChildren();
  v.src=root+b.dataset.video;
  if(b===trailer&&caption){
@@ -97,7 +118,7 @@ document.addEventListener('click',event=>{
  }
  d.showModal();v.play().catch(()=>{});
 });
-q('dialog button').onclick=()=>d.close();d.onclose=()=>{v.pause();v.replaceChildren();v.removeAttribute('src');v.load()};
+d.querySelector('button').onclick=()=>d.close();d.onclose=()=>{v.pause();v.replaceChildren();v.removeAttribute('src');v.load()};
 let turns=0;
 q('#back').onclick=()=>{q('#line').textContent=['「等等，右边。你刚才按的是左边。」','「这里真的没有隐藏结局。你怎么还按？」','「……好吧。你赢了。这次换我跟着你走。」'][turns++%3]};
 q('#next').onclick=()=>q('#line').textContent='「很好。现在，把剑握紧。」';
