@@ -1,0 +1,42 @@
+[
+  {
+    "name": "ICEY-1.0.0-PSP-Gate-Fix.zip",
+    "size": 1965895,
+    "sha": "e81297585de0103e74c59ea695ceaca9e3e6b003d1cbb94badb02440d642ad00"
+  },
+  {
+    "name": "ICEY-1.0.0-PSP-Lite-update-from-0.8.4.zip",
+    "size": 2636203,
+    "sha": "5bf7ea652b7dac05afbd8fb3d3643a54a716413edaa880bb7c0ae262258c0b3f"
+  },
+  {
+    "name": "ICEY-1.0.0-PSP-Lite.zip",
+    "size": 364095930,
+    "sha": "10973507a3f0fb0f46a8e9f1eadcf85f6419f29c32d3ce54ed77a556bee7f99b"
+  },
+  {
+    "name": "ICEY-1.0.0-PSP-update-from-0.8.4.zip",
+    "size": 2636203,
+    "sha": "5bf7ea652b7dac05afbd8fb3d3643a54a716413edaa880bb7c0ae262258c0b3f"
+  },
+  {
+    "name": "ICEY-1.0.0-PSP.zip",
+    "size": 613384563,
+    "sha": "7541650eaefa51b515179253efe3cf24d51d0cacc131eea9a8ddc2ed7ae26cc0"
+  },
+  {
+    "name": "ICEY-1.0.0-Vita.vpk",
+    "size": 613522760,
+    "sha": "7baeb63229f2bbb0b801b9bf859d06fb1ea199010204e92c90d84a797f8bc37c"
+  },
+  {
+    "name": "Vita-LiveArea/ICEY-1.0.0-Vita-EN.vpk",
+    "size": 613522601,
+    "sha": "3fefc9a3a101d089161d42be19c12f3ee15b03f7a724df0f70b8ddc13d9a5309"
+  },
+  {
+    "name": "Vita-LiveArea/ICEY-1.0.0-Vita-JA.vpk",
+    "size": 613522588,
+    "sha": "a801189fee98c615c757dcee3d2e18b95d7e138086d460c916f914909d3c6537"
+  }
+]
