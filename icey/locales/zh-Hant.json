@@ -1,0 +1,12 @@
+{
+  "game":"遊戲","controls":"操作","download":"下載","comments":"留言","question":"誰在說話？",
+  "voice":"耳邊的聲音說，往右走。<br>可按鍵在你手裡。","arrow":"「接下來，請按箭頭所指的方向前進。」",
+  "back":"← 偏要回頭","follow":"跟著走 →","story":"聽他的，還是聽你的？","intro":"從培養艙裡醒來，提劍，向右。",
+  "pocket":"還沒進遊戲，托爾就打過來了。","language":"語言設定","which":"你用哪台掌機？",
+  "downloadText":"免費個人移植 · 已合併浮橋開關、隱藏門和戰鬥封牆修復。",
+  "gate":"登入並在本頁發表公開評論後即可下載。","faq":"卡在這裡了？","speak":"這次換你說。",
+  "share":"分享你的掌機、通關路線或遇到的問題。","mobile":"手機四鍵","classic":"經典","swap":"互換",
+  "psp":"PSP 實機","vita":"PS Vita 原生","updates":"舊版更新","pspLite":"PSP 精簡整包",
+  "pspFull":"PSP 完整整包","fix":"V1.0.0 · 浮橋與隱藏門修復","updateLite":"0.8.4 精簡版更新",
+  "updateFull":"0.8.4 完整版更新","coverCN":"中文封面","coverEN":"英文封面","coverJP":"日文封面","free":"免費個人移植"
+}
