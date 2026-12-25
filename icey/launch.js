@@ -47,11 +47,30 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches){mini.autoplay=false;mi
 function label(){loop.textContent=mini.paused?'播放动图 ▶':'暂停动图 Ⅱ'}
 mini.onplay=mini.onpause=label;label();
 loop.onclick=()=>mini.paused?mini.play():mini.pause();
-function bindVideos(){document.querySelectorAll('[data-video]').forEach(b=>b.onclick=()=>{
- q('dialog b').textContent=b.textContent;v.src=root+b.dataset.video;d.showModal();v.play().catch(()=>{});
-});}
-q('dialog button').onclick=()=>d.close();d.onclose=()=>{v.pause();v.removeAttribute('src');v.load()};
-bindVideos();
+const trailer=q('header [data-video]');
+const subs={ko:'한국어',fr:'Français',de:'Deutsch',es:'Español',pt:'Português',it:'Italiano',pl:'Polski',ru:'Русский',tr:'Türkçe',th:'ไทย','zh-Hant':'繁體中文'};
+const key=/^zh-(tw|mo|hk|hant)/.test(language)?'zh-Hant':localeKey;
+const caption=subs[key]?(key==='pt'?'pt-BR':key):null;
+const audio=key==='en'||key==='ja'?key:'zh';
+trailer.dataset.video=audio+'.mp4';
+const pvLabels={en:'English trailer',ja:'日本語版トレーラー',zh:'中文宣传片','zh-Hant':'中文預告片 · 繁體字幕',ko:'중국어 예고편 · 한국어 자막',fr:'Bande-annonce · VOSTFR',de:'Trailer · Deutsche Untertitel',es:'Tráiler · Subtítulos en español',pt:'Trailer · Legendas em português',it:'Trailer · Sottotitoli italiani',pl:'Zwiastun · Polskie napisy',ru:'Трейлер · Русские субтитры',tr:'Fragman · Türkçe altyazı',th:'ตัวอย่าง · คำบรรยายไทย'};
+trailer.firstChild.textContent='▶ '+(pvLabels[key]||'中文宣传片')+'　';
+q('header .actions a').textContent='▶ Bilibili · '+(key==='zh'?'中文':key==='zh-Hant'?'中文':key==='ja'?'中国語':'ZH');
+document.addEventListener('click',event=>{
+ const b=event.target.closest('button[data-video]');
+ if(!b)return;
+ q('dialog b').textContent=b.textContent;
+ v.replaceChildren();
+ v.src=root+b.dataset.video;
+ if(b===trailer&&caption){
+  const track=document.createElement('track');
+  Object.assign(track,{kind:'subtitles',label:subs[key],srclang:caption,default:true,src:root+'sub/'+caption+'.vtt'});
+  v.append(track);
+  track.track.mode='showing';
+ }
+ d.showModal();v.play().catch(()=>{});
+});
+q('dialog button').onclick=()=>d.close();d.onclose=()=>{v.pause();v.replaceChildren();v.removeAttribute('src');v.load()};
 let turns=0;
 q('#back').onclick=()=>{q('#line').textContent=['「等等，右边。你刚才按的是左边。」','「这里真的没有隐藏结局。你怎么还按？」','「……好吧。你赢了。这次换我跟着你走。」'][turns++%3]};
 q('#next').onclick=()=>q('#line').textContent='「很好。现在，把剑握紧。」';
