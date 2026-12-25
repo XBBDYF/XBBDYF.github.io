@@ -1,4 +1,5 @@
-const group = '1138895242';
+const group = '1137591126';
+const invite = 'https://qm.qq.com/q/nx7U2W4hRC';
 const release = process.env.SHOTTRICK_RELEASE ?? 'https://github.com/XBBDYF/XBBDYF.github.io/releases/download/shottrick-beta-0.1.9/ShotTrick-PSP-beta-0.1.9.zip';
 const api = process.env.COMMENTS_API ?? 'https://101.34.205.78';
 if (release && !/^https:\/\/github\.com\/XBBDYF\/[\w.-]+\/releases\/download\/[\w.-]+\/[\w.-]+\.zip$/i.test(release)) throw Error('Expected GitHub release ZIP');
@@ -10,4 +11,4 @@ function mount(html, prefix, topic, hash, anchor='</main>'){
   return html.replace('</head>',`<link rel="stylesheet" href="${css}"><script defer src="${tools}"></script><script defer src="${js}"></script></head>`)
     .replace(anchor,`<div id="discussion" data-topic="${topic}" data-api="${api}" hidden></div>`+anchor);
 }
-module.exports={mount,release,group};
+module.exports={mount,release,group,invite};

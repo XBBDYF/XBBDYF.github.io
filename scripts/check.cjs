@@ -15,12 +15,13 @@ for(const file of files){
  for(const [,url] of html.matchAll(/(?:href|src|poster)="([^"]+)"/g)){
   if(/^(?:https?:|mailto:|data:|tel:)/.test(url))continue;
   const [pathname,fragment]=url.split('#');
-  const target=path.resolve(root,path.dirname(file),decodeURIComponent(pathname.split('?')[0]||path.basename(file)));
+  const target=path.resolve(root,pathname.startsWith('/')?'.':path.dirname(file),decodeURIComponent(pathname.split('?')[0].replace(/^\//,'')||(pathname==='/'?'.':path.basename(file))));
   assert.ok(target===root||target.startsWith(root+path.sep),`Outside root: ${url}`);
   assert.ok(fs.existsSync(target),`${file}: missing ${url}`);
   if(fragment){
    let anchorTarget=target;
    if(fs.statSync(target).isDirectory())anchorTarget=path.join(target,'index.html');
+   if(anchorTarget===path.join(root,'icey','index.html'))anchorTarget=path.join(root,'icey','launch.html');
    const contents=fs.readFileSync(anchorTarget,'utf8');
    assert.ok(contents.includes(`id="${fragment}"`),`${file}: missing anchor ${url}`);
   }
@@ -65,9 +66,9 @@ for(const l of locales){
    const direct=!!release&&!l.startsWith('zh');
    assert.equal(html.includes('data-unlock'),direct);
    assert.equal(html.includes('data-reward'),direct);
-   assert.equal(html.includes('<strong>1138895242</strong>'),!direct);
+   assert.equal(html.includes('<strong>1137591126</strong>'),!direct);
    if(release)assert.ok(!html.includes(release));
-   if(direct)assert.ok(html.includes('data-release')&&!html.includes('QQ'),l+' GitHub download text');
+   if(direct)assert.ok(html.includes('data-release')&&!html.includes('class="ticket"'),l+' GitHub download text');
    assert.ok(!html.includes('1103558445'));
    assert.ok(html.includes('PSP/GAME/SHOTTRIK/EBOOT.PBP'));
   }else{
