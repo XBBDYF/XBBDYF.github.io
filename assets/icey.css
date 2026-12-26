@@ -197,3 +197,11 @@ html:has(#icey[open]){overflow:hidden}
  #icey .mi-head strong span{display:inline-block;animation:mi-heart 1.4s ease-in-out infinite}
  @keyframes mi-heart{50%{transform:scale(1.22)}}
 }
+
+#icey .mi-top a{min-width:0}
+#icey .mi-top .dismiss{flex:none}
+@media(max-width:680px){
+ #icey .mi-top a{display:grid;grid-template-columns:32px 1fr;gap:2px 8px}
+ #icey .mi-top img{grid-row:1/3}
+ #icey .mi-top small{display:block;font:600 clamp(10px,2.8vw,12px)/1.4 monospace}
+}

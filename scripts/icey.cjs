@@ -35,7 +35,7 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const {group,invite}=require('./community.cjs');
  const modal=`<a href="${href}" id="new-ice"><img width="48" height="48" loading="lazy" alt="" src="/icey/preview/vita-icon.png"><span><small>NEW GAME</small>${label} ↗</span></a>
  <dialog id="icey" class="mi-room" aria-labelledby="miside-title">
- <div class="mi-top"><a href="${href}#download"><img width="48" height="48" loading="lazy" alt="" src="/icey/preview/vita-icon.png"><b>${download} ↗</b><small>PS Vita v1.0.1</small></a><button type="button" class="dismiss" aria-label="${close}" autofocus>×</button></div>
+ <div class="mi-top"><a href="${href}#download"><img width="48" height="48" loading="lazy" alt="" src="/icey/preview/vita-icon.png"><b>${download} ↗</b><small>PSP v1.0.0 · PS Vita v1.0.1</small></a><button type="button" class="dismiss" aria-label="${close}" autofocus>×</button></div>
  <div class="mi-scene">
  <img width="1280" height="720" loading="lazy" class="mi-photo" src="${url('miside-room.webp')}" alt=""><img width="1280" height="720" loading="lazy" class="mi-photo mi-night" src="${url('miside-dark.webp')}" alt="">
  <div class="mi-brand"><small>♥　${next}</small><h2 id="miside-title">MiSide</h2><b>${zh?'米塔　/　':''}PSP + PS Vita</b></div>
