@@ -4,7 +4,7 @@
   const {api,topic}=root.dataset;
   const local=location.hostname==='127.0.0.1';
   if(!api&&!local)return;
-  const lang=document.documentElement.lang;
+  const lang=root.dataset.lang||document.documentElement.lang;
   const labels={
     zh:'留言板|评论区|昵称|说点什么吧…|图片或视频|发送|回复|更多|暂时没有留言，来打个招呼吧。|操作失败，请重试',
     'zh-Hant':'留言板|留言區|暱稱|想說點什麼？|圖片或影片|傳送|回覆|更多|還沒有留言，來打聲招呼吧。|操作失敗，請重試',
@@ -108,6 +108,7 @@
   const reward=document.querySelector('[data-reward]');
   let attempt=0;
   async function checkDownload(jump=false){
+    if(topic==='post-10')document.dispatchEvent(new CustomEvent('addiction-access',{detail:{jump,member:token?member.dataset.name:''}}));
     if(topic==='icey'||topic==='post-icey')document.dispatchEvent(new CustomEvent('icey-access',{detail:{jump,member:token?member.dataset.name:''}}));
     if(!gate||!reward||topic!=='shottrick')return;
     const seq=++attempt,link=reward.querySelector('[data-release]');

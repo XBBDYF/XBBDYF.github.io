@@ -136,7 +136,7 @@ ${detect}${home?themeInit:''}${css(p)}${game?`<link rel="stylesheet" href="${p}a
  const ice=require('./icey.cjs')(p,hash,lang);
  const spotlight=`<section class="block" id="projects">
  <div class="sect"><h2>${t.projects}</h2><small>PROJECTS</small></div>
- ${ice?.card||""}<div class="spotlight">
+ ${ice?.card||""}<a href="${p}addiction/index.html?lang=${lang}" style="display:block;margin:18px 0;padding:20px;background:#101730;color:#90edff;border-radius:12px">FU HUA · [A]ddiction　/　PSP-1000　▶ 540p ↗</a><div class="spotlight">
  ${[[t.game,t.title,'shottrick/index.html','feature'],[t.app,'MELODY · '+t.music,p+'project/psp.html','disc'],[t.story,t.note,p+'posts/7.html','wave']].map(([kind,name,href,style],i)=>`<article class="focus ${style}">
  <a href="${href}"><div class="still"><div class="visual"></div>${i===1?'<strong>MELODY<small>MUSIC PLAYER</small></strong>':''}${i===2?'<span class="xmb" aria-hidden="true">△ ○ × □</span>':''}</div>
  <div class="caption"><small>${kind} <i></i> PSP</small><h3>${name} ${icon('open')}</h3></div></a>

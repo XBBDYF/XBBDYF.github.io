@@ -70,3 +70,10 @@ write('feed.xml',`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><chan
 console.log(`Built index.html, ${articles.length} static posts, feed.xml. Browser Markdown dependencies: 0.`);
 console.log('Home HTML:', Buffer.byteLength(read('index.html')), 'bytes');
 if (!manifest.avatar) console.warn('Images: originals in use; run the image optimizer then rebuild.');
+
+write('addiction/index.html',require('./community.cjs').mount(`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fu Hua · [A]ddiction — PSP-1000 | XBBDYF</title>
+<meta name="description" content="Fu Hua in real-time 3D on PSP-1000. Performance, emulator film and PSP build.">
+<meta property="og:image" content="https://xbbdyf.github.io/articles/images/psp035-close.png">
+</head><body class="fu-page"><main><div id="fu"><h1>Fu Hua · [A]ddiction</h1><a href="../posts/10.html">PSP-1000 ↗</a></div></main></body></html>`,'../','post-10',hash));
