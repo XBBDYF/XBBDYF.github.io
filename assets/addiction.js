@@ -24,12 +24,30 @@ const lang=[...(!article?[document.documentElement.lang]:[]),wanted,/^zh/i.test(
 const [,hook,intro,note,lock,get,offline,real,thanks,install,pin]=copy[lang].split('|');
 const url='/addiction/?lang='+lang,post='/posts/10.html?lang='+lang;
 if(!article){
- try{if(sessionStorage.getItem('fu-dismiss'))return}catch{}
+ const key='fu-dismiss:'+location.pathname;
+ try{if(sessionStorage.getItem(key))return}catch{}
  const box=document.createElement('aside');
  box.className='fu-pop';box.lang=lang;
- box.innerHTML=`<a href="${url}"><small>PSP-1000　/　[A]ddiction</small>${hook} ↗</a><button aria-label="×">×</button>`;
- box.querySelector('button').onclick=()=>{box.remove();sessionStorage.setItem('fu-dismiss','1')};
- document.body.append(box);return;
+ box.innerHTML=`<video muted loop playsinline preload="none" aria-hidden="true" poster="/addiction/cover.webp"></video><a href="${url}"><small>PSP-1000　/　[A]ddiction</small>${hook} ↗</a><button aria-label="×">×</button>`;
+ document.body.append(box);
+ const clip=box.querySelector('video'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+ clip.muted=true;
+ function update(){
+   if(document.hidden||motion.matches||navigator.connection?.saveData||!box.offsetWidth){clip.pause();return}
+   if(!clip.src)clip.src='/addiction/loop.mp4';
+   clip.play().catch(()=>{});
+ }
+ const observer=new ResizeObserver(update);
+ observer.observe(box);
+ document.addEventListener('visibilitychange',update);
+ motion.addEventListener('change',update);
+ box.querySelector('button').onclick=()=>{
+   observer.disconnect();clip.pause();box.remove();
+   document.removeEventListener('visibilitychange',update);
+   motion.removeEventListener('change',update);
+   try{sessionStorage.setItem(key,'1')}catch{}
+ };
+ return;
 }
 root.dataset.lang=lang;
 const gate=document.createElement('div');
@@ -43,7 +61,7 @@ if(project){
  <section><small>01　/　${real}　 •　PSP-1000　 •　2.736 – 196.397 s</small>
  <div class="fu-bars"><div>v0.3.2　16.24 FPS</div><div>v0.3.4　21.92 FPS</div></div></section>
  <section id="film"><small>02　/　${offline}　 •　540p60</small> <a href="https://www.bilibili.com/video/BV1ymUrzwEqR/">Bilibili 1080p ↗</a>
- <video controls playsinline preload="none" poster="../articles/images/psp035-blue.png" src="preview.mp4"></video></section>
+ <video controls playsinline preload="none" poster="cover.webp" src="preview.mp4"></video></section>
  <section id="build"><small>📌　XBBDYF　 /　${pin}</small><p>${thanks}</p><button id="fu-share">↗　XBBDYF.github.io/addiction/</button></section>`;
  const share=project.querySelector('#fu-share');
  share.onclick=async()=>{

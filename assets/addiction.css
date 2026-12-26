@@ -4,7 +4,7 @@
 .fu-page select{font:inherit;color:inherit;background:#11182c;border:1px solid #47547a;padding:4px 12px;border-radius:8px}
 #fu a,.fu-pop a,.fu-gate a{color:#85eaff;text-decoration:none;font-weight:750;display:inline-block}
 #fu a:hover,.fu-gate a:hover{text-decoration:underline}
-#fu header{background:linear-gradient(90deg,#0c142bf7 5%,#101730ef 36%,transparent 73%),url(../articles/images/psp035-close.png) right center/72% auto no-repeat,#101730;padding:6% 4%;border-radius:16px;border:1px solid #304260}
+#fu header{background:linear-gradient(90deg,#0c142bf7 5%,#101730ef 36%,transparent 73%),url(../addiction/cover.webp) right center/72% auto no-repeat,#101730;padding:6% 4%;border-radius:16px;border:1px solid #304260}
 #fu h1{font:bold italic clamp(42px,8vw,110px)/1 system-ui;letter-spacing:-.065em;margin:.2em 0}
 #fu i{color:#90e8ff}
 #fu header p,#fu h2{max-width:48%;line-height:1.55;margin:16px 0}
@@ -18,13 +18,13 @@
 #fu #build p{margin:6px 0}
 .fu-gate{margin:18px 0;overflow-wrap:anywhere;font:16px/1.6 system-ui}
 .fu-gate a:first-child{display:block;font-size:clamp(20px,2.4vw,30px);line-height:1.4;color:#94edff}
-.fu-pop{position:fixed;z-index:80;right:18px;bottom: max(22px,env(safe-area-inset-bottom));width:min(340px,90vw);background:linear-gradient(90deg,#090f24 15%,#111831ed 52%,#10193311),url(../articles/images/psp035-close.png) 70px 30%/cover;border:1px solid #6889be;border-radius:16px;box-shadow:0 12px 35px #02071966;overflow:hidden;text-align:left}
+.fu-pop{position:fixed;z-index:80;right:18px;bottom: max(22px,env(safe-area-inset-bottom));width:min(340px,90vw);background:#090f24;border:1px solid #6889be;border-radius:16px;box-shadow:0 12px 35px #02071966;overflow:hidden;text-align:left}
 .fu-pop a{box-sizing:border-box;width:100%;padding:18px 29% 18px 16px;color:white;font:bold 18px/1.4 system-ui;text-shadow:0 1px 4px #000}
 .fu-pop small{display:block;font-size:12px;color:#90edff;margin-bottom:6px}
 .fu-pop button{position:absolute;top:4px;right:4px;background:#091223cb;color:white;font:22px/32px system-ui;border:0;border-radius:50%;width:34px;cursor:pointer}
 body:has(dialog[open]) .fu-pop,body:has(#discussion:focus-within) .fu-pop{display:none}
 @media(max-width:740px){
-#fu header{background:linear-gradient(0deg,#101730 0 calc(100% - 43vw),transparent calc(100% - 20vw)),url(../articles/images/psp035-close.png) center top/100% auto no-repeat;padding:39vw 5% 6%}
+#fu header{background:linear-gradient(0deg,#101730 0 calc(100% - 43vw),transparent calc(100% - 20vw)),url(../addiction/cover.webp) center top/100% auto no-repeat;padding:39vw 5% 6%}
 #fu header p,#fu h2{max-width:none}
 .fu-pop{bottom:12px;right:5vw}
 .fu-pop a{font-size:15px;padding-block:12px}
@@ -32,3 +32,20 @@ body:has(dialog[open]) .fu-pop,body:has(#discussion:focus-within) .fu-pop{displa
 
 #fu-share{font:600 15px system-ui;cursor:pointer;background:none;color:#85eaff;padding:8px 0;border:none;overflow-wrap:anywhere;max-width:100%}
 #fu h2{text-wrap:balance}
+
+a.fu-banner{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;margin:20px 0;padding:4%;min-height:clamp(170px,24vw,320px);border-radius:20px;background:linear-gradient(90deg,#090f22 10%,#101731ed 33%,transparent 75%),url(/addiction/banner.webp) right 16%/78% auto no-repeat,#090f22;color:white;text-decoration:none}
+.fu-banner small{font:700 clamp(10px,1.25vw,15px) monospace;color:#91ebff}
+.fu-banner strong{font:italic 850 clamp(32px,6.8vw,92px)/1 system-ui;letter-spacing:-.065em}
+.fu-banner span{border:1px solid #ffffff55;border-radius:24px;background:#02061788;font:bold 12px system-ui;padding:7px 12px}
+.fu-banner:hover span{background:#90edff;color:#080c19}
+.fu-pop video{position:absolute;inset:0 0 0 auto;width:58%;height:100%;max-width:none;object-fit:cover;object-position:center top;pointer-events:none;border-radius:0}
+.fu-pop a{position:relative;display:block;padding-right:43%;background:linear-gradient(90deg,#090f24 42%,#090f24ce 51%,transparent 72%);min-height:110px}
+.fu-pop button{z-index:1}
+.fu-pop small{letter-spacing:0}
+.fu-pop a{text-wrap:balance}
+body:has(#download:target) .fu-pop,body:has(#discussion:target) .fu-pop{display:none}
+@media(max-width:650px){
+ a.fu-banner{background-size:cover,cover;background-position:center,55% 20%;gap:9px}
+ .fu-banner span{font-size:10px;padding:6px 8px}
+ .fu-pop a{min-height:90px}
+}
