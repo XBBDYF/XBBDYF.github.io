@@ -39,10 +39,28 @@ if(!article){
  }
  const observer=new ResizeObserver(update);
  observer.observe(box);
+ // ICEY may insert its launch link asynchronously after loading the dialog.
+ const dock=new ResizeObserver(align);
+ let ice;
+ function align(){
+   const next=document.getElementById('new-ice');
+   if(next!==ice){
+     if(ice)dock.unobserve(ice);
+     ice=next;
+     if(ice)dock.observe(ice);
+   }
+   if(ice?.offsetHeight){
+     box.style.bottom='calc('+getComputedStyle(ice).bottom+' + '+(ice.offsetHeight+12)+'px)';
+   }else box.style.removeProperty('bottom');
+ }
+ const changes=new MutationObserver(align);
+ changes.observe(document.body,{childList:true});
+ dock.observe(document.documentElement);
+ align();
  document.addEventListener('visibilitychange',update);
  motion.addEventListener('change',update);
  box.querySelector('button').onclick=()=>{
-   observer.disconnect();clip.pause();box.remove();
+   changes.disconnect();dock.disconnect();observer.disconnect();clip.pause();box.remove();
    document.removeEventListener('visibilitychange',update);
    motion.removeEventListener('change',update);
    try{sessionStorage.setItem(key,'1')}catch{}
