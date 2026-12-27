@@ -108,6 +108,7 @@
   const reward=document.querySelector('[data-reward]');
   let attempt=0;
   async function checkDownload(jump=false){
+    if(topic==='post-puregirl')document.dispatchEvent(new CustomEvent('puregirl-access',{detail:{jump,member:token?member.dataset.name:''}}));
     if(topic==='post-10')document.dispatchEvent(new CustomEvent('addiction-access',{detail:{jump,member:token?member.dataset.name:''}}));
     if(topic==='icey'||topic==='post-icey')document.dispatchEvent(new CustomEvent('icey-access',{detail:{jump,member:token?member.dataset.name:''}}));
     if(!gate||!reward||topic!=='shottrick')return;

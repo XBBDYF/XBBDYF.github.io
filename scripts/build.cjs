@@ -39,6 +39,7 @@ function footer(prefix='') {
 // Keep publishing independent of the in-progress article interpreter.
 const avatar = manifest.avatar || {src:'tx.png',width:192,height:192};
 require('./studio.cjs').generate({write,hash,esc,siteUrl,articles,avatar});
+require('./puregirl.cjs').generate({write,hash});
 const dialogs=Object.fromEntries(require('./studio.cjs').locales.map(lang=>[lang,require('./icey.cjs')('/',hash,lang).dialog]));
 write('icey/miside.json',JSON.stringify({dialogs,css:hash('assets/icey.css'),js:hash('assets/icey.js')}));
 for (const a of articles) {

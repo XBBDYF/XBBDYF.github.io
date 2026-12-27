@@ -223,3 +223,17 @@ body.studio{background-size:100% 70vh}
  .night .visual{animation:reveal .86s ease-out}
  .night .slide-text{animation:arrival .62s ease-out}
 }
+
+a.pg-feature{display:block;margin:18px 0;border:1px solid #a6dcda;border-radius:20px;background:linear-gradient(90deg,#ecfffd 26%,transparent 60%),url(../puregirl/cast.webp) right center/69% auto no-repeat,#ecfffd;color:#104c54;text-decoration:none}
+.pg-feature div{padding:4%;display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.pg-feature small{font:700 clamp(11px,1.3vw,15px) monospace}
+.pg-feature strong{font:900 clamp(32px,5vw,70px)/1.2 system-ui;letter-spacing:-.05em;text-shadow:0 2px 5px white}
+.pg-feature span{font-weight:bold;font-size:14px}
+.pg-feature b{padding:8px 16px;background:#076169;border-radius:24px;font-size:13px;color:white}
+.pg-feature:hover b{background:#ae3655}
+@media(max-width:620px){
+a.pg-feature{background:linear-gradient(90deg,#ecfffd 20%,#ecfffde6 37%,transparent 75%),url(../puregirl/cast.webp) 70% top/cover}
+.pg-feature strong{font-size:clamp(22px,6.6vw,32px)}
+.pg-feature span{font-size:12px}
+.pg-feature b{font-size:11px}
+}
