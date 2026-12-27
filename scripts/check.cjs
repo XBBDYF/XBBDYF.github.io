@@ -66,7 +66,7 @@ for(const l of locales){
    const direct=!!release&&!l.startsWith('zh');
    assert.equal(html.includes('data-unlock'),direct);
    assert.equal(html.includes('data-reward'),direct);
-   assert.equal(html.includes('<strong>1137591126</strong>'),!direct);
+   assert.equal(html.includes('<strong>1139356634</strong>'),!direct);
    if(release)assert.ok(!html.includes(release));
    if(direct)assert.ok(html.includes('data-release')&&!html.includes('class="ticket"'),l+' GitHub download text');
    assert.ok(!html.includes('1103558445'));
