@@ -24,15 +24,21 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const label=tw?'艾希已發佈':zh?'艾希已发布':ja?'ICEY 配信開始':'ICEY is out';
  const href='/icey/?lang='+encodeURIComponent(lang);
  const card=`<a class="ice-card" href="${href}"><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${label}</small>${heading}<div class="ice-meter">PSP v1.0.0 · PS Vita v1.0.1</div><span class="ice-more">${label} ↗</span></div></a>`;
- const progress=4;
+ const progress=6;
  const phases={
-  'zh-Hans':'可行性分析中……','zh-Hant':'可行性分析中……',
-  en:'Assessing feasibility…',ja:'実現可能性を検討中…',ko:'실현 가능성 분석 중…',
-  de:'Machbarkeit wird geprüft…',fr:'Étude de faisabilité en cours…',
-  es:'Analizando la viabilidad…',pt:'Analisando a viabilidade…',
-  it:'Analisi di fattibilità in corso…',ru:'Оценка осуществимости…',
-  pl:'Analiza wykonalności w toku…',tr:'Fizibilite analizi sürüyor…',
-  th:'กำลังวิเคราะห์ความเป็นไปได้…'
+  'zh-Hans':'我发现了更好的 3D 优化方案……','zh-Hant':'我發現了更好的 3D 最佳化方案……',
+  en:'I found a better way to optimize 3D rendering…',
+  ja:'3D描画をもっと効率化する方法を見つけました……',
+  ko:'3D 렌더링을 더 효과적으로 최적화할 방법을 찾았어요…',
+  de:'Ich habe einen besseren Weg gefunden, das 3D-Rendering zu optimieren…',
+  fr:'J’ai trouvé une meilleure façon d’optimiser le rendu 3D…',
+  es:'Encontré una forma mejor de optimizar el renderizado 3D…',
+  pt:'Achei uma maneira melhor de otimizar a renderização 3D…',
+  it:'Ho trovato un modo migliore per ottimizzare il rendering 3D…',
+  ru:'Я нашёл способ лучше оптимизировать 3D-рендеринг…',
+  pl:'Znalazłem lepszy sposób na optymalizację renderowania 3D…',
+  tr:'3D görüntülemeyi optimize etmenin daha iyi bir yolunu buldum…',
+  th:'ผมเจอวิธีเพิ่มประสิทธิภาพการเรนเดอร์ 3D ที่ดีกว่าเดิมแล้ว…'
  };
  const phase=phases[lang]||phases[lang.split('-')[0]]||phases.en;
  const locale=zh?null:require('../icey/locales/'+(lang==='es-419'?'es':lang==='pt'?'pt-BR':lang)+'.json');
