@@ -24,8 +24,15 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const label=tw?'艾希已發佈':zh?'艾希已发布':ja?'ICEY 配信開始':'ICEY is out';
  const href='/icey/?lang='+encodeURIComponent(lang);
  const card=`<a class="ice-card" href="${href}"><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${label}</small>${heading}<div class="ice-meter">PSP v1.0.0 · PS Vita v1.0.1</div><span class="ice-more">${label} ↗</span></div></a>`;
+ const progress=4;
  const phases={
-  'zh-Hans':'筹备与验证中','zh-Hant':'籌備與驗證中',en:'Planning & feasibility checks',ja:'準備・検証中',ko:'준비 및 검증 중',de:'Planung und Prüfung',fr:'Préparation et vérification',es:'Preparación y pruebas',pt:'Preparação e análise',it:'Preparazione e verifica',ru:'Подготовка и проверка',pl:'Przygotowania i weryfikacja',tr:'Hazırlık ve inceleme',th:'กำลังเตรียมและตรวจสอบ'
+  'zh-Hans':'可行性分析中……','zh-Hant':'可行性分析中……',
+  en:'Assessing feasibility…',ja:'実現可能性を検討中…',ko:'실현 가능성 분석 중…',
+  de:'Machbarkeit wird geprüft…',fr:'Étude de faisabilité en cours…',
+  es:'Analizando la viabilidad…',pt:'Analisando a viabilidade…',
+  it:'Analisi di fattibilità in corso…',ru:'Оценка осуществимости…',
+  pl:'Analiza wykonalności w toku…',tr:'Fizibilite analizi sürüyor…',
+  th:'กำลังวิเคราะห์ความเป็นไปได้…'
  };
  const phase=phases[lang]||phases[lang.split('-')[0]]||phases.en;
  const locale=zh?null:require('../icey/locales/'+(lang==='es-419'?'es':lang==='pt'?'pt-BR':lang)+'.json');
@@ -42,9 +49,9 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  <button class="mi-light" type="button" aria-pressed="false" data-light="${tw?'開燈':zh?'开灯':ja?'点灯':'Light on'}"><span aria-hidden="true">☾</span> ${tw?'關燈':zh?'关灯':ja?'消灯':'Light off'}</button>
  <a class="mi-source" href="https://store.steampowered.com/app/2527500/MiSide/" target="_blank" rel="noopener">${tw?'原作畫面':zh?'原作画面':ja?'原作画面':'PC'} · Steam ↗</a></div>
  <div class="ice-info miside">
- <div class="mi-head"><strong><span aria-hidden="true">♥</span> ${phase}</strong><b>0%</b></div>
+ <div class="mi-head"><strong><span aria-hidden="true">♥</span> ${phase}</strong><b>${progress}%</b></div>
  <p>${note}</p>
- <div class="ice-track" style="--progress:0%" role="progressbar" aria-labelledby="miside-title" aria-valuenow="0" aria-valuetext="0% · ${phase}"><span><i></i></span></div>
+ <div class="ice-track" style="--progress:${progress}%" role="progressbar" aria-labelledby="miside-title" aria-valuenow="${progress}" aria-valuetext="${progress}% · ${phase}"><span><i></i></span></div>
  <div class="mi-scale" aria-hidden="true">${[0,25,50,75,100].map(n=>`<span style="left:${n}%">${n}%</span>`).join('')}</div>
  <div class="mi-contact"><div><a href="mailto:3415574663@qq.com">✉ 3415574663@qq.com</a><a href="${invite}" target="_blank" rel="noopener">${zh?'QQ 交流 6 群':'QQ #6'} · ${group} ↗</a></div>
  <button type="button" data-ice-close>${close} →</button></div></div></dialog>`;
