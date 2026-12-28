@@ -219,7 +219,29 @@ dialog.mi-view{padding:0;margin:auto;background:#171323;color:white;border:none;
 
 #icey .mi-stage div{grid-template-columns:2.55fr 1fr}
 #icey .mi-stage img{aspect-ratio:auto}
-@media(max-height:850px) and (min-width:620px){
- #icey .mi-scene{height:22vh;min-height:135px}
+#icey.mi-room{box-sizing:border-box;overflow-x:hidden;scrollbar-width:none}
+#icey.mi-room::-webkit-scrollbar{display:none}
+@media(min-width:620px){
+ #icey .mi-scene{height:clamp(164px,calc(92dvh - 620px),292px)}
+ #icey .mi-brand{top:38%}
+ #icey .mi-brand h2{font-size:clamp(42px,calc(19dvh - 106px),78px)}
+ #icey .mi-photo{object-position:50% 47%}
+}
+@media(max-height:880px) and (min-width:620px){
  #icey .mi-shots:not(.mi-stage) img{aspect-ratio:1.85;object-fit:cover}
+ #icey .mi-shots{margin-bottom:8px}
+ #icey .miside{padding-block:8px}
+ #icey .mi-scale{height:28px}
+ #icey .mi-contact{padding-top:7px}
+ #icey .mi-light{bottom:8px;padding:5px 12px}
+}
+@media(max-height:760px){
+ #icey.mi-room{max-height:96dvh}
+ #icey .mi-top{position:sticky;top:0;z-index:3}
+ #icey .mi-shots{margin-bottom:7px}
+ #icey .miside{padding-block:8px}
+ #icey .mi-scene{height:164px}
+ #icey .mi-brand{top:36%}
+ #icey .mi-brand h2{font-size:39px}
+ #icey .mi-light{bottom:8px;padding:5px 12px}
 }
