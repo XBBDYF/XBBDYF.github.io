@@ -31,7 +31,7 @@ module.exports=function createDiscussion(dir,port){
   const likeLimits=new Map();
   setInterval(()=>likeLimits.clear(),60000).unref();
   db.exec('CREATE TABLE IF NOT EXISTS miside_likes (device TEXT PRIMARY KEY) WITHOUT ROWID');
-  const recordLike=db.prepare('INSERT OR IGNORE INTO miside_likes(device) VALUES (?)');
+  const stats=require('./miside-stats.cjs')(db,dir);
   const countLikes=db.prepare('SELECT count(*) AS count FROM miside_likes');
   let pending=0;
   const uploading=new Set();
@@ -72,7 +72,7 @@ module.exports=function createDiscussion(dir,port){
         let id='';
         for await(const chunk of req)id+=chunk.toString('utf8');
         if(!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id))return send(400);
-        recordLike.run(digest(id));
+        stats.record(digest(id),ip,url);
         return send(200,countLikes.get());
       }
       const icey=process.env.ICEY_RELEASE_DIR;
@@ -131,6 +131,10 @@ module.exports=function createDiscussion(dir,port){
         return send(200,{release:require('./community.cjs').release,group:require('./community.cjs').group});
       }
       if(req.method==='GET'){
+        if(action==='admin'&&url.searchParams.get('view')==='miside'){
+          if(!user||!features.profile(user.name).admin)return send(403);
+          return send(200,stats.read(url));
+        }
         if(action)return action==='me'?send(200,{user:user&&features.profile(user.name)}):features.get(action,url,user,send);
         const revision=db.prepare('SELECT max(h.changed) stamp FROM moderation h JOIN messages m ON m.id=h.id WHERE m.topic=?').get(topic).stamp;
         if(url.searchParams.has('page')){
