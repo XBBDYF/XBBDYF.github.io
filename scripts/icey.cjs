@@ -24,27 +24,28 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const label=tw?'艾希已發佈':zh?'艾希已发布':ja?'ICEY 配信開始':'ICEY is out';
  const href='/icey/?lang='+encodeURIComponent(lang);
  const card=`<a class="ice-card" href="${href}"><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${label}</small>${heading}<div class="ice-meter">PSP v1.0.0 · PS Vita v1.0.1</div><span class="ice-more">${label} ↗</span></div></a>`;
- const progress=6;
- const phases={
-  'zh-Hans':'我发现了更好的 3D 优化方案……','zh-Hant':'我發現了更好的 3D 最佳化方案……',
-  en:'I found a better way to optimize 3D rendering…',
-  ja:'3D描画をもっと効率化する方法を見つけました……',
-  ko:'3D 렌더링을 더 효과적으로 최적화할 방법을 찾았어요…',
-  de:'Ich habe einen besseren Weg gefunden, das 3D-Rendering zu optimieren…',
-  fr:'J’ai trouvé une meilleure façon d’optimiser le rendu 3D…',
-  es:'Encontré una forma mejor de optimizar el renderizado 3D…',
-  pt:'Achei uma maneira melhor de otimizar a renderização 3D…',
-  it:'Ho trovato un modo migliore per ottimizzare il rendering 3D…',
-  ru:'Я нашёл способ лучше оптимизировать 3D-рендеринг…',
-  pl:'Znalazłem lepszy sposób na optymalizację renderowania 3D…',
-  tr:'3D görüntülemeyi optimize etmenin daha iyi bir yolunu buldum…',
-  th:'ผมเจอวิธีเพิ่มประสิทธิภาพการเรนเดอร์ 3D ที่ดีกว่าเดิมแล้ว…'
+ const progress=7;
+ const updates={
+  'zh-Hans':['测试程序','我试了一种新的 3D 优化方案，帧率一下子冲到了原来的六倍多！这对我来说是史诗级的进展。现在我正琢磨，怎么把它用到《米塔》和以后的移植里。'],
+  'zh-Hant':['測試程式','我試了一種新的 3D 最佳化方案，幀率一下子衝到原本的六倍多！這對我來說是史詩級的進展。現在我正研究怎麼把它用在《米塔》和之後的移植上。'],
+  en:['Test program','My new 3D optimization pushed the test program to over six times its original frame rate! That’s huge for me. I’m figuring out how to use it in MiSide and future ports.'],
+  ja:['テスト用プログラム','新しい3D最適化を試したら、フレームレートが一気に6倍以上に！ 自分にとっては大きな突破口です。今は『MiSide』や今後の移植にどう生かせるか考えています。'],
+  ko:['테스트 프로그램','새로운 3D 최적화 방법을 적용해 보니 프레임률이 6배 넘게 올랐어요! 제겐 엄청난 진전이에요. 미사이드와 앞으로의 이식 작업에 어떻게 활용할지 고민 중입니다.'],
+  de:['Testprogramm','Mit meiner neuen 3D-Optimierung lief das Testprogramm mit mehr als der sechsfachen Bildrate! Ein riesiger Schritt für mich. Jetzt tüftle ich daran, wie ich das für MiSide und weitere Portierungen nutzen kann.'],
+  fr:['Programme de test','Ma nouvelle optimisation 3D a plus que sextuplé la fréquence d’images du test ! C’est énorme pour moi. Je cherche comment l’appliquer à MiSide et à mes prochains portages.'],
+  es:['Programa de prueba','¡Mi nueva optimización 3D multiplicó por más de seis los FPS de la prueba! Para mí es un avance enorme. Estoy viendo cómo aplicarla a MiSide y a futuros ports.'],
+  pt:['Programa de teste','Com a nova otimização 3D, a taxa de quadros no teste passou de seis vezes a original! É um avanço enorme para mim. Estou estudando como usar isso em MiSide e nos próximos ports.'],
+  it:['Programma di test','Con la nuova ottimizzazione 3D ho più che sestuplicato gli FPS del test! Per me è un enorme passo avanti. Sto cercando di applicarla a MiSide e ai prossimi porting.'],
+  ru:['Тестовая программа','С новой оптимизацией 3D частота кадров в тесте выросла более чем в шесть раз! Для меня это огромный прорыв. Думаю, как применить этот метод в MiSide и будущих портах.'],
+  pl:['Program testowy','Dzięki nowej optymalizacji 3D liczba klatek w teście wzrosła ponad sześciokrotnie! To dla mnie wielki przełom. Pracuję nad tym, jak wykorzystać tę metodę w MiSide i kolejnych portach.'],
+  tr:['Test programı','Yeni 3D optimizasyonuyla testte kare hızı altı katın üzerine çıktı! Bu benim için dev bir adım. Şimdi bunu MiSide ve gelecek portlarda nasıl kullanabileceğimi araştırıyorum.'],
+  th:['โปรแกรมทดสอบ','ผมลองวิธีปรับแต่ง 3D แบบใหม่ เฟรมเรตในการทดสอบพุ่งเป็นกว่า 6 เท่าของเดิม! นี่เป็นก้าวสำคัญมากสำหรับผม ตอนนี้กำลังหาวิธีนำไปใช้กับ MiSide และเกมที่จะพอร์ตต่อไป']
  };
- const phase=phases[lang]||phases[lang.split('-')[0]]||phases.en;
+ const [test,note]=updates[lang]||updates[lang.split('-')[0]]||updates.en;
+ const phase=test+' · 20 → 133 FPS';
  const locale=zh?null:require('../icey/locales/'+(lang==='es-419'?'es':lang==='pt'?'pt-BR':lang)+'.json');
  const download=tw?'下載艾希':zh?'下载艾希':locale.download+' · ICEY';
  const next=tw?'我的下一個移植專案':zh?'我的下一个移植项目':ja?'次の移植プロジェクト':'NEXT PORT';
- const note=tw?'我想把《米塔》帶到 PSP 和 PS Vita 上。先看看兩台掌機能跑到哪一步。':zh?'我想把《米塔》带到 PSP 和 PS Vita 上。先看看两台掌机能跑到哪一步。':ja?'PSP と PS Vita でどこまで動かせるか、まずは検証から。':lang==='en'?'I want to bring MiSide to PSP and PS Vita. First, let’s see what each handheld can handle.':'MiSide · PSP / PS Vita';
  const {group,invite}=require('./community.cjs');
  const modal=`<a href="${href}" id="new-ice"><img width="48" height="48" loading="lazy" alt="" src="/icey/preview/vita-icon.png"><span><small>NEW GAME</small>${label} ↗</span></a>
  <dialog id="icey" class="mi-room" aria-labelledby="miside-title">
