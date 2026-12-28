@@ -59,7 +59,7 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  <p>${note}</p>
  <div class="ice-track" style="--progress:${progress}%" role="progressbar" aria-labelledby="miside-title" aria-valuenow="${progress}" aria-valuetext="${progress}% · ${phase}"><span><i></i></span></div>
  <div class="mi-scale" aria-hidden="true">${[0,25,50,75,100].map(n=>`<span style="left:${n}%">${n}%</span>`).join('')}</div>
- <div class="mi-contact"><div><a href="mailto:3415574663@qq.com">✉ 3415574663@qq.com</a><a href="${invite}" target="_blank" rel="noopener">${zh?'QQ 交流 6 群':'QQ #6'} · ${group} ↗</a></div>
+ <div class="mi-contact"><div><a href="mailto:3415574663@qq.com">✉ 3415574663@qq.com</a><a href="${invite}" target="_blank" rel="noopener">${zh?'QQ 交流 7 群':'QQ #7'} · ${group} ↗</a></div>
  <button type="button" data-ice-close>${close} →</button></div></div></dialog>`;
  return {card,dialog:modal.slice(modal.indexOf('<dialog')),wrap:html=>require('./christmas.cjs')(html,prefix,hash,lang).replace('</head>',`<link rel="stylesheet" href="${url('icey.css')}"><script defer src="${url('icey.js')}"></script></head>`).replace('</body>',modal+'</body>')};
 };

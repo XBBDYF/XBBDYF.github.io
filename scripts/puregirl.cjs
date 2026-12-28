@@ -50,8 +50,8 @@ function generate({hash,write}){
 ${ja?`<p id="status">ログインして、このページのコメント欄に投稿すると、最新版のダウンロードボタンが表示されます。</p>
 <a class="action" id="unlock" href="#discussion">コメント欄へ ↓</a>
 <a class="action" id="package" data-version="${version}" hidden download>v${version} 完全版　·　ZIP ↓</a>`:
-`<p>加入 PSP 网易云交流群（六群），在群文件中查找 <b>PureGirl-PSP-v${version}.zip</b>。中日文共用一个安装包。</p>
-<a class="action" href="${community.invite}" target="_blank" rel="noopener">加入 QQ 六群　${community.group} ↗</a>`}
+`<p>加入 PSP 网易云交流群（七群），在群文件中查找 <b>PureGirl-PSP-v${version}.zip</b>。中日文共用一个安装包。</p>
+<a class="action" href="${community.invite}" target="_blank" rel="noopener">加入 QQ 七群　${community.group} ↗</a>`}
 </section></main><footer>XBBDYF　 /　 洗不白的衣服　 ·　 <a href="mailto:3415574663@qq.com">3415574663@qq.com</a></footer></body></html>`;
  write('puregirl/'+path,community.mount(html,'../','post-puregirl',hash));
  }

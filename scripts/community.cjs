@@ -1,5 +1,5 @@
-const group = '1139356634';
-const invite = 'https://qm.qq.com/q/jnGHJ5SDxC';
+const group = '909559207';
+const invite = 'https://qm.qq.com/q/NxWeagPzGw';
 const release = process.env.SHOTTRICK_RELEASE ?? 'https://github.com/XBBDYF/XBBDYF.github.io/releases/download/shottrick-beta-0.1.9/ShotTrick-PSP-beta-0.1.9.zip';
 const api = process.env.COMMENTS_API ?? 'https://101.34.205.78';
 if (release && !/^https:\/\/github\.com\/XBBDYF\/[\w.-]+\/releases\/download\/[\w.-]+\/[\w.-]+\.zip$/i.test(release)) throw Error('Expected GitHub release ZIP');
