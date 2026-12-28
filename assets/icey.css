@@ -236,6 +236,9 @@ dialog.mi-view{padding:0;margin:auto;background:#171323;color:white;border:none;
  #icey .mi-light{bottom:8px;padding:5px 12px}
 }
 @media(max-height:760px){
+ #icey .mi-top{padding-block:4px}
+ #icey .mi-hardware img{margin-bottom:1px}
+ #icey .mi-shots div{margin-top:3px}
  #icey.mi-room{max-height:96dvh}
  #icey .mi-top{position:sticky;top:0;z-index:3}
  #icey .mi-shots{margin-bottom:7px}
@@ -254,3 +257,10 @@ dialog.mi-view{padding:0;margin:auto;background:#171323;color:white;border:none;
 #icey .mi-hardware button:last-of-type{right:-15px}
 #icey .mi-hardware button:disabled{visibility:hidden}
 #icey .mi-hardware a:focus-visible{outline-offset:-3px}
+#icey .mi-like{display:flex;align-items:center;gap:6px;background:var(--tint);color:var(--hot);border:1px solid var(--line);padding:4px 12px;margin:4px 0 8px;border-radius:20px;font:600 13px/1.4 system-ui;cursor:pointer}
+#icey .mi-like span:first-child{font-size:19px;line-height:1}
+#icey .mi-like:disabled,#icey .mi-like:hover{background:#b52260;color:white;opacity:1}
+#icey .mi-like:disabled{cursor:default}
+#icey .mi-like output{color:inherit;font-weight:bold}
+#icey .mi-like output:empty{display:none}
+@media(min-width:620px){#icey.mi-room .mi-scene{height:clamp(158px,calc(92dvh - 661px),292px)}}

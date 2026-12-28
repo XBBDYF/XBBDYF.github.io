@@ -28,6 +28,11 @@ module.exports=function createDiscussion(dir,port){
     LEFT JOIN moderation h ON h.id=m.id
     WHERE m.topic=? AND m.id<? AND coalesce(h.hidden,0)=0 ORDER BY m.id DESC LIMIT 41`);
   const limits=new Map();
+  const likeLimits=new Map();
+  setInterval(()=>likeLimits.clear(),60000).unref();
+  db.exec('CREATE TABLE IF NOT EXISTS miside_likes (device TEXT PRIMARY KEY) WITHOUT ROWID');
+  const recordLike=db.prepare('INSERT OR IGNORE INTO miside_likes(device) VALUES (?)');
+  const countLikes=db.prepare('SELECT count(*) AS count FROM miside_likes');
   let pending=0;
   const uploading=new Set();
   db.exec('CREATE TABLE IF NOT EXISTS recent_posts(fingerprint TEXT PRIMARY KEY,id INTEGER,created INTEGER)');
@@ -57,6 +62,19 @@ module.exports=function createDiscussion(dir,port){
       res.setHeader('Access-Control-Allow-Methods','GET,POST,OPTIONS');
       if(req.method==='OPTIONS')return send(204);
       const url=new URL(req.url,base);
+      if(url.pathname==='/api/likes/miside'){
+        if(req.method==='GET')return send(200,countLikes.get());
+        if(req.method!=='POST'||req.headers.origin!==origin)return send(403);
+        if(req.headers['content-length']!=='36')return send(400);
+        const ip=req.socket.remoteAddress;
+        likeLimits.set(ip,1+(likeLimits.get(ip)||0));
+        if(likeLimits.get(ip)>30)return send(429);
+        let id='';
+        for await(const chunk of req)id+=chunk.toString('utf8');
+        if(!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id))return send(400);
+        recordLike.run(digest(id));
+        return send(200,countLikes.get());
+      }
       const icey=process.env.ICEY_RELEASE_DIR;
       const iceFile=url.pathname.match(/^\/api\/download\/icey\/([0-7])$/);
       if(url.pathname.startsWith('/release/icey/')||iceFile||['/api/comments/icey','/api/download/icey'].includes(url.pathname)){

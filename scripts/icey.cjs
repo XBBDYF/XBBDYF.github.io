@@ -71,6 +71,16 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const download=tw?'下載艾希':zh?'下载艾希':locale.download+' · ICEY';
  const next=tw?'我的下一個移植專案':zh?'我的下一个移植项目':ja?'次の移植プロジェクト':'NEXT PORT';
  const {group,invite}=require('./community.cjs');
+ const likes={
+  'zh-Hans':'感兴趣的话，在这里点个赞吧！|谢谢支持，已点赞','zh-Hant':'感興趣的話，在這裡按個讚吧！|謝謝支持，已按讚',
+  en:'Interested? Leave a like!|Thanks for your like!',ja:'気になったら「いいね」！|いいね、ありがとう！',
+  ko:'관심 있다면 좋아요를 눌러 주세요!|좋아요 감사합니다!',fr:'Ça vous intéresse ? Un petit cœur !|Merci pour votre soutien !',
+  de:'Interessiert? Lass ein Herz da!|Danke für dein Herz!',es:'¿Te interesa? ¡Dale me gusta!|¡Gracias por tu apoyo!',
+  pt:'Curtiu? Deixe um like!|Valeu pelo apoio!',it:'Ti interessa? Lascia un mi piace!|Grazie per il supporto!',
+  ru:'Интересно? Ставьте лайк!|Спасибо за лайк!',pl:'Podoba Ci się? Zostaw serce!|Dzięki za wsparcie!',
+  tr:'İlgini çekti mi? Beğen!|Desteğin için teşekkürler!',th:'สนใจไหม กดถูกใจได้เลย!|ขอบคุณที่กดถูกใจ!'
+ };
+ const [ask,thanks]=(likes[lang]||likes[lang.split('-')[0]]||likes.en).split('|');
  const modal=`<a href="${href}" id="new-ice"><img width="48" height="48" loading="lazy" alt="" src="/icey/preview/vita-icon.png"><span><small>NEW GAME</small>${label} ↗</span></a>
  <dialog id="icey" class="mi-room" aria-labelledby="miside-title">
  <div class="mi-top"><a href="${href}#download"><img width="48" height="48" loading="lazy" alt="" src="/icey/preview/vita-icon.png"><b>${download} ↗</b><small>PSP v1.0.0 · PS Vita v1.0.1</small></a><button type="button" class="dismiss" aria-label="${close}" autofocus>×</button></div>
@@ -81,6 +91,7 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  <a class="mi-source" href="https://store.steampowered.com/app/2527500/MiSide/" target="_blank" rel="noopener">${tw?'原作畫面':zh?'原作画面':ja?'原作画面':'PC'} · Steam ↗</a></div>
  <div class="ice-info miside">
  <div class="mi-head"><strong><span aria-hidden="true">♥</span> ${phase}</strong><b>${progress}%</b></div>
+ <button type="button" class="mi-like" aria-pressed="false" data-thanks="${thanks}" data-api="${require('./community.cjs').api}"><span aria-hidden="true">♡</span> <span>${ask}</span> <output></output></button>
  <div class="ice-track" style="--progress:${progress}%" role="progressbar" aria-labelledby="miside-title" aria-valuenow="${progress}" aria-valuetext="${progress}% · ${phase}"><span><i></i></span></div>
  <div class="mi-scale" aria-hidden="true">${[0,25,50,75,100].map(n=>`<span style="left:${n}%">${n}%</span>`).join('')}</div>
  <section class="mi-shots mi-stage"><strong>${gameShots}</strong><div>${rooms.map((label,i)=>{

@@ -1,6 +1,47 @@
 (()=>{
   const box=document.getElementById('icey');
   if(!box?.showModal)return;
+  const like=box.querySelector('.mi-like');
+  if(like){
+    const key='miside.like.v1',endpoint=like.dataset.api+'/api/likes/miside';
+    const count=like.querySelector('output');
+    let busy=false;
+    function mark(){
+      like.disabled=true;
+      like.setAttribute('aria-pressed','true');
+      like.children[0].textContent='♥';
+      like.children[1].textContent=like.dataset.thanks;
+    }
+    async function sync(){
+      if(busy||!box.open)return;
+      busy=true;
+      try{
+        const id=localStorage.getItem(key);
+        if(id)mark();
+        const pending=id&&localStorage.getItem(key+'.sent')!==id;
+        const res=await fetch(endpoint,pending?{method:'POST',body:id}:{cache:'no-store'});
+        if(!res.ok)return;
+        const data=await res.json();
+        if(!Number.isSafeInteger(data.count))return;
+        if(pending)localStorage.setItem(key+'.sent',id);
+        count.textContent=data.count.toLocaleString();
+      }catch{}finally{busy=false}
+    }
+    like.onclick=async()=>{
+      const save=()=>{
+        if(!localStorage.getItem(key))localStorage.setItem(key,crypto.randomUUID());
+        mark();
+      };
+      try{
+        if(navigator.locks)await navigator.locks.request(key,save);else save();
+        if(busy)setTimeout(sync,800);else sync();
+      }catch{like.children[1].textContent='⚠ localStorage'}
+    };
+    window.addEventListener('storage',e=>{if(e.key===key&&e.newValue)mark()});
+    window.addEventListener('online',sync);
+    new MutationObserver(sync).observe(box,{attributes:true,attributeFilter:['open']});
+    try{if(localStorage.getItem(key))mark()}catch{}
+  }
   const strip=box.querySelector('.mi-hardware div');
   if(strip){
     const [back,forward]=box.querySelectorAll('.mi-hardware button');
