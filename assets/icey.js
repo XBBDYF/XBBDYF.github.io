@@ -23,7 +23,8 @@
       busy=true;
       try{
         if(id)mark();
-        const res=await fetch(endpoint,{method:pending?'POST':'GET',body:pending?id:undefined,cache:'no-store',signal:AbortSignal.timeout(10000),keepalive:true});
+        const stage=box.querySelector('.ice-track').getAttribute('aria-valuenow');
+        const res=await fetch(pending?endpoint+'?stage='+stage:endpoint,{method:pending?'POST':'GET',body:pending?id:undefined,cache:'no-store',signal:AbortSignal.timeout(10000),keepalive:true});
         if(!res.ok)throw Error();
         const data=await res.json();
         if(!Number.isSafeInteger(data.count)||data.count<0)throw Error();

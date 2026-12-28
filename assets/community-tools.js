@@ -131,8 +131,34 @@ window.communityTools=function(root,base,headers,refresh){
     history('inbox');
     if(name){panel.scrollIntoView({block:'center'});text.focus({preventScroll:true});}
   }
+  const statsTitle='米塔 · 点赞统计';
+  async function likeStats(before=0){
+    open('miside',statsTitle);
+    const v=version;
+    try{
+      const data=await request('admin?view=miside&before='+before);
+      if(v!==version)return;
+      const names=new Intl.DisplayNames(['zh-Hans'],{type:'region'});
+      const region=c=>c?names.of(c):'未知';
+      const time=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',dateStyle:'short',timeStyle:'medium',hour12:false});
+      const total=data.countries.reduce((s,row)=>s+row.n,0);
+      panel.append(button('刷新最新',()=>likeStats()),el('h3','累计 '+total+' 赞'),
+        el('p',data.countries.map(r=>region(r.country)+' '+r.n).join('　·　')),
+        el('small','按服务器收到点赞时的北京时间和页面进度记录。地区根据网络出口估算。旧记录缺失的资料显示为未知。'));
+      const table=el('table');
+      table.style.cssText='width:100%;font-size:13px;text-align:left;line-height:1.8';
+      const header=table.insertRow();
+      for(const t of ['序号','收到时间','国家或地区','进度'])header.append(el('th',t));
+      for(const r of data.items){
+        const row=table.insertRow();
+        for(const value of ['#'+r.id,r.received?time.format(r.received):'未知',region(r.country),r.stage==null?'未知':r.stage+'%'])row.insertCell().textContent=value;
+      }
+      panel.append(table);
+      if(data.more)panel.append(button('更早的点赞',()=>likeStats(data.items.at(-1).id)));
+    }catch{if(v===version)note.textContent=error}
+  }
   function moderate(filter=false){
-    open('admin',admin);panel.append(button(filter?all:reports,()=>moderate(!filter)));history('admin',filter);
+    open('admin',admin);panel.append(button(statsTitle,()=>likeStats()),button(filter?all:reports,()=>moderate(!filter)));history('admin',filter);
   }
   const inbox=button(dm,()=>compose());
   function identify(user,recovery){
@@ -143,7 +169,7 @@ window.communityTools=function(root,base,headers,refresh){
     if(user){
       inbox.textContent=dm+(user.unread?' ('+user.unread+')':'');
       tabs.append(inbox,button(generate,security));
-      if(user.admin)tabs.append(button(admin,()=>moderate()));
+      if(user.admin)tabs.append(button(admin,()=>moderate()),button(statsTitle,()=>likeStats()));
     }else tabs.append(button(forgot,security));
     if(recovery)showCode(recovery);
     root.classList.toggle('chat-signed',!!user);
