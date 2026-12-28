@@ -77,4 +77,4 @@ write('addiction/index.html',require('./community.cjs').mount(`<!doctype html>
 <title>Fu Hua · [A]ddiction — PSP-1000 | XBBDYF</title>
 <meta name="description" content="Fu Hua in real-time 3D on PSP-1000. Performance, emulator film and PSP build.">
 <meta property="og:image" content="https://xbbdyf.github.io/addiction/cover.webp">
-</head><body class="fu-page"><main><div id="fu"><h1>Fu Hua · [A]ddiction</h1><a href="../posts/10.html">PSP-1000 ↗</a></div></main></body></html>`,'../','post-10',hash));
+</head><body class="fu-page"><main><div id="fu"><h1>Fu Hua · [A]ddiction</h1><a href="../posts/10.html">PSP-1000 ↗</a></div></main><script defer src="../assets/fu-popup.js?v=${hash('assets/fu-popup.js')}"></script></body></html>`,'../','post-10',hash));

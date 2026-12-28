@@ -71,5 +71,5 @@
   const internal=document.referrer&&new URL(document.referrer).origin===location.origin;
   const navigation=performance.getEntriesByType('navigation')[0]?.type;
   const initial=location.hash==='#icey'||(!location.hash&&(navigation==='reload'||(!internal&&navigation!=='back_forward')));
-  if(initial)open();
+  if(initial||(!location.hash&&document.body.matches('.pg,.fu-page')))open();
 })();

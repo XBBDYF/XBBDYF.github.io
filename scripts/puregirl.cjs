@@ -1,6 +1,8 @@
 const community=require('./community.cjs');
 const version='0.6.2';
+const paused=true;
 function card(lang,p){
+ if(paused)return '';
  if(!['zh-Hans','zh-Hant','ja'].includes(lang))return '';
  const ja=lang==='ja',tw=lang==='zh-Hant';
  return `<a class="pg-feature" href="${p}puregirl/${ja?'ja.html':'index.html?lang=zh-Hans'}">
@@ -15,6 +17,12 @@ function generate({hash,write}){
  const t=(cn,jp)=>ja?jp:cn;
  const name=t('清纯少女','ピュアガール');
  const path=ja?'ja.html':'index.html';
+ if(paused){
+   const home=ja?'../ja/index.html':'../index.html?lang=zh-Hans';
+   const msg=t('清纯少女专页暂时关闭','ピュアガールのページは一時公開停止中です');
+   write('puregirl/'+path,require('./icey.cjs')('../',hash,lang).wrap(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${msg}</title><link rel="stylesheet" href="page.css"></head><body class="pg"><main style="text-align:center;padding:25vh 0"><small>XBBDYF / PSP</small><h1 style="font-size:clamp(22px,4vw,38px)">${msg}</h1><a class="action" href="${home}">← ${t('返回首页','ホームに戻る')}</a></main></body></html>`));
+   continue;
+ }
  const html=`<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
