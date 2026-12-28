@@ -216,3 +216,10 @@ dialog.mi-view{padding:0;margin:auto;background:#171323;color:white;border:none;
 .mi-view div{display:flex;align-items:center;gap:6px;padding:6px;font:14px system-ui}
 .mi-view span{text-align:center;flex:1}
 .mi-view button{width:42px;height:42px;border:0;border-radius:50%;color:white;background:#49374f;font:26px system-ui;cursor:pointer}
+
+#icey .mi-stage div{grid-template-columns:2.55fr 1fr}
+#icey .mi-stage img{aspect-ratio:auto}
+@media(max-height:850px) and (min-width:620px){
+ #icey .mi-scene{height:22vh;min-height:135px}
+ #icey .mi-shots:not(.mi-stage) img{aspect-ratio:1.85;object-fit:cover}
+}

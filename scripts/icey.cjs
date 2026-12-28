@@ -35,15 +35,23 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  th:'ภาพถ่ายจากเครื่อง PSP|เมนูหลัก|ความสำเร็จ|ลองชุด'
  };
  const [device,...shotLabels]=(shots[lang]||shots[lang.split('-')[0]]||shots.en).split('|');
- const phases={
-  'zh-Hans':'正在测试主页','zh-Hant':'正在測試主畫面',
-  en:'Testing the main menu',ja:'メインメニューをテスト中',ko:'메인 메뉴 테스트 중',
-  de:'Hauptmenü im Test',fr:'Test du menu principal en cours',
-  es:'Probando el menú principal',pt:'Testando o menu principal',
-  it:'Test del menu principale in corso',ru:'Тестирую главное меню',
-  pl:'Testuję menu główne',tr:'Ana menüyü test ediyorum',th:'กำลังทดสอบเมนูหลัก'
+ const stages={
+  'zh-Hans':'正在制作第一阶段内容|游戏截图|房间全景|书桌',
+  'zh-Hant':'正在製作第一階段內容|遊戲截圖|房間全景|書桌',
+  en:'Working on the first stage|Game screenshots|Apartment overview|Desk',
+  ja:'第1ステージを制作中|ゲーム画面|部屋の全景|デスク',
+  ko:'첫 번째 스테이지 제작 중|게임 화면|방 전체 모습|책상',
+  de:'Erste Spielphase in Arbeit|Spielbilder|Wohnung|Schreibtisch',
+  fr:'Première phase en développement|Captures du jeu|Appartement|Bureau',
+  es:'Creando la primera etapa|Capturas del juego|Apartamento|Escritorio',
+  pt:'Criando a primeira etapa|Capturas do jogo|Apartamento|Escrivaninha',
+  it:'Prima fase in lavorazione|Schermate di gioco|Appartamento|Scrivania',
+  pl:'Pracuję nad pierwszym etapem|Zrzuty z gry|Mieszkanie|Biurko',
+  ru:'Работаю над первым этапом|Скриншоты игры|Квартира|Стол',
+  tr:'İlk aşama hazırlanıyor|Oyun görüntüleri|Daire|Masa',
+  th:'กำลังสร้างเนื้อหาช่วงแรก|ภาพจากเกม|ภาพรวมห้อง|โต๊ะทำงาน'
  };
- const phase=phases[lang]||phases[lang.split('-')[0]]||phases.en;
+ const [phase,gameShots,...rooms]=(stages[lang]||stages[lang.split('-')[0]]||stages.en).split('|');
  const locale=zh?null:require('../icey/locales/'+(lang==='es-419'?'es':lang==='pt'?'pt-BR':lang)+'.json');
  const download=tw?'下載艾希':zh?'下载艾希':locale.download+' · ICEY';
  const next=tw?'我的下一個移植專案':zh?'我的下一个移植项目':ja?'次の移植プロジェクト':'NEXT PORT';
@@ -60,6 +68,10 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  <div class="mi-head"><strong><span aria-hidden="true">♥</span> ${phase}</strong><b>${progress}%</b></div>
  <div class="ice-track" style="--progress:${progress}%" role="progressbar" aria-labelledby="miside-title" aria-valuenow="${progress}" aria-valuetext="${progress}% · ${phase}"><span><i></i></span></div>
  <div class="mi-scale" aria-hidden="true">${[0,25,50,75,100].map(n=>`<span style="left:${n}%">${n}%</span>`).join('')}</div>
+ <section class="mi-shots mi-stage"><strong>${gameShots}</strong><div>${rooms.map((label,i)=>{
+ const src=url('miside-stage-'+i+'.png');
+ return `<a href="${src}"><img src="${src}" width="${i?480:1152}" height="${i?272:256}" alt="" loading="lazy"><span>${label}</span></a>`;
+ }).join('')}</div></section>
  <section class="mi-shots"><strong>${device}</strong><div>${shotLabels.map((label,i)=>`<a href="${url('miside-psp-'+i+'.webp')}"><img src="${url('miside-psp-'+i+'-sm.webp')}" width="480" height="360" alt="" loading="lazy"><span>${label}</span></a>`).join('')}</div></section>
  <div class="mi-contact"><div><a href="mailto:3415574663@qq.com">✉ 3415574663@qq.com</a><a href="${invite}" target="_blank" rel="noopener">${zh?'QQ 交流 7 群':'QQ #7'} · ${group} ↗</a></div>
  <button type="button" data-ice-close>${close} →</button></div></div></dialog>`;
