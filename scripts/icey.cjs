@@ -24,7 +24,17 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const label=tw?'艾希已發佈':zh?'艾希已发布':ja?'ICEY 配信開始':'ICEY is out';
  const href='/icey/?lang='+encodeURIComponent(lang);
  const card=`<a class="ice-card" href="${href}"><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${label}</small>${heading}<div class="ice-meter">PSP v1.0.0 · PS Vita v1.0.1</div><span class="ice-more">${label} ↗</span></div></a>`;
- const progress=8;
+ const progress=10;
+ const shots={
+ 'zh-Hans':'PSP 真机实拍|主菜单|成就|服装试穿','zh-Hant':'PSP 實機拍攝|主選單|成就|服裝試穿',
+ en:'On PSP hardware|Main menu|Achievements|Outfit preview',ja:'PSP 実機撮影|メインメニュー|実績|衣装の試着',ko:'PSP 실기 사진|메인 메뉴|도전 과제|의상 미리보기',
+ fr:'Sur PSP|Menu principal|Succès|Essayage',de:'Auf der PSP|Hauptmenü|Erfolge|Anprobe',
+ es:'En una PSP real|Menú principal|Logros|Vestuario',pt:'No PSP real|Menu principal|Conquistas|Provador',
+ it:'Su PSP|Menu principale|Obiettivi|Costumi',pl:'Zdjęcia z PSP|Menu główne|Osiągnięcia|Przymierzalnia',
+ ru:'Фото с PSP|Главное меню|Достижения|Примерка',tr:'PSP’de çekildi|Ana menü|Başarımlar|Kıyafetler',
+ th:'ภาพถ่ายจากเครื่อง PSP|เมนูหลัก|ความสำเร็จ|ลองชุด'
+ };
+ const [device,...shotLabels]=(shots[lang]||shots[lang.split('-')[0]]||shots.en).split('|');
  const phases={
   'zh-Hans':'正在测试主页','zh-Hant':'正在測試主畫面',
   en:'Testing the main menu',ja:'メインメニューをテスト中',ko:'메인 메뉴 테스트 중',
@@ -50,6 +60,7 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  <div class="mi-head"><strong><span aria-hidden="true">♥</span> ${phase}</strong><b>${progress}%</b></div>
  <div class="ice-track" style="--progress:${progress}%" role="progressbar" aria-labelledby="miside-title" aria-valuenow="${progress}" aria-valuetext="${progress}% · ${phase}"><span><i></i></span></div>
  <div class="mi-scale" aria-hidden="true">${[0,25,50,75,100].map(n=>`<span style="left:${n}%">${n}%</span>`).join('')}</div>
+ <section class="mi-shots"><strong>${device}</strong><div>${shotLabels.map((label,i)=>`<a href="${url('miside-psp-'+i+'.webp')}"><img src="${url('miside-psp-'+i+'-sm.webp')}" width="480" height="360" alt="" loading="lazy"><span>${label}</span></a>`).join('')}</div></section>
  <div class="mi-contact"><div><a href="mailto:3415574663@qq.com">✉ 3415574663@qq.com</a><a href="${invite}" target="_blank" rel="noopener">${zh?'QQ 交流 7 群':'QQ #7'} · ${group} ↗</a></div>
  <button type="button" data-ice-close>${close} →</button></div></div></dialog>`;
  return {card,dialog:modal.slice(modal.indexOf('<dialog')),wrap:html=>require('./christmas.cjs')(html,prefix,hash,lang).replace('</head>',`<link rel="stylesheet" href="${url('icey.css')}"><script defer src="${url('icey.js')}"></script></head>`).replace('</body>',modal+'</body>')};

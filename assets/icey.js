@@ -1,6 +1,38 @@
 (()=>{
   const box=document.getElementById('icey');
   if(!box?.showModal)return;
+  const shots=[...box.querySelectorAll('.mi-shots a')];
+  if(shots.length){
+    const viewer=document.createElement('dialog');
+    viewer.className='mi-view';
+    viewer.innerHTML='<img alt=""><div><button type="button">‹</button><span aria-live="polite"></span><button type="button">›</button><button type="button">×</button></div>';
+    document.body.append(viewer);
+    const [prev,next,exit]=viewer.querySelectorAll('button');
+    exit.setAttribute('aria-label',box.querySelector('.dismiss').getAttribute('aria-label'));
+    const photo=viewer.querySelector('img');
+    let index=0,start;
+    function show(i){
+      index=(i+shots.length)%shots.length;
+      photo.src=shots[index].href;
+      photo.alt=shots[index].textContent;
+      viewer.querySelector('span').textContent=photo.alt+'　'+(index+1)+' / '+shots.length;
+      if(!viewer.open)viewer.showModal();
+    }
+    shots.forEach((link,i)=>link.onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();show(i)}});
+    prev.onclick=()=>show(index-1);
+    next.onclick=()=>show(index+1);
+    exit.onclick=()=>viewer.close();
+    viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+    viewer.onkeydown=e=>{
+      if(e.key==='ArrowLeft')prev.click();
+      if(e.key==='ArrowRight')next.click();
+    };
+    photo.ontouchstart=e=>{start=e.touches.length===1?e.touches[0].clientX:null};
+    photo.ontouchend=e=>{
+      const dx=e.changedTouches[0].clientX-start;
+      if(start!==null&&Math.abs(dx)>45)show(index+(dx<0?1:-1));
+    };
+  }
   const light=box.querySelector('.mi-light');
   if(light){
     const off=light.textContent;
