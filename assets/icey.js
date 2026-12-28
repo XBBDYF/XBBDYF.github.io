@@ -5,27 +5,34 @@
   if(like){
     const key='miside.like.v1',endpoint=like.dataset.api+'/api/likes/miside';
     const count=like.querySelector('output');
-    let busy=false;
+    const cn=/^zh/i.test(document.documentElement.lang);
+    const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
+    let busy=false,queued=false;
+    count.textContent='…';
     function mark(){
       like.disabled=true;
       like.setAttribute('aria-pressed','true');
       like.children[0].textContent='♥';
-      like.children[1].textContent=like.dataset.thanks;
+      like.children[1].textContent=read(key+'.sent')===read(key)?like.dataset.thanks:(cn?'等待同步':'↻ …');
     }
     async function sync(){
-      if(busy||!box.open)return;
+      if(busy){queued=true;return}
+      const id=read(key);
+      const pending=id&&read(key+'.sent')!==id;
+      if(!pending&&(!box.open||document.hidden))return;
       busy=true;
       try{
-        const id=localStorage.getItem(key);
         if(id)mark();
-        const pending=id&&localStorage.getItem(key+'.sent')!==id;
-        const res=await fetch(endpoint,pending?{method:'POST',body:id}:{cache:'no-store'});
-        if(!res.ok)return;
+        const res=await fetch(endpoint,{method:pending?'POST':'GET',body:pending?id:undefined,cache:'no-store',signal:AbortSignal.timeout(10000),keepalive:true});
+        if(!res.ok)throw Error();
         const data=await res.json();
-        if(!Number.isSafeInteger(data.count))return;
-        if(pending)localStorage.setItem(key+'.sent',id);
+        if(!Number.isSafeInteger(data.count)||data.count<0)throw Error();
+        if(pending){localStorage.setItem(key+'.sent',id);mark()}
         count.textContent=data.count.toLocaleString();
-      }catch{}finally{busy=false}
+      }catch{count.textContent=cn?'暂不可用':'—'}finally{
+        busy=false;
+        if(queued){queued=false;sync()}
+      }
     }
     like.onclick=async()=>{
       const save=()=>{
@@ -34,13 +41,15 @@
       };
       try{
         if(navigator.locks)await navigator.locks.request(key,save);else save();
-        if(busy)setTimeout(sync,800);else sync();
+        sync();
       }catch{like.children[1].textContent='⚠ localStorage'}
     };
-    window.addEventListener('storage',e=>{if(e.key===key&&e.newValue)mark()});
+    window.addEventListener('storage',e=>{if(e.key===key+'.sent'&&e.newValue){mark();sync()}});
     window.addEventListener('online',sync);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+    setInterval(()=>{if(box.open&&!document.hidden)sync()},30000);
     new MutationObserver(sync).observe(box,{attributes:true,attributeFilter:['open']});
-    try{if(localStorage.getItem(key))mark()}catch{}
+    if(read(key)){mark();sync()}
   }
   const strip=box.querySelector('.mi-hardware div');
   if(strip){
