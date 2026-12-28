@@ -13,4 +13,4 @@ function mount(html, prefix, topic, hash, anchor='</main>'){
   return html.replace('</head>',`<link rel="stylesheet" href="${css}"><script defer src="${tools}"></script><script defer src="${js}"></script></head>`)
     .replace(anchor,`<div id="discussion" data-topic="${topic}" data-api="${api}" hidden></div>`+anchor);
 }
-module.exports={mount,release,group,invite};
+module.exports={mount,release,group,invite,api};

@@ -57,6 +57,7 @@ for(const l of locales){
  for(const isGame of [false,true]){
   const html=read(page(l,isGame));
   assert.equal((html.match(/<dialog id="icey"/g)||[]).length,1,page(l,isGame));
+  assert.ok(html.includes('data-api="'+require('./community.cjs').api+'"><span aria-hidden="true">♡'),page(l,isGame));
   for(const f of ['icey.js','icey.css'])cache('assets/'+f,html);
   assert.ok(html.includes('<html lang="'+l+'">'));
   for(const f of ['studio.js','studio.css'])cache('assets/'+f,html);
