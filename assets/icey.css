@@ -245,3 +245,12 @@ dialog.mi-view{padding:0;margin:auto;background:#171323;color:white;border:none;
  #icey .mi-brand h2{font-size:39px}
  #icey .mi-light{bottom:8px;padding:5px 12px}
 }
+
+#icey .mi-hardware{position:relative}
+#icey .mi-hardware div{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#icey .mi-hardware a{flex:0 0 calc((100% - 16px)/3);min-width:0;scroll-snap-align:start}
+#icey .mi-hardware button{position:absolute;top:50%;transform:translateY(-50%);z-index:1;border:1px solid var(--line);border-radius:50%;width:30px;height:30px;background:var(--sheet);color:var(--hot);cursor:pointer;font:700 23px/1 system-ui;padding:0;display:grid;place-content:center}
+#icey .mi-hardware button:first-of-type{left:-15px}
+#icey .mi-hardware button:last-of-type{right:-15px}
+#icey .mi-hardware button:disabled{visibility:hidden}
+#icey .mi-hardware a:focus-visible{outline-offset:-3px}

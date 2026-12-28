@@ -24,7 +24,7 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const label=tw?'艾希已發佈':zh?'艾希已发布':ja?'ICEY 配信開始':'ICEY is out';
  const href='/icey/?lang='+encodeURIComponent(lang);
  const card=`<a class="ice-card" href="${href}"><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${label}</small>${heading}<div class="ice-meter">PSP v1.0.0 · PS Vita v1.0.1</div><span class="ice-more">${label} ↗</span></div></a>`;
- const progress=10;
+ const progress=12;
  const shots={
  'zh-Hans':'PSP 真机实拍|主菜单|成就|服装试穿','zh-Hant':'PSP 實機拍攝|主選單|成就|服裝試穿',
  en:'On PSP hardware|Main menu|Achievements|Outfit preview',ja:'PSP 実機撮影|メインメニュー|実績|衣装の試着',ko:'PSP 실기 사진|메인 메뉴|도전 과제|의상 미리보기',
@@ -34,6 +34,21 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  ru:'Фото с PSP|Главное меню|Достижения|Примерка',tr:'PSP’de çekildi|Ana menü|Başarımlar|Kıyafetler',
  th:'ภาพถ่ายจากเครื่อง PSP|เมนูหลัก|ความสำเร็จ|ลองชุด'
  };
+ const gameplay={
+  'zh-Hans':'房间探索|第一天对话|切蔬菜|输入名字','zh-Hant':'房間探索|第一天對話|切蔬菜|輸入名字',
+  en:'Room exploration|Day 1 dialogue|Chopping vegetables|Name entry',
+  ja:'部屋の探索|1日目の会話|野菜を切る|名前入力',ko:'방 탐색|첫날 대화|채소 썰기|이름 입력',
+  de:'Erkundung|Dialog am Tag 1|Gemüse schneiden|Namenseingabe',
+  fr:'Exploration|Dialogue du jour 1|Découpe de légumes|Saisie du nom',
+  es:'Exploración|Diálogo del día 1|Cortar verduras|Elegir nombre',
+  pt:'Exploração|Diálogo do dia 1|Cortar legumes|Inserir nome',
+  it:'Esplorazione|Dialogo del giorno 1|Taglio delle verdure|Scelta del nome',
+  pl:'Eksploracja|Rozmowa dnia 1|Krojenie warzyw|Wpisywanie imienia',
+  ru:'Осмотр комнаты|Диалог в день 1|Нарезка овощей|Ввод имени',
+  tr:'Odayı keşfet|İlk gün sohbeti|Sebze doğrama|İsim girişi',
+  th:'สำรวจห้อง|บทสนทนาวันแรก|หั่นผัก|ตั้งชื่อ'
+ };
+ const latest=(gameplay[lang]||gameplay[lang.split('-')[0]]||gameplay.en).split('|');
  const [device,...shotLabels]=(shots[lang]||shots[lang.split('-')[0]]||shots.en).split('|');
  const stages={
   'zh-Hans':'正在制作第一阶段内容|游戏截图|房间全景|书桌',
@@ -72,7 +87,7 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const src=url('miside-stage-'+i+'.png');
  return `<a href="${src}"><img src="${src}" width="${i?480:1152}" height="${i?272:256}" alt="" loading="lazy"><span>${label}</span></a>`;
  }).join('')}</div></section>
- <section class="mi-shots"><strong>${device}</strong><div>${shotLabels.map((label,i)=>`<a href="${url('miside-psp-'+i+'.webp')}"><img src="${url('miside-psp-'+i+'-sm.webp')}" width="480" height="360" alt="" loading="lazy"><span>${label}</span></a>`).join('')}</div></section>
+ <section class="mi-shots mi-hardware"><strong>${device}</strong><button type="button" data-step="-1" aria-label="←">‹</button><button type="button" data-step="1" aria-label="→">›</button><div>${[...latest,...shotLabels].map((label,n)=>{const i=(n+3)%7;return `<a href="${url('miside-psp-'+i+'.webp')}"><img src="${url('miside-psp-'+i+'-sm.webp')}" width="480" height="360" alt="" loading="lazy"><span>${label}</span></a>`}).join('')}</div></section>
  <div class="mi-contact"><div><a href="mailto:3415574663@qq.com">✉ 3415574663@qq.com</a><a href="${invite}" target="_blank" rel="noopener">${zh?'QQ 交流 7 群':'QQ #7'} · ${group} ↗</a></div>
  <button type="button" data-ice-close>${close} →</button></div></div></dialog>`;
  return {card,dialog:modal.slice(modal.indexOf('<dialog')),wrap:html=>require('./christmas.cjs')(html,prefix,hash,lang).replace('</head>',`<link rel="stylesheet" href="${url('icey.css')}"><script defer src="${url('icey.js')}"></script></head>`).replace('</body>',modal+'</body>')};

@@ -1,6 +1,20 @@
 (()=>{
   const box=document.getElementById('icey');
   if(!box?.showModal)return;
+  const strip=box.querySelector('.mi-hardware div');
+  if(strip){
+    const [back,forward]=box.querySelectorAll('.mi-hardware button');
+    const sync=()=>{
+      back.disabled=strip.scrollLeft<1;
+      forward.disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-1;
+    };
+    for(const button of [back,forward])button.onclick=()=>{
+      const step=strip.children[1].offsetLeft-strip.children[0].offsetLeft;
+      strip.scrollBy({left:step*Number(button.dataset.step),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    };
+    strip.addEventListener('scroll',sync);
+    new ResizeObserver(sync).observe(strip);
+  }
   const shots=[...box.querySelectorAll('.mi-shots a')];
   if(shots.length){
     const viewer=document.createElement('dialog');
