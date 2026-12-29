@@ -24,7 +24,7 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const label=tw?'艾希已發佈':zh?'艾希已发布':ja?'ICEY 配信開始':'ICEY is out';
  const href='/icey/?lang='+encodeURIComponent(lang);
  const card=`<a class="ice-card" href="${href}"><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${label}</small>${heading}<div class="ice-meter">PSP v1.0.0 · PS Vita v1.0.1</div><span class="ice-more">${label} ↗</span></div></a>`;
- const progress=50;
+ const progress=25;
  const shots={
  'zh-Hans':'PSP 真机实拍|主菜单|成就|服装试穿','zh-Hant':'PSP 實機拍攝|主選單|成就|服裝試穿',
  en:'On PSP hardware|Main menu|Achievements|Outfit preview',ja:'PSP 実機撮影|メインメニュー|実績|衣装の試着',ko:'PSP 실기 사진|메인 메뉴|도전 과제|의상 미리보기',
@@ -51,20 +51,20 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const latest=(gameplay[lang]||gameplay[lang.split('-')[0]]||gameplay.en).split('|');
  const [device,...shotLabels]=(shots[lang]||shots[lang.split('-')[0]]||shots.en).split('|');
  const stages={
-  'zh-Hans':'主体已完成，开始测试|我正在逐段排查 Bug，调整玩起来不顺的地方。当前测试在 30 FPS 以上，部分场景超过 100 FPS。|游戏截图|房间全景|书桌',
-  'zh-Hant':'主體已完成，開始測試|我正在逐段排查 Bug，調整玩起來不順的地方。目前測試在 30 FPS 以上，部分場景超過 100 FPS。|遊戲截圖|房間全景|書桌',
-  en:'Main game largely complete|I’m testing for bugs and smoothing out rough spots. Current tests show 30+ FPS, with some scenes above 100 FPS.|Game screenshots|Apartment overview|Desk',
-  ja:'本編はほぼ完成|テストを始め、不具合や遊びにくい部分を直しています。現在は30 FPS以上で、一部のシーンでは100 FPSを超えます。|ゲーム画面|部屋の全景|デスク',
-  ko:'본편 대부분 완성|테스트를 시작해 버그와 불편한 부분을 고치고 있어요. 현재 30 FPS 이상이며 일부 장면은 100 FPS를 넘어요.|게임 화면|방 전체 모습|책상',
-  de:'Hauptspiel weitgehend fertig|Ich teste jetzt das Spiel, behebe Fehler und verbessere den Spielfluss. Aktuell über 30 FPS, in manchen Szenen über 100 FPS.|Spielbilder|Wohnung|Schreibtisch',
-  fr:'Jeu en grande partie terminé|Je teste le jeu et corrige les bugs et les passages maladroits. Plus de 30 FPS en test, parfois plus de 100 FPS.|Captures du jeu|Appartement|Bureau',
-  es:'Juego casi completo|Estoy probando el juego, corrigiendo errores y puliendo la jugabilidad. Más de 30 FPS en pruebas y más de 100 FPS en algunas escenas.|Capturas del juego|Apartamento|Escritorio',
-  pt:'Jogo quase completo|Estou testando o jogo, corrigindo bugs e ajustando a jogabilidade. Mais de 30 FPS nos testes e mais de 100 FPS em algumas cenas.|Capturas do jogo|Apartamento|Escrivaninha',
-  it:'Gioco quasi completo|Sto testando il gioco, correggendo bug e migliorando la giocabilità. Oltre 30 FPS nei test e oltre 100 FPS in alcune scene.|Schermate di gioco|Appartamento|Scrivania',
-  pl:'Gra w większości gotowa|Testuję grę, usuwam błędy i poprawiam rozgrywkę. W testach ponad 30 FPS, w niektórych scenach ponad 100 FPS.|Zrzuty z gry|Mieszkanie|Biurko',
-  ru:'Игра в основном готова|Тестирую игру, исправляю ошибки и дорабатываю неудобные моменты. В тестах выше 30 FPS, в отдельных сценах выше 100 FPS.|Скриншоты игры|Квартира|Стол',
-  tr:'Oyun büyük ölçüde hazır|Testlere başladım, hataları düzeltiyor ve oynanışı iyileştiriyorum. Testlerde 30 FPS üzeri, bazı sahnelerde 100 FPS üzeri.|Oyun görüntüleri|Daire|Masa',
-  th:'ตัวเกมเกือบเสร็จแล้ว|เริ่มทดสอบ แก้บั๊กและปรับจุดที่เล่นไม่ลื่นไหล ผลทดสอบตอนนี้เกิน 30 FPS และบางฉากเกิน 100 FPS|ภาพจากเกม|ภาพรวมห้อง|โต๊ะทำงาน'
+  'zh-Hans':'准备重构整个项目|抱歉，让大家久等了。为了让掌机版玩起来更接近 PC 原版，我决定重构整个项目。要做的工作比原计划多了很多，所以我把整体进度从 50% 调回了 25%。谢谢大家一直等我。|游戏截图|房间全景|书桌',
+  'zh-Hant':'準備重構整個專案|抱歉，讓大家久等了。為了讓掌機版玩起來更接近 PC 原版，我決定重構整個專案。工作量比原先預估多了很多，所以我把整體進度從 50% 調回了 25%。謝謝大家的耐心。|遊戲截圖|房間全景|書桌',
+  en:'Planning a full rebuild|I’m sorry for the extra wait. I’ve decided to rework the entire port to bring it closer to the PC original. That adds a lot of work, so I’ve revised my progress estimate from 50% to 25%. Thanks for sticking with me.|Game screenshots|Apartment overview|Desk',
+  ja:'全面改修に向けて|お待たせしてすみません。PC 版の遊び心地にもっと近づけるため、移植版全体を作り直すことにしました。作業量が大幅に増えるため、進捗を 50% から 25% に見直しました。いつも応援ありがとうございます。|ゲーム画面|部屋の全景|デスク',
+  ko:'전면 개편 준비 중|더 기다리게 해 드려 죄송합니다. PC 원작의 플레이 감각에 더 가까워지도록 이식판 전체를 다시 손보기로 했습니다. 작업량이 크게 늘어 진행률을 50%에서 25%로 조정했습니다. 기다려 주셔서 감사합니다.|게임 화면|방 전체 모습|책상',
+  de:'Umfassende Überarbeitung geplant|Tut mir leid, dass ihr länger warten müsst. Ich werde die gesamte Portierung überarbeiten, damit sie sich mehr wie das PC-Original spielt. Das bedeutet viel mehr Arbeit, daher habe ich den Fortschritt von 50% auf 25% korrigiert. Danke für eure Geduld!|Spielbilder|Wohnung|Schreibtisch',
+  fr:'Refonte complète prévue|Désolé de vous faire attendre. J’ai décidé de revoir tout le portage pour me rapprocher des sensations de la version PC. Cela représente beaucoup plus de travail, donc je réévalue l’avancement de 50% à 25%. Merci pour votre patience !|Captures du jeu|Appartement|Bureau',
+  es:'Revisión completa prevista|Perdón por la espera. He decidido rehacer toda la adaptación para que se juegue más como el original de PC. Eso supone mucho más trabajo, así que he revisado el progreso del 50% al 25%. Gracias por la paciencia.|Capturas del juego|Apartamento|Escritorio',
+  pt:'Reformulação completa planejada|Desculpem pela espera. Decidi refazer toda a adaptação para aproximar a jogabilidade da versão de PC. Isso aumenta bastante o trabalho, então reajustei o progresso de 50% para 25%. Obrigado pela paciência!|Capturas do jogo|Apartamento|Escrivaninha',
+  it:'Revisione completa in programma|Scusate per l’attesa. Ho deciso di rielaborare l’intera conversione per avvicinarla all’esperienza su PC. Il lavoro aumenta parecchio, quindi ho rivisto la stima dei progressi dal 50% al 25%. Grazie per la pazienza!|Schermate di gioco|Appartamento|Scrivania',
+  pl:'Planuję gruntowną przebudowę|Przepraszam, że musicie dłużej czekać. Chcę przebudować cały port, by grało się jak na PC. To oznacza znacznie więcej pracy, więc zmieniam ocenę postępu z 50% na 25%. Dziękuję za cierpliwość!|Zrzuty z gry|Mieszkanie|Biurko',
+  ru:'Планирую переработать весь порт|Простите, что придётся ждать дольше. Я решил переработать весь порт, чтобы игра ощущалась ближе к оригиналу на ПК. Работы станет гораздо больше, поэтому я пересмотрел оценку готовности с 50% до 25%. Спасибо за терпение!|Скриншоты игры|Квартира|Стол',
+  tr:'Kapsamlı yenileme planı|Sizi daha fazla bekleteceğim için özür dilerim. PC sürümündeki oynanışa yaklaşmak için tüm projeyi yeniden ele almaya karar verdim. İş yükü çok artacağı için ilerleme tahminimi %50’den %25’e çektim. Sabrınız için teşekkürler!|Oyun görüntüleri|Daire|Masa',
+  th:'เตรียมปรับโครงสร้างทั้งโครงการ|ขอโทษที่ทำให้รอนานขึ้นครับ ผมตัดสินใจปรับโครงสร้างทั้งโครงการเพื่อให้เล่นได้ใกล้เคียงกับต้นฉบับบน PC มากขึ้น งานจึงเพิ่มขึ้นมาก ผมเลยปรับความคืบหน้าจาก 50% เป็น 25% ขอบคุณที่รอกันนะครับ|ภาพจากเกม|ภาพรวมห้อง|โต๊ะทำงาน'
  };
  const [phase,testing,gameShots,...rooms]=(stages[lang]||stages[lang.split('-')[0]]||stages.en).split('|');
  const locale=zh?null:require('../icey/locales/'+(lang==='es-419'?'es':lang==='pt'?'pt-BR':lang)+'.json');
@@ -92,8 +92,8 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  <div class="ice-info miside">
  <div class="mi-head"><strong><span aria-hidden="true">♥</span> ${phase}</strong><b>${progress}%</b></div>
  <button type="button" class="mi-like" aria-pressed="false" data-thanks="${thanks}" data-api="${require('./community.cjs').api}"><span aria-hidden="true">♡</span> <span>${ask}</span> <output></output></button>
- <div class="ice-track" style="--progress:${progress}%" role="progressbar" aria-labelledby="miside-title" aria-valuenow="${progress}" aria-valuetext="${progress}% · ${phase}"><span><i></i></span></div>
- <div class="mi-scale" aria-hidden="true">${[0,25,50,75,100].map(n=>`<span style="left:${n}%">${n}%</span>`).join('')}</div>
+ <div class="ice-track" style="--progress:${progress}%;--offset:${10-progress/5}px" role="progressbar" aria-labelledby="miside-title" aria-valuenow="${progress}" aria-valuetext="${progress}% · ${phase}"><span><i></i></span></div>
+ <div class="mi-scale" aria-hidden="true">${[0,25,50,75,100].map(n=>`<span style="left:${n}%"${n===progress?' class="mi-current"':''}>${n}%</span>`).join('')}</div>
  <p class="mi-testing">${testing.replace(/(\d+\+?) FPS/g,'$1&nbsp;FPS')}</p>
  <section class="mi-shots mi-stage"><strong>${gameShots} · PPSSPP · 19</strong><button type="button" data-step="-1" aria-label="←">‹</button><button type="button" data-step="1" aria-label="→">›</button><div>${'meet cook apartment kitchen2 cards penguins cellar cappie dance race dummies factory little mila sleepy flat_mita guardian'.split(' ').map((name,i)=>{
  const src=url('miside-qa-'+name+'.webp');
