@@ -107,8 +107,30 @@
       light.textContent=dark?'☀ '+light.dataset.light:off;
     };
   }
+  function countProgress(){
+    const fill=box.querySelector('.ice-track span');
+    const label=box.querySelector('.mi-head b');
+    if(!fill||!label)return;
+    const charge=fill.getAnimations().find(a=>a.animationName==='mi-charge');
+    const target=Number(fill.parentElement.getAttribute('aria-valuenow'));
+    function tick(){
+      if(!charge||charge.playState!=='running'||!box.open){
+        label.textContent=target+'%';
+        return;
+      }
+      // Follow the actual fill, including its easing and rounded end caps.
+      const distance=parseFloat(getComputedStyle(fill).width)-20;
+      const ratio=distance/Math.max(1,fill.parentElement.clientWidth-20);
+      label.textContent=Math.max(0,Math.min(target,Math.floor(100*ratio)))+'%';
+      requestAnimationFrame(tick);
+    }
+    tick();
+  }
   function open(){
-    if(!document.querySelector('dialog[open]'))box.showModal();
+    if(!document.querySelector('dialog[open]')){
+      box.showModal();
+      countProgress();
+    }
     if(box.open&&location.hash==='#icey')history.replaceState(history.state,'',location.pathname+location.search);
   }
   box.addEventListener('click',event=>{
