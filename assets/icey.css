@@ -265,3 +265,22 @@ dialog.mi-view{padding:0;margin:auto;background:#171323;color:white;border:none;
 #icey .mi-like output{display:inline-block;color:inherit;font:800 15px/1.25 system-ui;font-variant-numeric:tabular-nums;border-left:1px solid currentColor;padding-left:9px;min-width:2ch;white-space:nowrap}
 #icey .mi-like output:empty{display:none}
 @media(min-width:620px){#icey.mi-room .mi-scene{height:clamp(158px,calc(92dvh - 661px),292px)}}
+
+#icey .mi-testing{margin:0 0 12px;color:var(--ink);font:500 13px/1.5 system-ui}
+#icey .miside .ice-track{position:relative}
+#icey .mi-scale span:nth-child(3){color:var(--hot);font-weight:900}
+#icey .mi-scale span:nth-child(3)::before{display:none}
+#icey .miside .ice-track span{background:linear-gradient(95deg,#ac155a,#fa2776 78%,#ffbe67)}
+@media(prefers-reduced-motion:no-preference){
+ #icey[open] .miside .ice-track span{animation:mi-charge .86s cubic-bezier(.58,0,.95,.52) backwards}
+ #icey[open] .miside .ice-track{animation:mi-kick .36s .86s}
+ #icey[open] .mi-head b{animation:mi-pop .45s .86s}
+ #icey[open] .miside .ice-track::before,#icey[open] .miside .ice-track::after{content:"";position:absolute;left:50%;top:50%;pointer-events:none;z-index:2}
+ #icey[open] .miside .ice-track::before{width:4px;height:34px;border-radius:3px;background:white;box-shadow:0 0 0 2px var(--hot),0 0 12px #ff448e;animation:mi-wall 1.22s both}
+ #icey[open] .miside .ice-track::after{width:118px;height:76px;background:radial-gradient(ellipse,white 4%,#ffdb68 12%,transparent 48%),repeating-conic-gradient(from 6deg,#ff478b 0deg 5deg,transparent 6deg 30deg);mask-image:radial-gradient(ellipse,black 25%,transparent 71%);animation:mi-burst .44s .86s both}
+}
+@keyframes mi-charge{from{width:20px}to{width:calc(var(--progress) + 20px)}}
+@keyframes mi-wall{0%,70%{transform:translate(-50%,-50%)}76%{transform:translate(3px,-50%) scaleY(1.4)}100%{transform:translate(-50%,-50%) scaleY(.2);opacity:0}}
+@keyframes mi-kick{0%,100%{transform:none}12%{transform:translateX(6px);filter:brightness(1.55)}32%{transform:translateX(-4px)}55%{transform:translateX(2px)}75%{transform:translateX(-1px)}}
+@keyframes mi-pop{22%{transform:scale(1.23) rotate(-4deg);color:#ff9820}55%{transform:scale(.94)}}
+@keyframes mi-burst{from{transform:translate(-50%,-50%) scale(.1);opacity:0}18%{opacity:1}to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}

@@ -24,7 +24,7 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const label=tw?'艾希已發佈':zh?'艾希已发布':ja?'ICEY 配信開始':'ICEY is out';
  const href='/icey/?lang='+encodeURIComponent(lang);
  const card=`<a class="ice-card" href="${href}"><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${label}</small>${heading}<div class="ice-meter">PSP v1.0.0 · PS Vita v1.0.1</div><span class="ice-more">${label} ↗</span></div></a>`;
- const progress=33;
+ const progress=50;
  const shots={
  'zh-Hans':'PSP 真机实拍|主菜单|成就|服装试穿','zh-Hant':'PSP 實機拍攝|主選單|成就|服裝試穿',
  en:'On PSP hardware|Main menu|Achievements|Outfit preview',ja:'PSP 実機撮影|メインメニュー|実績|衣装の試着',ko:'PSP 실기 사진|메인 메뉴|도전 과제|의상 미리보기',
@@ -51,22 +51,22 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const latest=(gameplay[lang]||gameplay[lang.split('-')[0]]||gameplay.en).split('|');
  const [device,...shotLabels]=(shots[lang]||shots[lang.split('-')[0]]||shots.en).split('|');
  const stages={
-  'zh-Hans':'PSP 版已有约 1 小时可玩流程|游戏截图|房间全景|书桌',
-  'zh-Hant':'PSP 版已有約 1 小時可玩內容|遊戲截圖|房間全景|書桌',
-  en:'PSP · About 1 hour of gameplay|Game screenshots|Apartment overview|Desk',
-  ja:'PSP版で約1時間プレイ可能|ゲーム画面|部屋の全景|デスク',
-  ko:'PSP판 약 1시간 플레이 가능|게임 화면|방 전체 모습|책상',
-  de:'PSP · Rund 1 Stunde Spielzeit|Spielbilder|Wohnung|Schreibtisch',
-  fr:'PSP · Environ 1 h de jeu|Captures du jeu|Appartement|Bureau',
-  es:'PSP · Cerca de 1 hora de juego|Capturas del juego|Apartamento|Escritorio',
-  pt:'PSP · Cerca de 1 hora de jogo|Capturas do jogo|Apartamento|Escrivaninha',
-  it:'PSP · Circa 1 ora di gioco|Schermate di gioco|Appartamento|Scrivania',
-  pl:'PSP · Około godziny gry|Zrzuty z gry|Mieszkanie|Biurko',
-  ru:'PSP · Около часа игры|Скриншоты игры|Квартира|Стол',
-  tr:'PSP · Yaklaşık 1 saatlik oynanış|Oyun görüntüleri|Daire|Masa',
-  th:'PSP · เล่นได้ประมาณ 1 ชั่วโมง|ภาพจากเกม|ภาพรวมห้อง|โต๊ะทำงาน'
+  'zh-Hans':'主体已完成，开始测试|我正在逐段排查 Bug，调整玩起来不顺的地方。当前测试在 30 FPS 以上，部分场景超过 100 FPS。|游戏截图|房间全景|书桌',
+  'zh-Hant':'主體已完成，開始測試|我正在逐段排查 Bug，調整玩起來不順的地方。目前測試在 30 FPS 以上，部分場景超過 100 FPS。|遊戲截圖|房間全景|書桌',
+  en:'Main game largely complete|I’m testing for bugs and smoothing out rough spots. Current tests show 30+ FPS, with some scenes above 100 FPS.|Game screenshots|Apartment overview|Desk',
+  ja:'本編はほぼ完成|テストを始め、不具合や遊びにくい部分を直しています。現在は30 FPS以上で、一部のシーンでは100 FPSを超えます。|ゲーム画面|部屋の全景|デスク',
+  ko:'본편 대부분 완성|테스트를 시작해 버그와 불편한 부분을 고치고 있어요. 현재 30 FPS 이상이며 일부 장면은 100 FPS를 넘어요.|게임 화면|방 전체 모습|책상',
+  de:'Hauptspiel weitgehend fertig|Ich teste jetzt das Spiel, behebe Fehler und verbessere den Spielfluss. Aktuell über 30 FPS, in manchen Szenen über 100 FPS.|Spielbilder|Wohnung|Schreibtisch',
+  fr:'Jeu en grande partie terminé|Je teste le jeu et corrige les bugs et les passages maladroits. Plus de 30 FPS en test, parfois plus de 100 FPS.|Captures du jeu|Appartement|Bureau',
+  es:'Juego casi completo|Estoy probando el juego, corrigiendo errores y puliendo la jugabilidad. Más de 30 FPS en pruebas y más de 100 FPS en algunas escenas.|Capturas del juego|Apartamento|Escritorio',
+  pt:'Jogo quase completo|Estou testando o jogo, corrigindo bugs e ajustando a jogabilidade. Mais de 30 FPS nos testes e mais de 100 FPS em algumas cenas.|Capturas do jogo|Apartamento|Escrivaninha',
+  it:'Gioco quasi completo|Sto testando il gioco, correggendo bug e migliorando la giocabilità. Oltre 30 FPS nei test e oltre 100 FPS in alcune scene.|Schermate di gioco|Appartamento|Scrivania',
+  pl:'Gra w większości gotowa|Testuję grę, usuwam błędy i poprawiam rozgrywkę. W testach ponad 30 FPS, w niektórych scenach ponad 100 FPS.|Zrzuty z gry|Mieszkanie|Biurko',
+  ru:'Игра в основном готова|Тестирую игру, исправляю ошибки и дорабатываю неудобные моменты. В тестах выше 30 FPS, в отдельных сценах выше 100 FPS.|Скриншоты игры|Квартира|Стол',
+  tr:'Oyun büyük ölçüde hazır|Testlere başladım, hataları düzeltiyor ve oynanışı iyileştiriyorum. Testlerde 30 FPS üzeri, bazı sahnelerde 100 FPS üzeri.|Oyun görüntüleri|Daire|Masa',
+  th:'ตัวเกมเกือบเสร็จแล้ว|เริ่มทดสอบ แก้บั๊กและปรับจุดที่เล่นไม่ลื่นไหล ผลทดสอบตอนนี้เกิน 30 FPS และบางฉากเกิน 100 FPS|ภาพจากเกม|ภาพรวมห้อง|โต๊ะทำงาน'
  };
- const [phase,gameShots,...rooms]=(stages[lang]||stages[lang.split('-')[0]]||stages.en).split('|');
+ const [phase,testing,gameShots,...rooms]=(stages[lang]||stages[lang.split('-')[0]]||stages.en).split('|');
  const locale=zh?null:require('../icey/locales/'+(lang==='es-419'?'es':lang==='pt'?'pt-BR':lang)+'.json');
  const download=tw?'下載艾希':zh?'下载艾希':locale.download+' · ICEY';
  const next=tw?'我的下一個移植專案':zh?'我的下一个移植项目':ja?'次の移植プロジェクト':'NEXT PORT';
@@ -94,6 +94,7 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  <button type="button" class="mi-like" aria-pressed="false" data-thanks="${thanks}" data-api="${require('./community.cjs').api}"><span aria-hidden="true">♡</span> <span>${ask}</span> <output></output></button>
  <div class="ice-track" style="--progress:${progress}%" role="progressbar" aria-labelledby="miside-title" aria-valuenow="${progress}" aria-valuetext="${progress}% · ${phase}"><span><i></i></span></div>
  <div class="mi-scale" aria-hidden="true">${[0,25,50,75,100].map(n=>`<span style="left:${n}%">${n}%</span>`).join('')}</div>
+ <p class="mi-testing">${testing.replace(/(\d+\+?) FPS/g,'$1&nbsp;FPS')}</p>
  <section class="mi-shots mi-stage"><strong>${gameShots} · PPSSPP · 19</strong><button type="button" data-step="-1" aria-label="←">‹</button><button type="button" data-step="1" aria-label="→">›</button><div>${'meet cook apartment kitchen2 cards penguins cellar cappie dance race dummies factory little mila sleepy flat_mita guardian'.split(' ').map((name,i)=>{
  const src=url('miside-qa-'+name+'.webp');
  return `<a href="${src}"><img src="${src}" width="480" height="272" alt="" loading="lazy"><span>PPSSPP · ${String(i+1).padStart(2,'0')}</span></a>`;
