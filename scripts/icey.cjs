@@ -24,7 +24,7 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const label=tw?'艾希已發佈':zh?'艾希已发布':ja?'ICEY 配信開始':'ICEY is out';
  const href='/icey/?lang='+encodeURIComponent(lang);
  const card=`<a class="ice-card" href="${href}"><img alt="" src="${art}" width="1440" height="509" loading="lazy"><div><small>${label}</small>${heading}<div class="ice-meter">PSP v1.0.0 · PS Vita v1.0.1</div><span class="ice-more">${label} ↗</span></div></a>`;
- const progress=12;
+ const progress=33;
  const shots={
  'zh-Hans':'PSP 真机实拍|主菜单|成就|服装试穿','zh-Hant':'PSP 實機拍攝|主選單|成就|服裝試穿',
  en:'On PSP hardware|Main menu|Achievements|Outfit preview',ja:'PSP 実機撮影|メインメニュー|実績|衣装の試着',ko:'PSP 실기 사진|메인 메뉴|도전 과제|의상 미리보기',
@@ -51,20 +51,20 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  const latest=(gameplay[lang]||gameplay[lang.split('-')[0]]||gameplay.en).split('|');
  const [device,...shotLabels]=(shots[lang]||shots[lang.split('-')[0]]||shots.en).split('|');
  const stages={
-  'zh-Hans':'正在制作第一阶段内容|游戏截图|房间全景|书桌',
-  'zh-Hant':'正在製作第一階段內容|遊戲截圖|房間全景|書桌',
-  en:'Working on the first stage|Game screenshots|Apartment overview|Desk',
-  ja:'第1ステージを制作中|ゲーム画面|部屋の全景|デスク',
-  ko:'첫 번째 스테이지 제작 중|게임 화면|방 전체 모습|책상',
-  de:'Erste Spielphase in Arbeit|Spielbilder|Wohnung|Schreibtisch',
-  fr:'Première phase en développement|Captures du jeu|Appartement|Bureau',
-  es:'Creando la primera etapa|Capturas del juego|Apartamento|Escritorio',
-  pt:'Criando a primeira etapa|Capturas do jogo|Apartamento|Escrivaninha',
-  it:'Prima fase in lavorazione|Schermate di gioco|Appartamento|Scrivania',
-  pl:'Pracuję nad pierwszym etapem|Zrzuty z gry|Mieszkanie|Biurko',
-  ru:'Работаю над первым этапом|Скриншоты игры|Квартира|Стол',
-  tr:'İlk aşama hazırlanıyor|Oyun görüntüleri|Daire|Masa',
-  th:'กำลังสร้างเนื้อหาช่วงแรก|ภาพจากเกม|ภาพรวมห้อง|โต๊ะทำงาน'
+  'zh-Hans':'PSP 版已有约 1 小时可玩流程|游戏截图|房间全景|书桌',
+  'zh-Hant':'PSP 版已有約 1 小時可玩內容|遊戲截圖|房間全景|書桌',
+  en:'PSP · About 1 hour of gameplay|Game screenshots|Apartment overview|Desk',
+  ja:'PSP版で約1時間プレイ可能|ゲーム画面|部屋の全景|デスク',
+  ko:'PSP판 약 1시간 플레이 가능|게임 화면|방 전체 모습|책상',
+  de:'PSP · Rund 1 Stunde Spielzeit|Spielbilder|Wohnung|Schreibtisch',
+  fr:'PSP · Environ 1 h de jeu|Captures du jeu|Appartement|Bureau',
+  es:'PSP · Cerca de 1 hora de juego|Capturas del juego|Apartamento|Escritorio',
+  pt:'PSP · Cerca de 1 hora de jogo|Capturas do jogo|Apartamento|Escrivaninha',
+  it:'PSP · Circa 1 ora di gioco|Schermate di gioco|Appartamento|Scrivania',
+  pl:'PSP · Około godziny gry|Zrzuty z gry|Mieszkanie|Biurko',
+  ru:'PSP · Около часа игры|Скриншоты игры|Квартира|Стол',
+  tr:'PSP · Yaklaşık 1 saatlik oynanış|Oyun görüntüleri|Daire|Masa',
+  th:'PSP · เล่นได้ประมาณ 1 ชั่วโมง|ภาพจากเกม|ภาพรวมห้อง|โต๊ะทำงาน'
  };
  const [phase,gameShots,...rooms]=(stages[lang]||stages[lang.split('-')[0]]||stages.en).split('|');
  const locale=zh?null:require('../icey/locales/'+(lang==='es-419'?'es':lang==='pt'?'pt-BR':lang)+'.json');
