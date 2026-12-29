@@ -94,7 +94,10 @@ module.exports=function preview(prefix,hash,lang='zh-Hans'){
  <button type="button" class="mi-like" aria-pressed="false" data-thanks="${thanks}" data-api="${require('./community.cjs').api}"><span aria-hidden="true">♡</span> <span>${ask}</span> <output></output></button>
  <div class="ice-track" style="--progress:${progress}%" role="progressbar" aria-labelledby="miside-title" aria-valuenow="${progress}" aria-valuetext="${progress}% · ${phase}"><span><i></i></span></div>
  <div class="mi-scale" aria-hidden="true">${[0,25,50,75,100].map(n=>`<span style="left:${n}%">${n}%</span>`).join('')}</div>
- <section class="mi-shots mi-stage"><strong>${gameShots}</strong><div>${rooms.map((label,i)=>{
+ <section class="mi-shots mi-stage"><strong>${gameShots} · PPSSPP · 19</strong><button type="button" data-step="-1" aria-label="←">‹</button><button type="button" data-step="1" aria-label="→">›</button><div>${'meet cook apartment kitchen2 cards penguins cellar cappie dance race dummies factory little mila sleepy flat_mita guardian'.split(' ').map((name,i)=>{
+ const src=url('miside-qa-'+name+'.webp');
+ return `<a href="${src}"><img src="${src}" width="480" height="272" alt="" loading="lazy"><span>PPSSPP · ${String(i+1).padStart(2,'0')}</span></a>`;
+ }).join('')}${rooms.map((label,i)=>{
  const src=url('miside-stage-'+i+'.png');
  return `<a href="${src}"><img src="${src}" width="${i?480:1152}" height="${i?272:256}" alt="" loading="lazy"><span>${label}</span></a>`;
  }).join('')}</div></section>

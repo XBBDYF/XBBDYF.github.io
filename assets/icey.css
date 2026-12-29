@@ -217,7 +217,8 @@ dialog.mi-view{padding:0;margin:auto;background:#171323;color:white;border:none;
 .mi-view span{text-align:center;flex:1}
 .mi-view button{width:42px;height:42px;border:0;border-radius:50%;color:white;background:#49374f;font:26px system-ui;cursor:pointer}
 
-#icey .mi-stage div{grid-template-columns:2.55fr 1fr}
+#icey .mi-stage a img{aspect-ratio:480/272;object-fit:contain;background:#24162c}
+@media(max-width:540px){#icey .mi-stage div a{flex-basis:calc((100% - 8px)/2)}}
 #icey .mi-stage img{aspect-ratio:auto}
 #icey.mi-room{box-sizing:border-box;overflow-x:hidden;scrollbar-width:none}
 #icey.mi-room::-webkit-scrollbar{display:none}
@@ -237,7 +238,7 @@ dialog.mi-view{padding:0;margin:auto;background:#171323;color:white;border:none;
 }
 @media(max-height:760px){
  #icey .mi-top{padding-block:4px}
- #icey .mi-hardware img{margin-bottom:1px}
+ #icey :is(.mi-stage,.mi-hardware) img{margin-bottom:1px}
  #icey .mi-shots div{margin-top:3px}
  #icey.mi-room{max-height:96dvh}
  #icey .mi-top{position:sticky;top:0;z-index:3}
@@ -249,14 +250,14 @@ dialog.mi-view{padding:0;margin:auto;background:#171323;color:white;border:none;
  #icey .mi-light{bottom:8px;padding:5px 12px}
 }
 
-#icey .mi-hardware{position:relative}
-#icey .mi-hardware div{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
-#icey .mi-hardware a{flex:0 0 calc((100% - 16px)/3);min-width:0;scroll-snap-align:start}
-#icey .mi-hardware button{position:absolute;top:50%;transform:translateY(-50%);z-index:1;border:1px solid var(--line);border-radius:50%;width:30px;height:30px;background:var(--sheet);color:var(--hot);cursor:pointer;font:700 23px/1 system-ui;padding:0;display:grid;place-content:center}
-#icey .mi-hardware button:first-of-type{left:-15px}
-#icey .mi-hardware button:last-of-type{right:-15px}
-#icey .mi-hardware button:disabled{visibility:hidden}
-#icey .mi-hardware a:focus-visible{outline-offset:-3px}
+#icey :is(.mi-stage,.mi-hardware){position:relative}
+#icey :is(.mi-stage,.mi-hardware) div{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#icey :is(.mi-stage,.mi-hardware) a{flex:0 0 calc((100% - 16px)/3);min-width:0;scroll-snap-align:start}
+#icey :is(.mi-stage,.mi-hardware) button{position:absolute;top:50%;transform:translateY(-50%);z-index:1;border:1px solid var(--line);border-radius:50%;width:30px;height:30px;background:var(--sheet);color:var(--hot);cursor:pointer;font:700 23px/1 system-ui;padding:0;display:grid;place-content:center}
+#icey :is(.mi-stage,.mi-hardware) button:first-of-type{left:-15px}
+#icey :is(.mi-stage,.mi-hardware) button:last-of-type{right:-15px}
+#icey :is(.mi-stage,.mi-hardware) button:disabled{visibility:hidden}
+#icey :is(.mi-stage,.mi-hardware) a:focus-visible{outline-offset:-3px}
 #icey .mi-like{display:flex;align-items:center;gap:6px;background:var(--tint);color:var(--hot);border:1px solid var(--line);padding:4px 12px;margin:4px 0 8px;border-radius:20px;font:600 13px/1.4 system-ui;cursor:pointer}
 #icey .mi-like span:first-child{font-size:19px;line-height:1}
 #icey .mi-like:disabled,#icey .mi-like:hover{background:#b52260;color:white;opacity:1}

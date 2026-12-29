@@ -52,9 +52,9 @@
     new MutationObserver(sync).observe(box,{attributes:true,attributeFilter:['open']});
     if(read(key)){mark();sync()}
   }
-  const strip=box.querySelector('.mi-hardware div');
-  if(strip){
-    const [back,forward]=box.querySelectorAll('.mi-hardware button');
+  for(const strip of box.querySelectorAll('.mi-shots div')){
+
+    const [back,forward]=strip.parentElement.querySelectorAll('button');
     const sync=()=>{
       back.disabled=strip.scrollLeft<1;
       forward.disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-1;
